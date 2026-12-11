@@ -171,46 +171,54 @@ async function start(quickAddApi) {
     }
 }
 
-// 分离原文和译文部分，保留标记行
+
+// 分离原文和译文部分，支持结构A和结构B
 function separateOriginalAndTranslation(fullText) {
     const lines = fullText.split('\n');
-    let originalContent = '';  // 原文内容（标记行之前的所有内容）
-    let translationContent = ''; // 译文内容（标记行之后的所有内容）
-    let translationMarkerLine = ''; // 标记行
-    
+    let originalContent = '';
+    let translationContent = '';
+    let translationMarkerLine = '';
+
     let foundTranslationMarker = false;
     const originalLines = [];
     const translationLines = [];
-    
+
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        
-        // 检查是否是译文或注释标记行
-        if ((line.includes('【译文】') || line.includes('［注释］')|| line.includes('【注释】')) && !foundTranslationMarker) {
+
+        // 结构A：译文或注释标记
+        // 结构B：Markdown分隔线 * * *
+        if (
+            (
+                line.includes('【译文】') ||
+                line.includes('［注释］') ||
+                line.includes('【注释】') ||
+                /^\s*\*\s+\*\s+\*\s*$/.test(line)
+            ) &&
+            !foundTranslationMarker
+        ) {
             foundTranslationMarker = true;
             translationMarkerLine = line;
             continue;
         }
-        
+
         if (!foundTranslationMarker) {
-            // 标记行之前的所有行都是原文
             originalLines.push(line);
         } else {
-            // 标记行之后的所有行都是译文/注释
             translationLines.push(line);
         }
     }
-    
+
     // 处理原文内容
     originalContent = originalLines.join('\n');
     originalContent = originalContent.replace(/^\n+/, '').replace(/\n+$/, '');
-    
-    // 处理译文内容  
+
+    // 处理译文/注释内容
     translationContent = translationLines.join('\n');
     translationContent = translationContent.replace(/^\n+/, '').replace(/\n+$/, '');
-    
+
     return {
-        originalStart: '', 
+        originalStart: '',
         originalContent,
         originalEnd: foundTranslationMarker ? '\n\n' + translationMarkerLine + '\n' : '',
         translationStart: '',
@@ -218,6 +226,7 @@ function separateOriginalAndTranslation(fullText) {
         translationEnd: ''
     };
 }
+
 
 // 构建译文映射表 - 从译文部分构建
 function buildTranslationMap(selectedText) {
