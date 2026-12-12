@@ -1,6 +1,6 @@
 ---
-title: "014第十四回_心猿归正六贼无踪"
-description: "014第十四回_心猿归正六贼无踪"
+title: "014第十四回_心猿归正_六贼无踪"
+description: "014第十四回_心猿归正_六贼无踪"
 categories:
   - 学习
 tags:
