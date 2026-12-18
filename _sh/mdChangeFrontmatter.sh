@@ -62,6 +62,8 @@ handleDir(){
 			 local newStr='title: "'$title'"'
 			 perl -i -pe "s/$oldStr/$newStr/gp" "$fullPathFile"
 
+			 echo 新的标题为："$title"
+
 			 local oldStr='description: .*'
 			 local newStr='description: "'$title'"'
 			 perl -i -pe "s/$oldStr/$newStr/gp" "$fullPathFile"
