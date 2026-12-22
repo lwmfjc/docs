@@ -111,7 +111,7 @@ img[alt^="i-"] {
     display: inline-block ;
     height: 1em;
     position: relative;
-    bottom: -0.2em;
+    /*bottom: -0.2em;*/
 
 }
 /*覆盖默认的hr样式*/
