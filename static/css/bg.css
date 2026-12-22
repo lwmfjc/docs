@@ -2,3 +2,8 @@
 body:not(.is-mobile) .workspace::before{
     content: unset ;
 }
+
+/*侧边功能区颜色设置为绿色*/
+div.workspace-ribbon.side-dock-ribbon.mod-primary.is-collapsed{
+    background-color: rgb(193, 223, 196,1.0);
+}
