@@ -1,6 +1,6 @@
 ---
-title: "04启蒙教育_蒙卦第四"
-description: "04启蒙教育_蒙卦第四"
+title: "04_0启蒙教育_蒙卦第四"
+description: "04_0启蒙教育_蒙卦第四"
 categories:
   - 学习
 tags:
