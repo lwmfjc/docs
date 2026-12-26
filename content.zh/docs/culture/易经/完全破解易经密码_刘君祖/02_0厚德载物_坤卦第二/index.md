@@ -1,6 +1,6 @@
 ---
-title: "02厚德载物_坤卦第二"
-description: "02厚德载物_坤卦第二"
+title: "02_0厚德载物_坤卦第二"
+description: "02_0厚德载物_坤卦第二"
 categories:
   - 学习
 tags:
