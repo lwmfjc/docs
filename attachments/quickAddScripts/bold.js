@@ -1,3 +1,4 @@
+
 // QuickAdd Macro: Toggle Bold Markdown with Smart Replacement
 // 功能：对选中的文本前面和后面各添加**，如果没有选中文本且光标前后各是**（即光标在****正中间时），删除****
 // 新增功能：选中文本时，将[数字]、(数字)或①-㊿替换为对应的译文内容
@@ -19,42 +20,44 @@ async function start(quickAddApi) {
     }
 
     let selection = editor.getSelection();
-    
-    // 新增：清理每行首尾空格
+
+    // 清理每行首尾空格
     selection = selection
         .split('\n')
         .map(line => line.replace(/^\s+|\s+$/g, ''))
         .join('\n');
-    
+
     const cursor = editor.getCursor();
 
     // 情况1：有选中文本
     if (selection) {
         const selectionStart = editor.getCursor('from');
         const selectionEnd = editor.getCursor('to');
-        
+
         let processedText = selection;
         let hasTranslationReplacement = false;
-        
-        // 新功能：如果包含[数字]、(数字)或①-㊿模式，尝试从选中文本中查找对应内容
+
+        // 如果包含[数字]、(数字)或①-㊿，尝试查找对应译文
         if (/\[\d+\]|\(\d+\)|[\u2460-\u2473\u3251-\u325F\u32B1-\u32BF]/.test(processedText)) {
-            // 直接从选中的文本中构建映射表
+
             const translationMap = buildTranslationMap(selection);
-            
+
             if (Object.keys(translationMap).length > 0) {
-                // 分离原文和译文部分
+
                 const separated = separateOriginalAndTranslation(selection);
-                
+
                 if (separated.originalContent) {
-                    // 处理原文内容：对每一行单独处理
+
+                    // 对每一行单独处理
                     const originalLines = separated.originalContent.split('\n');
+
                     const processedLines = originalLines.map(line => {
-                        if (line.trim() === '') return line; // 空行保持不变
-                        
-                        // 对每一行单独处理角标替换和加粗
+                        if (line.trim() === '') return line;
+
                         const parts = line.split(/(\[\d+\]|\(\d+\)|[\u2460-\u2473\u3251-\u325F\u32B1-\u32BF])/);
+
                         let processedLine = parts.map((part, index) => {
-                            // 如果是[数字]标记，替换为译文内容（不加**）
+
                             if (part.match(/\[(\d+)\]/)) {
                                 const number = part.match(/\[(\d+)\]/)[1];
                                 if (translationMap[number]) {
@@ -62,7 +65,6 @@ async function start(quickAddApi) {
                                     return ` ${translationMap[number]} `;
                                 }
                             }
-                            // 如果是(数字)标记，替换为译文内容（不加**）
                             else if (part.match(/\((\d+)\)/)) {
                                 const number = part.match(/\((\d+)\)/)[1];
                                 if (translationMap[number]) {
@@ -70,7 +72,6 @@ async function start(quickAddApi) {
                                     return ` ${translationMap[number]} `;
                                 }
                             }
-                            // 如果是①-㊿标记，替换为译文内容（不加**）
                             else if (part.match(/[\u2460-\u2473\u3251-\u325F\u32B1-\u32BF]/)) {
                                 const symbol = part;
                                 if (translationMap[symbol]) {
@@ -78,95 +79,147 @@ async function start(quickAddApi) {
                                     return ` ${translationMap[symbol]} `;
                                 }
                             }
-                            // 只有非空且不是译文内容的原文片段才加**
+
                             return part.trim() ? `**${part}**` : part;
+
                         }).join('');
-                        
+
                         return processedLine;
                     });
-                    
+
                     const processedOriginal = processedLines.join('\n');
-                    
-                    // 重新组合所有部分，保留标记行，但删除译文内容
+
                     processedText = separated.originalStart + processedOriginal + separated.originalEnd +
-                                   separated.translationStart + '\n\n'; // 只保留译文标记和两个空行，删除译文内容
+                                   separated.translationStart + '\n\n';
                 }
+
             } else {
-                // 如果没有找到译文映射，对每一行单独使用**  **替换角标
+
+                // 没有找到译文映射，对每一行单独替换角标
                 const lines = processedText.split('\n');
+
                 const processedLines = lines.map(line => {
                     if (line.trim() === '') return line;
                     return line.replace(/\[\d+\]|\(\d+\)|[\u2460-\u2473\u3251-\u325F\u32B1-\u32BF]/g, '**  **');
                 });
+
                 processedText = processedLines.join('\n');
             }
         }
-        
-        // 如果没有进行译文替换，执行原有的粗体切换逻辑
+
+        // 如果没有进行译文替换，执行粗体切换
         if (!hasTranslationReplacement && !/\[\d+\]|\(\d+\)|[\u2460-\u2473\u3251-\u325F\u32B1-\u32BF]/.test(selection)) {
-            if (processedText.startsWith('**') && processedText.endsWith('**')) {
-                // 删除前后的**
-                const newText = processedText.slice(2, -2);
-                editor.replaceSelection(newText);
-                
-                // 重新选中文本
-                const newLength = newText.length;
-                editor.setSelection(
-                    { line: selectionStart.line, ch: selectionStart.ch },
-                    { line: selectionStart.line, ch: selectionStart.ch + newLength }
-                );
-            } else {
-                // 对多行文本：每一行单独添加**
-                const lines = processedText.split('\n');
-                const processedLines = lines.map(line => {
-                    if (line.trim() === '') return line; // 空行保持不变
-                    return `**${line}**`;
+
+            const lines = processedText.split('\n');
+
+            // 判断所有非空行是否都已经被**包围
+            const allBold = lines
+                .filter(line => line.trim() !== '')
+                .every(line => {
+                    let content = line;
+
+                    // 忽略末尾空格
+                    if (content.endsWith(' ')) {
+                        content = content.slice(0, -1);
+                    }
+
+                    return content.startsWith('**') && content.endsWith('**');
                 });
+
+            if (allBold) {
+
+                // 逐行取消粗体
+                const processedLines = lines.map(line => {
+                    if (line.trim() === '') return line;
+
+                    let content = line;
+
+                    // 移除末尾空格
+                    if (content.endsWith(' ')) {
+                        content = content.slice(0, -1);
+                    }
+
+                    // 移除两侧的**
+                    return content.slice(2, -2);
+                });
+
                 const newText = processedLines.join('\n');
-                
+
                 editor.replaceSelection(newText);
-                
-                // 重新选中文本（包含**）
-                const newLength = newText.length;
+
                 editor.setSelection(
                     { line: selectionStart.line, ch: selectionStart.ch },
-                    { line: selectionStart.line, ch: selectionStart.ch + newLength }
+                    { line: selectionStart.line, ch: selectionStart.ch + newText.length }
+                );
+
+            } else {
+
+                // 标点符号正则
+                const punctuation = /[，。！？；：、,.!?;:…—～·﹏﹑﹔﹕﹖﹗＂＇"'`~\-)\]}>）】》」』〕〉〗〙〛］｝”’」』]$/;
+
+                // 逐行添加粗体
+                const processedLines = lines.map(line => {
+
+                    // 空行保持不变
+                    if (line.trim() === '') return line;
+
+                    // 判断当前行最后一个字符是否为标点符号
+                    const needSpace = punctuation.test(line);
+
+                    return `**${line}**${needSpace ? " " : ""}`;
+                });
+
+                const newText = processedLines.join('\n');
+
+                editor.replaceSelection(newText);
+
+                // 重新选中处理后的文本
+                editor.setSelection(
+                    { line: selectionStart.line, ch: selectionStart.ch },
+                    { line: selectionStart.line, ch: selectionStart.ch + newText.length }
                 );
             }
+
         } else {
+
             // 如果进行了译文替换，直接替换文本
             editor.replaceSelection(processedText);
-            
+
             // 重新选中处理后的文本
-            const newLength = processedText.length;
             editor.setSelection(
                 { line: selectionStart.line, ch: selectionStart.ch },
-                { line: selectionStart.line, ch: selectionStart.ch + newLength }
+                { line: selectionStart.line, ch: selectionStart.ch + processedText.length }
             );
         }
+
         return;
     }
 
     // 情况2：没有选中文本，检查光标是否在****中间
     const lineContent = editor.getLine(cursor.line);
     const pos = cursor.ch;
-    
+
     // 检查光标前后各有两个*
-    if (pos >= 2 && 
-        lineContent.substring(pos - 2, pos) === "**" && 
-        lineContent.substring(pos, pos + 2) === "**") {
-        
+    if (
+        pos >= 2 &&
+        lineContent.substring(pos - 2, pos) === "**" &&
+        lineContent.substring(pos, pos + 2) === "**"
+    ) {
+
         // 删除前后的**
-        const newLineContent = lineContent.substring(0, pos - 2) + 
+        const newLineContent = lineContent.substring(0, pos - 2) +
                               lineContent.substring(pos + 2);
-        
+
         editor.setLine(cursor.line, newLineContent);
+
         // 将光标移动到删除后的位置
         editor.setCursor({ line: cursor.line, ch: pos - 2 });
+
     } else {
-        // 如果不在****中间，直接插入****并将光标放在中间
+
+        // 插入****并将光标放在中间
         editor.replaceSelection("****");
-        // 将光标移动到**中间
+
         editor.setCursor({ line: cursor.line, ch: cursor.ch + 2 });
     }
 }
@@ -231,28 +284,26 @@ function separateOriginalAndTranslation(fullText) {
 // 构建译文映射表 - 从译文部分构建
 function buildTranslationMap(selectedText) {
     const translationMap = {};
-    
+
     try {
         const separated = separateOriginalAndTranslation(selectedText);
-        
+
         if (!separated.translationContent) return translationMap;
-        
-        // 从译文部分匹配格式：[数字]译文内容 或 (数字)译文内容 或 ①-㊿译文内容
-        // 修改正则表达式以匹配[数字]、(数字)和①-㊿
+
+        // 匹配[数字]、(数字)和①-㊿
         const translationRegex = /(?:\[(\d+)\]|\((\d+)\)|([\u2460-\u2473\u3251-\u325F\u32B1-\u32BF]))([^\n\r\[\]]*)/g;
         let match;
-        
+
         while ((match = translationRegex.exec(separated.translationContent)) !== null) {
-            const numberBracket = match[1]; // [数字]格式的数字
-            const numberParenthesis = match[2]; // (数字)格式的数字
-            const symbol = match[3]; // ①-㊿格式的符号
+            const numberBracket = match[1];
+            const numberParenthesis = match[2];
+            const symbol = match[3];
             let content = match[4].trim();
-            
-            // 清理内容，移除开头的中英文冒号、逗号等
+
+            // 清理内容，移除开头和结尾的标点
             content = content.replace(/^[：:，,。\.\s]+/, '').replace(/[，,。\.\s]+$/, '');
-            
+
             if (content && content.length > 0) {
-                // 根据匹配到的类型存储到映射表
                 if (numberBracket) {
                     translationMap[numberBracket] = content;
                 } else if (numberParenthesis) {
@@ -262,9 +313,10 @@ function buildTranslationMap(selectedText) {
                 }
             }
         }
+
     } catch (error) {
         console.error("构建译文映射表时出错:", error);
     }
-    
+
     return translationMap;
 }
