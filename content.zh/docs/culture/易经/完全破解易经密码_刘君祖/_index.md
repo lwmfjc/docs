@@ -8,8 +8,8 @@ tags:
   - ROS2
   - EdouardRenard
   - ROS2ForBeginners
-date: 2026-12-21T22:10:41+08:00
-lastmod: 2026-12-21T22:10:41+08:00
+date: 2026-12-21T22:10:58+08:00
+lastmod: 2026-12-21T22:10:58+08:00
 cssAttach:
   - book03
 cssclasses:
