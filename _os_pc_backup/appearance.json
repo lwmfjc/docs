@@ -1,7 +1,7 @@
 {
   "cssTheme": "Border",
   "baseFontSizeAction": true,
-  "baseFontSize": 22,
+  "baseFontSize": 26,
   "showViewHeader": true,
   "enabledCssSnippets": [
     "book",
@@ -9,9 +9,9 @@
     "book-guwen01",
     "bg",
     "book-base",
+    "book01",
     "book02",
-    "book03",
-    "book01"
+    "book03"
   ],
   "textFontFamily": "霞鹜文楷等宽",
   "showRibbon": true,

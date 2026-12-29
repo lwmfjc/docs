@@ -1,13 +1,8 @@
 {
-  "lastVersion": "4.1.1",
+  "lastVersion": "4.1.4",
   "aestheticStyle": "default",
   "positionStyle": "following",
   "menuCommands": [
-    {
-      "id": "editing-toolbar:ai-tools",
-      "name": "AI Tools",
-      "icon": "lucide-sparkles"
-    },
     {
       "id": "zenmode:toggle-zen-mode",
       "name": "ZenMode_Toggle",
@@ -24,8 +19,13 @@
       "icon": "paintbrush"
     },
     {
+      "id": "editor:insert-codeblock",
+      "name": "多行代码块```",
+      "icon": "lucide-code"
+    },
+    {
       "id": "editor:toggle-code",
-      "name": "代码块`",
+      "name": "行内代码块`",
       "icon": "code-2"
     },
     {
@@ -144,11 +144,6 @@
   ],
   "followingCommands": [
     {
-      "id": "editing-toolbar:ai-tools",
-      "name": "AI Tools",
-      "icon": "lucide-sparkles"
-    },
-    {
       "id": "zenmode:toggle-zen-mode",
       "name": "ZenMode_Toggle",
       "icon": "fullscreen"
@@ -180,11 +175,6 @@
     }
   ],
   "topCommands": [
-    {
-      "id": "editing-toolbar:ai-tools",
-      "name": "AI Tools",
-      "icon": "lucide-sparkles"
-    },
     {
       "id": "editing-toolbar:editor-undo",
       "name": "Undo editor",
@@ -452,20 +442,8 @@
       "icon": "exit-fullscreen"
     }
   ],
-  "fixedCommands": [
-    {
-      "id": "editing-toolbar:ai-tools",
-      "name": "AI Tools",
-      "icon": "lucide-sparkles"
-    }
-  ],
-  "mobileCommands": [
-    {
-      "id": "editing-toolbar:ai-tools",
-      "name": "AI Tools",
-      "icon": "lucide-sparkles"
-    }
-  ],
+  "fixedCommands": [],
+  "mobileCommands": [],
   "enableMultipleConfig": false,
   "enableTopToolbar": false,
   "enableFollowingToolbar": true,
@@ -475,7 +453,7 @@
   "cMenuVisibility": true,
   "cMenuBottomValue": 4.25,
   "cMenuNumRows": 1,
-  "cMenuWidth": 280,
+  "cMenuWidth": 32,
   "cMenuFontColor": "#2DC26B",
   "cMenuBackgroundColor": "#d3f8b6",
   "autohide": false,
@@ -527,8 +505,8 @@
   "toolbarIconSize": 18,
   "useCurrentLineForRegex": false,
   "ai": {
-    "enabled": true,
-    "showAIContextMenu": true,
+    "enabled": false,
+    "showAIContextMenu": false,
     "consentAccepted": true,
     "onboardingShown": true,
     "providerMode": "pkmer-first",
@@ -552,7 +530,7 @@
       "tokenExpiresAt": 0,
       "userInfo": null
     },
-    "enableCustomModel": false,
+    "enableCustomModel": true,
     "customModel": {
       "apiFormat": "openai-compatible",
       "baseUrl": "",

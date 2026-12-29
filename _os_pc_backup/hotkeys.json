@@ -97,23 +97,6 @@
       "key": "Q"
     }
   ],
-  "editor:toggle-highlight": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "Q"
-    }
-  ],
-  "editor:toggle-code": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "C"
-    }
-  ],
   "editor:toggle-strikethrough": [
     {
       "modifiers": [
@@ -150,14 +133,6 @@
     }
   ],
   "editor:toggle-bold": [],
-  "quickadd:choice:7ed51f75-61fd-4656-ba02-41cb3bd6218c": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "B"
-    }
-  ],
   "app:toggle-left-sidebar": [
     {
       "modifiers": [
@@ -197,6 +172,58 @@
         "Mod"
       ],
       "key": "F"
+    }
+  ],
+  "editor:insert-codeblock": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "C"
+    }
+  ],
+  "editor:toggle-code": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "X"
+    }
+  ],
+  "quickadd:choice:7ed51f75-61fd-4656-ba02-41cb3bd6218c": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "B"
+    }
+  ],
+  "editor:toggle-source": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "S"
+    }
+  ],
+  "quickadd:choice:7d8f9042-bdab-4e79-abc4-80ebf66441e0": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "Q"
+    }
+  ],
+  "editor:toggle-italics": [],
+  "quickadd:choice:93d4f6d7-09bb-40d4-83db-4231cb73d9c8": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "I"
     }
   ]
 }

@@ -12,7 +12,6 @@
   "Appearance-light@@border-radius-activated-tab-header-light": "6px",
   "Appearance-light@@shadow-activated-tab-header-light": "0px 3px 0px var(--background-primary),0px 12px 0px -6px var(--color-accent)",
   "Appearance-light@@mod-left-split-background-select-light": "mod-left-split-background-customize-light",
-  "Appearance-light@@background-mod-left-split-light": "#C1DFC4",
   "Appearance-light@@mod-right-split-background-select-light": "mod-right-split-background-customize-light",
   "Appearance-light@@mod-root-split-background-select-light": "mod-root-split-background-customize-light",
   "Appearance-light@@background-mod-root-split-light": "#C1DFC4",
@@ -81,5 +80,8 @@
   "Appearance-dark@@link-external-color-hover@@dark": "#A8A8A8",
   "Appearance-dark@@input-radius-dark": 6,
   "Appearance-dark@@input-shadow-dark": "inset 0 0 0 1px rgba(205, 217, 229, 0.1)",
-  "Appearance-dark@@input-shadow-hover-dark": "inset 0 0 0 1px rgb(118, 131, 144)"
+  "Appearance-dark@@input-shadow-hover-dark": "inset 0 0 0 1px rgb(118, 131, 144)",
+  "Appearance-light@@card-layout-open-light": false,
+  "Appearance-light@@background-mod-left-split-light": "#C1DFC4",
+  "Editor@@heading-indicator-off": false
 }

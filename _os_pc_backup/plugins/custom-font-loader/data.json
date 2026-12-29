@@ -1,7 +1,18 @@
 {
   "font_folder": "static/fonts/",
-  "font": "LXGWWenKaiMono-Medium.ttf",
-  "force_mode": false,
-  "custom_css_mode": false,
-  "custom_css": ":root * {\n\t\t--font-default: LXGWWenKaiMono-Medium;\n\t\t--default-font: LXGWWenKaiMono-Medium;\n\t\t--font-family-editor: LXGWWenKaiMono-Medium;\n\t\t--font-monospace-default: LXGWWenKaiMono-Medium,\n\t\t--font-interface-override: LXGWWenKaiMono-Medium,\n\t\t--font-text-override: LXGWWenKaiMono-Medium,\n\t\t--font-monospace-override: LXGWWenKaiMono-Medium,\t\n\t}\n"
+  "interface_font": [
+    "static/fonts/LXGWWenKaiMono-Medium.ttf",
+    ".obsidian/fonts/LXGWWenKaiMono-Medium.ttf"
+  ],
+  "text_font": [
+    "static/fonts/LXGWWenKaiMono-Medium.ttf",
+    ".obsidian/fonts/LXGWWenKaiMono-Medium.ttf"
+  ],
+  "monospace_font": [
+    "static/fonts/LXGWWenKaiMono-Medium.ttf",
+    ".obsidian/fonts/LXGWWenKaiMono-Medium.ttf"
+  ],
+  "extra_fonts": [],
+  "emoji_support": true,
+  "force_mode": true
 }

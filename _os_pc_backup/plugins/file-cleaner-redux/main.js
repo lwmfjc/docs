@@ -121,7 +121,8 @@ var enUS = {
           Folders that should be excluded during cleanup, all other folders will be scanned.
           Paths are case-sensitive.
           One folder per line.
-          Supports regular expressions (wildcard matching can be done using \`.*\`)`
+          Supports regular expressions (wildcard matching can be done using \`.*\`)
+          Ignored if empty.`
         },
         Included: {
           Label: "Included folders",
@@ -131,9 +132,9 @@ var enUS = {
           One folder per line.
           Supports regular expressions (wildcard matching can be done using \`.*\`)`
         },
-        Label: "Excluded / Included folders",
+        Label: "Folder filtering",
         Placeholder: "Example:\nfolder/subfolder\nfolder2/subfolder2",
-        Description: "The folders below should be excluded from or included in the cleanup process."
+        Description: "Wether the folders listed below should be excluded or included during cleanup"
       }
     },
     Files: {
@@ -141,7 +142,7 @@ var enUS = {
       Attachments: {
         Excluded: {
           Label: "Excluded attachment extensions",
-          Description: "List of extensions that should be ignored during cleanup, all other files are included, the `.*` wildcard can be used to select all extensions. Comma-separated.",
+          Description: "List of extensions that should be ignored during cleanup, all other files are included, the `.*` wildcard can be used to select all extensions. Comma-separated. Ignored if empty.",
           Placeholder: "Example:.jpg, .png, .pdf, .*"
         },
         Included: {
@@ -149,8 +150,8 @@ var enUS = {
           Description: "List of extensions that should be included during cleanup, all other files are ignored, the `.*` wildcard can be used to select all extensions. Comma-separated.",
           Placeholder: "Example:.jpg, .png, .pdf, .*"
         },
-        Label: "Excluded / Included extensions",
-        Description: "The attachment extensions below should be excluded from or included in the cleanup process."
+        Label: "Attachment extension filtering",
+        Description: "Wether the extensions listed below should be excluded or included during cleanup"
       },
       FileAgeThreshold: {
         Label: "File age threshold",
@@ -531,9 +532,11 @@ var FileCleanerSettingTab = class extends import_obsidian4.PluginSettingTab {
         yield this.plugin.saveSettings();
       }));
     });
-    new import_obsidian4.Setting(containerEl).setName(translate().Settings.Folders.FolderFiltering.Label).setDesc(translate().Settings.Folders.FolderFiltering.Description).addToggle((toggle) => {
-      toggle.setValue(Boolean(this.plugin.settings.excludeInclude));
-      toggle.onChange((value) => __async(this, null, function* () {
+    new import_obsidian4.Setting(containerEl).setName(translate().Settings.Folders.FolderFiltering.Label).setDesc(translate().Settings.Folders.FolderFiltering.Description).addDropdown((component2) => {
+      component2.addOption("0", "Excluded");
+      component2.addOption("1", "Included");
+      component2.setValue(String(this.plugin.settings.excludeInclude));
+      component2.onChange((value) => __async(this, null, function* () {
         this.plugin.settings.excludeInclude = Number(value);
         yield this.plugin.saveSettings();
         this.display();
@@ -559,11 +562,13 @@ var FileCleanerSettingTab = class extends import_obsidian4.PluginSettingTab {
       });
     });
     new import_obsidian4.Setting(containerEl).setName(translate().Settings.Files.Header).setHeading();
-    new import_obsidian4.Setting(containerEl).setName(translate().Settings.Files.Attachments.Label).setDesc(translate().Settings.Files.Attachments.Description).addToggle((toggle) => {
-      toggle.setValue(
-        Boolean(this.plugin.settings.attachmentsExcludeInclude)
+    new import_obsidian4.Setting(containerEl).setName(translate().Settings.Files.Attachments.Label).setDesc(translate().Settings.Files.Attachments.Description).addDropdown((component2) => {
+      component2.addOption("0", "Excluded");
+      component2.addOption("1", "Included");
+      component2.setValue(
+        String(this.plugin.settings.attachmentsExcludeInclude)
       );
-      toggle.onChange((value) => __async(this, null, function* () {
+      component2.onChange((value) => __async(this, null, function* () {
         this.plugin.settings.attachmentsExcludeInclude = Number(value);
         yield this.plugin.saveSettings();
         this.display();
@@ -860,7 +865,7 @@ var _a, _b;
 var node_env = (_b = (_a = globalThis.process) == null ? void 0 : _a.env) == null ? void 0 : _b.NODE_ENV;
 var dev_fallback_default = node_env && !node_env.toLowerCase().startsWith("prod");
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/shared/utils.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/shared/utils.js
 var is_array = Array.isArray;
 var index_of = Array.prototype.indexOf;
 var includes = Array.prototype.includes;
@@ -910,7 +915,7 @@ function to_array(value, n) {
   return array;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/constants.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/constants.js
 var DERIVED = 1 << 1;
 var EFFECT = 1 << 2;
 var RENDER_EFFECT = 1 << 3;
@@ -919,6 +924,7 @@ var BLOCK_EFFECT = 1 << 4;
 var BRANCH_EFFECT = 1 << 5;
 var ROOT_EFFECT = 1 << 6;
 var BOUNDARY_EFFECT = 1 << 7;
+var PAUSED = 1 << 8;
 var CONNECTED = 1 << 9;
 var CLEAN = 1 << 10;
 var DIRTY = 1 << 11;
@@ -938,6 +944,7 @@ var REACTION_IS_UPDATING = 1 << 21;
 var ASYNC = 1 << 22;
 var ERROR_VALUE = 1 << 23;
 var STATE_SYMBOL = /* @__PURE__ */ Symbol("$state");
+var COMPONENT_SYMBOL = /* @__PURE__ */ Symbol("component");
 var LEGACY_PROPS = /* @__PURE__ */ Symbol("legacy props");
 var LOADING_ATTR_SYMBOL = /* @__PURE__ */ Symbol("");
 var PROXY_PATH_SYMBOL = /* @__PURE__ */ Symbol("proxy path");
@@ -963,7 +970,208 @@ var ELEMENT_NODE = 1;
 var TEXT_NODE = 3;
 var COMMENT_NODE = 8;
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/shared/errors.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/constants.js
+var EACH_ITEM_REACTIVE = 1;
+var EACH_INDEX_REACTIVE = 1 << 1;
+var EACH_IS_CONTROLLED = 1 << 2;
+var EACH_IS_ANIMATED = 1 << 3;
+var EACH_ITEM_IMMUTABLE = 1 << 4;
+var PROPS_IS_IMMUTABLE = 1;
+var PROPS_IS_RUNES = 1 << 1;
+var PROPS_IS_UPDATED = 1 << 2;
+var PROPS_IS_BINDABLE = 1 << 3;
+var PROPS_IS_LAZY_INITIAL = 1 << 4;
+var TRANSITION_OUT = 1 << 1;
+var TRANSITION_GLOBAL = 1 << 2;
+var TEMPLATE_FRAGMENT = 1;
+var TEMPLATE_USE_IMPORT_NODE = 1 << 1;
+var TEMPLATE_USE_SVG = 1 << 2;
+var TEMPLATE_USE_MATHML = 1 << 3;
+var HYDRATION_START = "[";
+var HYDRATION_START_ELSE = "[!";
+var HYDRATION_START_FAILED = "[?";
+var HYDRATION_END = "]";
+var HYDRATION_ERROR = {};
+var ELEMENT_PRESERVE_ATTRIBUTE_CASE = 1 << 1;
+var ELEMENT_IS_INPUT = 1 << 2;
+var UNINITIALIZED = /* @__PURE__ */ Symbol("uninitialized");
+var FILENAME = /* @__PURE__ */ Symbol("filename");
+var NAMESPACE_HTML = "http://www.w3.org/1999/xhtml";
+var NAMESPACE_SVG = "http://www.w3.org/2000/svg";
+var ATTACHMENT_KEY = "@attach";
+
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/warnings.js
+var bold = "font-weight: bold";
+var normal = "font-weight: normal";
+function await_reactivity_loss(name) {
+  if (dev_fallback_default) {
+    console.warn(`%c[svelte] await_reactivity_loss
+%cDetected reactivity loss when reading \`${name}\`. This happens when state is read in an async function after an earlier \`await\`
+https://svelte.dev/e/await_reactivity_loss`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/await_reactivity_loss`);
+  }
+}
+function await_waterfall(name, location) {
+  if (dev_fallback_default) {
+    console.warn(`%c[svelte] await_waterfall
+%cAn async derived, \`${name}\` (${location}) was not read immediately after it resolved. This often indicates an unnecessary waterfall, which can slow down your app
+https://svelte.dev/e/await_waterfall`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/await_waterfall`);
+  }
+}
+function derived_inert() {
+  if (dev_fallback_default) {
+    console.warn(`%c[svelte] derived_inert
+%cReading a derived belonging to a now-destroyed effect may result in stale values
+https://svelte.dev/e/derived_inert`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/derived_inert`);
+  }
+}
+function hydration_attribute_changed(attribute, html2, value) {
+  if (dev_fallback_default) {
+    console.warn(`%c[svelte] hydration_attribute_changed
+%cThe \`${attribute}\` attribute on \`${html2}\` changed its value between server and client renders. The client value, \`${value}\`, will be ignored in favour of the server value
+https://svelte.dev/e/hydration_attribute_changed`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/hydration_attribute_changed`);
+  }
+}
+function hydration_mismatch(location) {
+  if (dev_fallback_default) {
+    console.warn(
+      `%c[svelte] hydration_mismatch
+%c${location ? `Hydration failed because the initial UI does not match what was rendered on the server. The error occurred near ${location}` : "Hydration failed because the initial UI does not match what was rendered on the server"}
+https://svelte.dev/e/hydration_mismatch`,
+      bold,
+      normal
+    );
+  } else {
+    console.warn(`https://svelte.dev/e/hydration_mismatch`);
+  }
+}
+function lifecycle_double_unmount() {
+  if (dev_fallback_default) {
+    console.warn(`%c[svelte] lifecycle_double_unmount
+%cTried to unmount a component that was not mounted
+https://svelte.dev/e/lifecycle_double_unmount`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/lifecycle_double_unmount`);
+  }
+}
+function select_multiple_invalid_value() {
+  if (dev_fallback_default) {
+    console.warn(`%c[svelte] select_multiple_invalid_value
+%cThe \`value\` property of a \`<select multiple>\` element should be an array, but it received a non-array value. The selection will be kept as is.
+https://svelte.dev/e/select_multiple_invalid_value`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/select_multiple_invalid_value`);
+  }
+}
+function state_proxy_equality_mismatch(operator) {
+  if (dev_fallback_default) {
+    console.warn(`%c[svelte] state_proxy_equality_mismatch
+%cReactive \`$state(...)\` proxies and the values they proxy have different identities. Because of this, comparisons with \`${operator}\` will produce unexpected results
+https://svelte.dev/e/state_proxy_equality_mismatch`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/state_proxy_equality_mismatch`);
+  }
+}
+function svelte_boundary_reset_noop() {
+  if (dev_fallback_default) {
+    console.warn(`%c[svelte] svelte_boundary_reset_noop
+%cA \`<svelte:boundary>\` \`reset\` function only resets the boundary the first time it is called
+https://svelte.dev/e/svelte_boundary_reset_noop`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/svelte_boundary_reset_noop`);
+  }
+}
+
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/hydration.js
+var hydrating = false;
+function set_hydrating(value) {
+  hydrating = value;
+}
+var hydrate_node;
+function set_hydrate_node(node) {
+  if (node === null) {
+    hydration_mismatch();
+    throw HYDRATION_ERROR;
+  }
+  return hydrate_node = node;
+}
+function hydrate_next() {
+  return set_hydrate_node(get_next_sibling(hydrate_node));
+}
+function reset(node) {
+  if (!hydrating) return;
+  if (get_next_sibling(hydrate_node) !== null) {
+    hydration_mismatch();
+    throw HYDRATION_ERROR;
+  }
+  hydrate_node = node;
+}
+function next(count = 1) {
+  if (hydrating) {
+    var i = count;
+    var node = hydrate_node;
+    while (i--) {
+      node = /** @type {TemplateNode} */
+      get_next_sibling(node);
+    }
+    hydrate_node = node;
+  }
+}
+function skip_nodes(remove = true) {
+  var depth = 0;
+  var node = hydrate_node;
+  while (true) {
+    if (node.nodeType === COMMENT_NODE) {
+      var data = (
+        /** @type {Comment} */
+        node.data
+      );
+      if (data === HYDRATION_END) {
+        if (depth === 0) return node;
+        depth -= 1;
+      } else if (data === HYDRATION_START || data === HYDRATION_START_ELSE || // "[1", "[2", etc. for if blocks
+      data[0] === "[" && !isNaN(Number(data.slice(1)))) {
+        depth += 1;
+      }
+    }
+    var next2 = (
+      /** @type {TemplateNode} */
+      get_next_sibling(node)
+    );
+    if (remove) node.remove();
+    node = next2;
+  }
+}
+function read_hydration_instruction(node) {
+  if (!node || node.nodeType !== COMMENT_NODE) {
+    hydration_mismatch();
+    throw HYDRATION_ERROR;
+  }
+  return (
+    /** @type {Comment} */
+    node.data
+  );
+}
+
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/equality.js
+function equals(value) {
+  return value === this.v;
+}
+function safe_not_equal(a, b) {
+  return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
+}
+function safe_equals(value) {
+  return !safe_not_equal(value, this.v);
+}
+
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/shared/errors.js
 function invariant_violation(message) {
   if (dev_fallback_default) {
     const error = new Error(`invariant_violation
@@ -976,7 +1184,7 @@ https://svelte.dev/e/invariant_violation`);
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/errors.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/errors.js
 function async_derived_orphan() {
   if (dev_fallback_default) {
     const error = new Error(`async_derived_orphan
@@ -1143,217 +1351,7 @@ https://svelte.dev/e/svelte_boundary_reset_onerror`);
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/constants.js
-var EACH_ITEM_REACTIVE = 1;
-var EACH_INDEX_REACTIVE = 1 << 1;
-var EACH_IS_CONTROLLED = 1 << 2;
-var EACH_IS_ANIMATED = 1 << 3;
-var EACH_ITEM_IMMUTABLE = 1 << 4;
-var PROPS_IS_IMMUTABLE = 1;
-var PROPS_IS_RUNES = 1 << 1;
-var PROPS_IS_UPDATED = 1 << 2;
-var PROPS_IS_BINDABLE = 1 << 3;
-var PROPS_IS_LAZY_INITIAL = 1 << 4;
-var TRANSITION_OUT = 1 << 1;
-var TRANSITION_GLOBAL = 1 << 2;
-var TEMPLATE_FRAGMENT = 1;
-var TEMPLATE_USE_IMPORT_NODE = 1 << 1;
-var TEMPLATE_USE_SVG = 1 << 2;
-var TEMPLATE_USE_MATHML = 1 << 3;
-var HYDRATION_START = "[";
-var HYDRATION_START_ELSE = "[!";
-var HYDRATION_START_FAILED = "[?";
-var HYDRATION_END = "]";
-var HYDRATION_ERROR = {};
-var ELEMENT_PRESERVE_ATTRIBUTE_CASE = 1 << 1;
-var ELEMENT_IS_INPUT = 1 << 2;
-var UNINITIALIZED = /* @__PURE__ */ Symbol("uninitialized");
-var FILENAME = /* @__PURE__ */ Symbol("filename");
-var NAMESPACE_HTML = "http://www.w3.org/1999/xhtml";
-var NAMESPACE_SVG = "http://www.w3.org/2000/svg";
-var ATTACHMENT_KEY = "@attach";
-
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/warnings.js
-var bold = "font-weight: bold";
-var normal = "font-weight: normal";
-function await_reactivity_loss(name) {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] await_reactivity_loss
-%cDetected reactivity loss when reading \`${name}\`. This happens when state is read in an async function after an earlier \`await\`
-https://svelte.dev/e/await_reactivity_loss`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/await_reactivity_loss`);
-  }
-}
-function await_waterfall(name, location) {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] await_waterfall
-%cAn async derived, \`${name}\` (${location}) was not read immediately after it resolved. This often indicates an unnecessary waterfall, which can slow down your app
-https://svelte.dev/e/await_waterfall`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/await_waterfall`);
-  }
-}
-function derived_inert() {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] derived_inert
-%cReading a derived belonging to a now-destroyed effect may result in stale values
-https://svelte.dev/e/derived_inert`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/derived_inert`);
-  }
-}
-function hydration_attribute_changed(attribute, html2, value) {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] hydration_attribute_changed
-%cThe \`${attribute}\` attribute on \`${html2}\` changed its value between server and client renders. The client value, \`${value}\`, will be ignored in favour of the server value
-https://svelte.dev/e/hydration_attribute_changed`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/hydration_attribute_changed`);
-  }
-}
-function hydration_mismatch(location) {
-  if (dev_fallback_default) {
-    console.warn(
-      `%c[svelte] hydration_mismatch
-%c${location ? `Hydration failed because the initial UI does not match what was rendered on the server. The error occurred near ${location}` : "Hydration failed because the initial UI does not match what was rendered on the server"}
-https://svelte.dev/e/hydration_mismatch`,
-      bold,
-      normal
-    );
-  } else {
-    console.warn(`https://svelte.dev/e/hydration_mismatch`);
-  }
-}
-function lifecycle_double_unmount() {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] lifecycle_double_unmount
-%cTried to unmount a component that was not mounted
-https://svelte.dev/e/lifecycle_double_unmount`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/lifecycle_double_unmount`);
-  }
-}
-function select_multiple_invalid_value() {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] select_multiple_invalid_value
-%cThe \`value\` property of a \`<select multiple>\` element should be an array, but it received a non-array value. The selection will be kept as is.
-https://svelte.dev/e/select_multiple_invalid_value`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/select_multiple_invalid_value`);
-  }
-}
-function state_proxy_equality_mismatch(operator) {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] state_proxy_equality_mismatch
-%cReactive \`$state(...)\` proxies and the values they proxy have different identities. Because of this, comparisons with \`${operator}\` will produce unexpected results
-https://svelte.dev/e/state_proxy_equality_mismatch`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/state_proxy_equality_mismatch`);
-  }
-}
-function state_proxy_unmount() {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] state_proxy_unmount
-%cTried to unmount a state proxy, rather than a component
-https://svelte.dev/e/state_proxy_unmount`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/state_proxy_unmount`);
-  }
-}
-function svelte_boundary_reset_noop() {
-  if (dev_fallback_default) {
-    console.warn(`%c[svelte] svelte_boundary_reset_noop
-%cA \`<svelte:boundary>\` \`reset\` function only resets the boundary the first time it is called
-https://svelte.dev/e/svelte_boundary_reset_noop`, bold, normal);
-  } else {
-    console.warn(`https://svelte.dev/e/svelte_boundary_reset_noop`);
-  }
-}
-
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/hydration.js
-var hydrating = false;
-function set_hydrating(value) {
-  hydrating = value;
-}
-var hydrate_node;
-function set_hydrate_node(node) {
-  if (node === null) {
-    hydration_mismatch();
-    throw HYDRATION_ERROR;
-  }
-  return hydrate_node = node;
-}
-function hydrate_next() {
-  return set_hydrate_node(get_next_sibling(hydrate_node));
-}
-function reset(node) {
-  if (!hydrating) return;
-  if (get_next_sibling(hydrate_node) !== null) {
-    hydration_mismatch();
-    throw HYDRATION_ERROR;
-  }
-  hydrate_node = node;
-}
-function next(count = 1) {
-  if (hydrating) {
-    var i = count;
-    var node = hydrate_node;
-    while (i--) {
-      node = /** @type {TemplateNode} */
-      get_next_sibling(node);
-    }
-    hydrate_node = node;
-  }
-}
-function skip_nodes(remove = true) {
-  var depth = 0;
-  var node = hydrate_node;
-  while (true) {
-    if (node.nodeType === COMMENT_NODE) {
-      var data = (
-        /** @type {Comment} */
-        node.data
-      );
-      if (data === HYDRATION_END) {
-        if (depth === 0) return node;
-        depth -= 1;
-      } else if (data === HYDRATION_START || data === HYDRATION_START_ELSE || // "[1", "[2", etc. for if blocks
-      data[0] === "[" && !isNaN(Number(data.slice(1)))) {
-        depth += 1;
-      }
-    }
-    var next2 = (
-      /** @type {TemplateNode} */
-      get_next_sibling(node)
-    );
-    if (remove) node.remove();
-    node = next2;
-  }
-}
-function read_hydration_instruction(node) {
-  if (!node || node.nodeType !== COMMENT_NODE) {
-    hydration_mismatch();
-    throw HYDRATION_ERROR;
-  }
-  return (
-    /** @type {Comment} */
-    node.data
-  );
-}
-
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/equality.js
-function equals(value) {
-  return value === this.v;
-}
-function safe_not_equal(a, b) {
-  return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
-}
-function safe_equals(value) {
-  return !safe_not_equal(value, this.v);
-}
-
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/flags/index.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/flags/index.js
 var async_mode_flag = false;
 var legacy_mode_flag = false;
 var tracing_mode_flag = false;
@@ -1361,7 +1359,7 @@ function enable_legacy_mode_flag() {
   legacy_mode_flag = true;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dev/tracing.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dev/tracing.js
 var tracing_expressions = null;
 function tag(source2, label) {
   source2.label = label;
@@ -1374,7 +1372,7 @@ function tag_proxy(value, label) {
   return value;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/shared/dev.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/shared/dev.js
 function get_error(label) {
   const error = new Error();
   const stack2 = get_stack();
@@ -1424,7 +1422,7 @@ function invariant(condition, message) {
   if (!condition) invariant_violation(message);
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/context.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/context.js
 var component_context = null;
 function set_component_context(context) {
   component_context = context;
@@ -1477,16 +1475,17 @@ function pop(component2) {
   if (dev_fallback_default) {
     dev_current_component_function = (_a5 = component_context == null ? void 0 : component_context.function) != null ? _a5 : null;
   }
-  return component2 != null ? component2 : (
-    /** @type {T} */
-    {}
-  );
+  return mark_as_component(component2);
+}
+function mark_as_component(component2 = {}) {
+  define_property(component2, COMPONENT_SYMBOL, { value: true });
+  return component2;
 }
 function is_runes() {
   return !legacy_mode_flag || component_context !== null && component_context.l === null;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/task.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/task.js
 var micro_tasks = [];
 function run_micro_tasks() {
   var tasks = micro_tasks;
@@ -1508,81 +1507,7 @@ function flush_tasks() {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/error-handling.js
-var adjustments = /* @__PURE__ */ new WeakMap();
-function handle_error(error) {
-  var effect2 = active_effect;
-  if (effect2 === null) {
-    active_reaction.f |= ERROR_VALUE;
-    return error;
-  }
-  if (dev_fallback_default && error instanceof Error && !adjustments.has(error)) {
-    adjustments.set(error, get_adjustments(error, effect2));
-  }
-  if ((effect2.f & REACTION_RAN) === 0 && (effect2.f & EFFECT) === 0) {
-    if (dev_fallback_default && !effect2.parent && error instanceof Error) {
-      apply_adjustments(error);
-    }
-    throw error;
-  }
-  invoke_error_boundary(error, effect2);
-}
-function invoke_error_boundary(error, effect2) {
-  if (effect2 !== null && (effect2.f & DESTROYED) !== 0) {
-    return;
-  }
-  while (effect2 !== null) {
-    if ((effect2.f & BOUNDARY_EFFECT) !== 0) {
-      if ((effect2.f & REACTION_RAN) === 0) {
-        throw error;
-      }
-      try {
-        effect2.b.error(error);
-        return;
-      } catch (e) {
-        error = e;
-      }
-    }
-    effect2 = effect2.parent;
-  }
-  if (dev_fallback_default && error instanceof Error) {
-    apply_adjustments(error);
-  }
-  throw error;
-}
-function get_adjustments(error, effect2) {
-  var _a5, _b3, _c2;
-  const message_descriptor = get_descriptor(error, "message");
-  if (message_descriptor && !message_descriptor.configurable) return;
-  var indent = is_firefox ? "  " : "	";
-  var component_stack = `
-${indent}in ${((_a5 = effect2.fn) == null ? void 0 : _a5.name) || "<unknown>"}`;
-  var context = effect2.ctx;
-  while (context !== null) {
-    component_stack += `
-${indent}in ${(_b3 = context.function) == null ? void 0 : _b3[FILENAME].split("/").pop()}`;
-    context = context.p;
-  }
-  return {
-    message: error.message + `
-${component_stack}
-`,
-    stack: (_c2 = error.stack) == null ? void 0 : _c2.split("\n").filter((line) => !line.includes("svelte/src/internal")).join("\n")
-  };
-}
-function apply_adjustments(error) {
-  const adjusted = adjustments.get(error);
-  if (adjusted) {
-    define_property(error, "message", {
-      value: adjusted.message
-    });
-    define_property(error, "stack", {
-      value: adjusted.stack
-    });
-  }
-}
-
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/status.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/status.js
 var STATUS_MASK = ~(DIRTY | MAYBE_DIRTY | CLEAN);
 function set_signal_status(signal, status) {
   signal.f = signal.f & STATUS_MASK | status;
@@ -1595,7 +1520,7 @@ function update_derived_status(derived2) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/utils.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/utils.js
 function clear_marked(deps) {
   if (deps === null) return;
   for (const dep of deps) {
@@ -1619,7 +1544,7 @@ function defer_effect(effect2, dirty_effects, maybe_dirty_effects) {
   set_signal_status(effect2, CLEAN);
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/store.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/store.js
 var legacy_is_updating_store = false;
 var is_store_binding = false;
 function capture_store_binding(fn) {
@@ -1632,7 +1557,7 @@ function capture_store_binding(fn) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/misc.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/misc.js
 function autofocus(dom, value) {
   if (value) {
     const body = document.body;
@@ -1670,7 +1595,7 @@ function add_form_reset_listener() {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/bindings/shared.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/bindings/shared.js
 function without_reactive_context(fn) {
   var previous_reaction = active_reaction;
   var previous_effect = active_effect;
@@ -1684,475 +1609,7 @@ function without_reactive_context(fn) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/reactivity/create-subscriber.js
-function createSubscriber(start) {
-  let subscribers = 0;
-  let version = source(0);
-  let stop;
-  if (dev_fallback_default) {
-    tag(version, "createSubscriber version");
-  }
-  return () => {
-    if (effect_tracking()) {
-      get2(version);
-      render_effect(() => {
-        if (subscribers === 0) {
-          stop = untrack(() => start(() => increment(version)));
-        }
-        subscribers += 1;
-        return () => {
-          queue_micro_task(() => {
-            subscribers -= 1;
-            if (subscribers === 0) {
-              stop == null ? void 0 : stop();
-              stop = void 0;
-              increment(version);
-            }
-          });
-        };
-      });
-    }
-  };
-}
-
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/blocks/boundary.js
-var flags = EFFECT_TRANSPARENT | EFFECT_PRESERVED;
-function boundary(node, props, children, transform_error) {
-  new Boundary(node, props, children, transform_error);
-}
-var _anchor, _hydrate_open, _props, _children, _effect, _main_effect, _pending_effect, _failed_effect, _offscreen_fragment, _local_pending_count, _pending_count, _pending_count_update_queued, _dirty_effects, _maybe_dirty_effects, _effect_pending, _effect_pending_subscriber, _Boundary_instances, hydrate_resolved_content_fn, hydrate_failed_content_fn, create_reset_fn, hydrate_pending_content_fn, render_fn, resolve_fn, run_fn, update_pending_count_fn, handle_error_fn;
-var Boundary = class {
-  /**
-   * @param {TemplateNode} node
-   * @param {BoundaryProps} props
-   * @param {((anchor: Node) => void)} children
-   * @param {((error: unknown) => unknown) | undefined} [transform_error]
-   */
-  constructor(node, props, children, transform_error) {
-    __privateAdd(this, _Boundary_instances);
-    /** @type {Boundary | null} */
-    __publicField(this, "parent");
-    __publicField(this, "is_pending", false);
-    /**
-     * API-level transformError transform function. Transforms errors before they reach the `failed` snippet.
-     * Inherited from parent boundary, or defaults to identity.
-     * @type {(error: unknown) => unknown}
-     */
-    __publicField(this, "transform_error");
-    /** @type {TemplateNode} */
-    __privateAdd(this, _anchor);
-    /** @type {TemplateNode | null} */
-    __privateAdd(this, _hydrate_open, hydrating ? hydrate_node : null);
-    /** @type {BoundaryProps} */
-    __privateAdd(this, _props);
-    /** @type {((anchor: Node) => void)} */
-    __privateAdd(this, _children);
-    /** @type {Effect} */
-    __privateAdd(this, _effect);
-    /** @type {Effect | null} */
-    __privateAdd(this, _main_effect, null);
-    /** @type {Effect | null} */
-    __privateAdd(this, _pending_effect, null);
-    /** @type {Effect | null} */
-    __privateAdd(this, _failed_effect, null);
-    /** @type {DocumentFragment | null} */
-    __privateAdd(this, _offscreen_fragment, null);
-    __privateAdd(this, _local_pending_count, 0);
-    __privateAdd(this, _pending_count, 0);
-    __privateAdd(this, _pending_count_update_queued, false);
-    /** @type {Set<Effect>} */
-    __privateAdd(this, _dirty_effects, /* @__PURE__ */ new Set());
-    /** @type {Set<Effect>} */
-    __privateAdd(this, _maybe_dirty_effects, /* @__PURE__ */ new Set());
-    /**
-     * A source containing the number of pending async deriveds/expressions.
-     * Only created if `$effect.pending()` is used inside the boundary,
-     * otherwise updating the source results in needless `Batch.ensure()`
-     * calls followed by no-op flushes
-     * @type {Source<number> | null}
-     */
-    __privateAdd(this, _effect_pending, null);
-    __privateAdd(this, _effect_pending_subscriber, createSubscriber(() => {
-      __privateSet(this, _effect_pending, source(__privateGet(this, _local_pending_count)));
-      if (dev_fallback_default) {
-        tag(__privateGet(this, _effect_pending), "$effect.pending()");
-      }
-      return () => {
-        __privateSet(this, _effect_pending, null);
-      };
-    }));
-    var _a5, _b3;
-    __privateSet(this, _anchor, node);
-    __privateSet(this, _props, props);
-    __privateSet(this, _children, (anchor) => {
-      var effect2 = (
-        /** @type {Effect} */
-        active_effect
-      );
-      effect2.b = this;
-      effect2.f |= BOUNDARY_EFFECT;
-      children(anchor);
-    });
-    this.parent = /** @type {Effect} */
-    active_effect.b;
-    this.transform_error = (_b3 = transform_error != null ? transform_error : (_a5 = this.parent) == null ? void 0 : _a5.transform_error) != null ? _b3 : ((e) => e);
-    __privateSet(this, _effect, block(() => {
-      if (hydrating) {
-        const comment2 = (
-          /** @type {Comment} */
-          __privateGet(this, _hydrate_open)
-        );
-        hydrate_next();
-        const server_rendered_pending = comment2.data === HYDRATION_START_ELSE;
-        const server_rendered_failed = comment2.data.startsWith(HYDRATION_START_FAILED);
-        if (server_rendered_failed) {
-          const serialized_error = JSON.parse(comment2.data.slice(HYDRATION_START_FAILED.length));
-          __privateMethod(this, _Boundary_instances, hydrate_failed_content_fn).call(this, serialized_error);
-        } else if (server_rendered_pending) {
-          __privateMethod(this, _Boundary_instances, hydrate_pending_content_fn).call(this);
-        } else {
-          __privateMethod(this, _Boundary_instances, hydrate_resolved_content_fn).call(this);
-        }
-      } else {
-        __privateMethod(this, _Boundary_instances, render_fn).call(this);
-      }
-    }, flags));
-    if (hydrating) {
-      __privateSet(this, _anchor, hydrate_node);
-    }
-  }
-  /**
-   * Defer an effect inside a pending boundary until the boundary resolves
-   * @param {Effect} effect
-   */
-  defer_effect(effect2) {
-    defer_effect(effect2, __privateGet(this, _dirty_effects), __privateGet(this, _maybe_dirty_effects));
-  }
-  /**
-   * Returns `false` if the effect exists inside a boundary whose pending snippet is shown
-   * @returns {boolean}
-   */
-  is_rendered() {
-    return !this.is_pending && (!this.parent || this.parent.is_rendered());
-  }
-  has_pending_snippet() {
-    return !!__privateGet(this, _props).pending;
-  }
-  /**
-   * Update the source that powers `$effect.pending()` inside this boundary,
-   * and controls when the current `pending` snippet (if any) is removed.
-   * Do not call from inside the class
-   * @param {1 | -1} d
-   * @param {Batch} batch
-   */
-  update_pending_count(d, batch) {
-    __privateMethod(this, _Boundary_instances, update_pending_count_fn).call(this, d, batch);
-    __privateSet(this, _local_pending_count, __privateGet(this, _local_pending_count) + d);
-    if (!__privateGet(this, _effect_pending) || __privateGet(this, _pending_count_update_queued)) return;
-    __privateSet(this, _pending_count_update_queued, true);
-    queue_micro_task(() => {
-      __privateSet(this, _pending_count_update_queued, false);
-      if (__privateGet(this, _effect_pending)) {
-        internal_set(__privateGet(this, _effect_pending), __privateGet(this, _local_pending_count));
-      }
-    });
-  }
-  get_effect_pending() {
-    __privateGet(this, _effect_pending_subscriber).call(this);
-    return get2(
-      /** @type {Source<number>} */
-      __privateGet(this, _effect_pending)
-    );
-  }
-  /** @param {unknown} error */
-  error(error) {
-    var _a5;
-    if (!__privateGet(this, _props).onerror && !__privateGet(this, _props).failed) {
-      throw error;
-    }
-    if ((_a5 = current_batch) == null ? void 0 : _a5.is_fork) {
-      if (__privateGet(this, _main_effect)) current_batch.skip_effect(__privateGet(this, _main_effect));
-      if (__privateGet(this, _pending_effect)) current_batch.skip_effect(__privateGet(this, _pending_effect));
-      if (__privateGet(this, _failed_effect)) current_batch.skip_effect(__privateGet(this, _failed_effect));
-      current_batch.oncommit(() => {
-        __privateMethod(this, _Boundary_instances, handle_error_fn).call(this, error);
-      });
-    } else {
-      __privateMethod(this, _Boundary_instances, handle_error_fn).call(this, error);
-    }
-  }
-};
-_anchor = new WeakMap();
-_hydrate_open = new WeakMap();
-_props = new WeakMap();
-_children = new WeakMap();
-_effect = new WeakMap();
-_main_effect = new WeakMap();
-_pending_effect = new WeakMap();
-_failed_effect = new WeakMap();
-_offscreen_fragment = new WeakMap();
-_local_pending_count = new WeakMap();
-_pending_count = new WeakMap();
-_pending_count_update_queued = new WeakMap();
-_dirty_effects = new WeakMap();
-_maybe_dirty_effects = new WeakMap();
-_effect_pending = new WeakMap();
-_effect_pending_subscriber = new WeakMap();
-_Boundary_instances = new WeakSet();
-hydrate_resolved_content_fn = function() {
-  try {
-    __privateSet(this, _main_effect, branch(() => __privateGet(this, _children).call(this, __privateGet(this, _anchor))));
-  } catch (error) {
-    this.error(error);
-  }
-};
-/**
- * @param {unknown} error The deserialized error from the server's hydration comment
- */
-hydrate_failed_content_fn = function(error) {
-  const failed = __privateGet(this, _props).failed;
-  const { reset: reset2, invoke_onerror } = __privateMethod(this, _Boundary_instances, create_reset_fn).call(this, error);
-  queue_micro_task(invoke_onerror);
-  if (!failed) return;
-  __privateSet(this, _failed_effect, branch(() => {
-    failed(
-      __privateGet(this, _anchor),
-      () => error,
-      () => reset2
-    );
-  }));
-};
-/**
- * Creates the `reset` function for a failed boundary, along with a function
- * that invokes `onerror` with it (if provided)
- * @param {unknown} error
- * @returns {{ reset: () => void, invoke_onerror: () => void }}
- */
-create_reset_fn = function(error) {
-  var did_reset = false;
-  var calling_on_error = false;
-  const reset2 = () => {
-    if (did_reset) {
-      svelte_boundary_reset_noop();
-      return;
-    }
-    did_reset = true;
-    if (calling_on_error) {
-      svelte_boundary_reset_onerror();
-    }
-    if (__privateGet(this, _failed_effect) !== null) {
-      pause_effect(__privateGet(this, _failed_effect), () => {
-        __privateSet(this, _failed_effect, null);
-      });
-    }
-    __privateMethod(this, _Boundary_instances, run_fn).call(this, () => {
-      __privateMethod(this, _Boundary_instances, render_fn).call(this);
-    });
-  };
-  const invoke_onerror = () => {
-    var _a5, _b3;
-    try {
-      calling_on_error = true;
-      (_b3 = (_a5 = __privateGet(this, _props)).onerror) == null ? void 0 : _b3.call(_a5, error, reset2);
-      calling_on_error = false;
-    } catch (err) {
-      invoke_error_boundary(err, __privateGet(this, _effect) && __privateGet(this, _effect).parent);
-    }
-  };
-  return { reset: reset2, invoke_onerror };
-};
-hydrate_pending_content_fn = function() {
-  const pending2 = __privateGet(this, _props).pending;
-  if (!pending2) return;
-  this.is_pending = true;
-  __privateSet(this, _pending_effect, branch(() => pending2(__privateGet(this, _anchor))));
-  queue_micro_task(() => {
-    var fragment = __privateSet(this, _offscreen_fragment, document.createDocumentFragment());
-    var anchor = create_text();
-    fragment.append(anchor);
-    __privateSet(this, _main_effect, __privateMethod(this, _Boundary_instances, run_fn).call(this, () => {
-      return branch(() => __privateGet(this, _children).call(this, anchor));
-    }));
-    if (__privateGet(this, _pending_count) === 0) {
-      __privateGet(this, _anchor).before(fragment);
-      __privateSet(this, _offscreen_fragment, null);
-      pause_effect(
-        /** @type {Effect} */
-        __privateGet(this, _pending_effect),
-        () => {
-          __privateSet(this, _pending_effect, null);
-        }
-      );
-      __privateMethod(this, _Boundary_instances, resolve_fn).call(
-        this,
-        /** @type {Batch} */
-        current_batch
-      );
-    }
-  });
-};
-render_fn = function() {
-  try {
-    this.is_pending = this.has_pending_snippet();
-    __privateSet(this, _pending_count, 0);
-    __privateSet(this, _local_pending_count, 0);
-    __privateSet(this, _main_effect, branch(() => {
-      __privateGet(this, _children).call(this, __privateGet(this, _anchor));
-    }));
-    if (__privateGet(this, _pending_count) > 0) {
-      var fragment = __privateSet(this, _offscreen_fragment, document.createDocumentFragment());
-      move_effect(__privateGet(this, _main_effect), fragment);
-      const pending2 = (
-        /** @type {(anchor: Node) => void} */
-        __privateGet(this, _props).pending
-      );
-      __privateSet(this, _pending_effect, branch(() => pending2(__privateGet(this, _anchor))));
-    } else {
-      __privateMethod(this, _Boundary_instances, resolve_fn).call(
-        this,
-        /** @type {Batch} */
-        current_batch
-      );
-    }
-  } catch (error) {
-    this.error(error);
-  }
-};
-/**
- * @param {Batch} batch
- */
-resolve_fn = function(batch) {
-  this.is_pending = false;
-  batch.transfer_effects(__privateGet(this, _dirty_effects), __privateGet(this, _maybe_dirty_effects));
-};
-/**
- * @template T
- * @param {() => T} fn
- */
-run_fn = function(fn) {
-  var previous_effect = active_effect;
-  var previous_reaction = active_reaction;
-  var previous_ctx = component_context;
-  set_active_effect(__privateGet(this, _effect));
-  set_active_reaction(__privateGet(this, _effect));
-  set_component_context(__privateGet(this, _effect).ctx);
-  try {
-    Batch.ensure();
-    return fn();
-  } catch (e) {
-    handle_error(e);
-    return null;
-  } finally {
-    set_active_effect(previous_effect);
-    set_active_reaction(previous_reaction);
-    set_component_context(previous_ctx);
-  }
-};
-/**
- * Updates the pending count associated with the currently visible pending snippet,
- * if any, such that we can replace the snippet with content once work is done
- * @param {1 | -1} d
- * @param {Batch} batch
- */
-update_pending_count_fn = function(d, batch) {
-  var _a5;
-  if (!this.has_pending_snippet()) {
-    if (this.parent) {
-      __privateMethod(_a5 = this.parent, _Boundary_instances, update_pending_count_fn).call(_a5, d, batch);
-    }
-    return;
-  }
-  __privateSet(this, _pending_count, __privateGet(this, _pending_count) + d);
-  if (__privateGet(this, _pending_count) === 0) {
-    __privateMethod(this, _Boundary_instances, resolve_fn).call(this, batch);
-    if (__privateGet(this, _pending_effect)) {
-      pause_effect(__privateGet(this, _pending_effect), () => {
-        __privateSet(this, _pending_effect, null);
-      });
-    }
-    if (__privateGet(this, _offscreen_fragment)) {
-      __privateGet(this, _anchor).before(__privateGet(this, _offscreen_fragment));
-      __privateSet(this, _offscreen_fragment, null);
-    }
-  }
-};
-/**
- * @param {unknown} error
- */
-handle_error_fn = function(error) {
-  if (__privateGet(this, _main_effect)) {
-    destroy_effect(__privateGet(this, _main_effect));
-    __privateSet(this, _main_effect, null);
-  }
-  if (__privateGet(this, _pending_effect)) {
-    destroy_effect(__privateGet(this, _pending_effect));
-    __privateSet(this, _pending_effect, null);
-  }
-  if (__privateGet(this, _failed_effect)) {
-    destroy_effect(__privateGet(this, _failed_effect));
-    __privateSet(this, _failed_effect, null);
-  }
-  if (hydrating) {
-    set_hydrate_node(
-      /** @type {TemplateNode} */
-      __privateGet(this, _hydrate_open)
-    );
-    next();
-    set_hydrate_node(skip_nodes());
-  }
-  let failed = __privateGet(this, _props).failed;
-  const handle_error_result = (transformed_error) => {
-    const { reset: reset2, invoke_onerror } = __privateMethod(this, _Boundary_instances, create_reset_fn).call(this, transformed_error);
-    invoke_onerror();
-    if (failed) {
-      __privateSet(this, _failed_effect, __privateMethod(this, _Boundary_instances, run_fn).call(this, () => {
-        try {
-          return branch(() => {
-            var effect2 = (
-              /** @type {Effect} */
-              active_effect
-            );
-            effect2.b = this;
-            effect2.f |= BOUNDARY_EFFECT;
-            failed(
-              __privateGet(this, _anchor),
-              () => transformed_error,
-              () => reset2
-            );
-          });
-        } catch (error2) {
-          invoke_error_boundary(
-            error2,
-            /** @type {Effect} */
-            __privateGet(this, _effect).parent
-          );
-          return null;
-        }
-      }));
-    }
-  };
-  queue_micro_task(() => {
-    var result;
-    try {
-      result = this.transform_error(error);
-    } catch (e) {
-      invoke_error_boundary(e, __privateGet(this, _effect) && __privateGet(this, _effect).parent);
-      return;
-    }
-    if (result !== null && typeof result === "object" && typeof /** @type {any} */
-    result.then === "function") {
-      result.then(
-        handle_error_result,
-        /** @param {unknown} e */
-        (e) => invoke_error_boundary(e, __privateGet(this, _effect) && __privateGet(this, _effect).parent)
-      );
-    } else {
-      handle_error_result(result);
-    }
-  });
-};
-
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/async.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/async.js
 function flatten(blockers, sync, async2, fn) {
   const d = is_runes() ? derived : derived_safe_equal;
   var pending2 = blockers.filter((b) => !b.settled);
@@ -2230,8 +1687,10 @@ function capture() {
     }
   };
 }
+var restored = false;
 function unset_context(deactivate_batch = true) {
   var _a5;
+  restored = false;
   set_active_effect(null);
   set_active_reaction(null);
   set_component_context(null);
@@ -2260,7 +1719,7 @@ function increment_pending() {
   };
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/deriveds.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/deriveds.js
 var reactivity_loss_tracker = null;
 function set_reactivity_loss_tracker(v) {
   reactivity_loss_tracker = v;
@@ -2545,7 +2004,7 @@ function unfreeze_derived_effects(derived2) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/batch.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/batch.js
 var first_batch = null;
 var last_batch = null;
 var current_batch = null;
@@ -2559,7 +2018,7 @@ var legacy_updates = null;
 var flush_count = 0;
 var source_stacks = /* @__PURE__ */ new Set();
 var uid = 1;
-var _started, _prev, _next, _commit_callbacks, _discard_callbacks, _pending, _blocking_pending, _deferred, _roots, _new_effects, _dirty_effects2, _maybe_dirty_effects2, _skipped_branches, _unskipped_branches, _decrement_queued, _Batch_instances, is_deferred_fn, process_fn, traverse_fn, find_earlier_batch_fn, merge_fn, defer_effects_fn, commit_fn, unlink_fn;
+var _started, _prev, _next, _commit_callbacks, _discard_callbacks, _pending, _blocking_pending, _deferred, _roots, _new_effects, _dirty_effects, _maybe_dirty_effects, _skipped_branches, _unskipped_branches, _decrement_queued, _Batch_instances, is_deferred_fn, process_fn, traverse_fn, find_earlier_batch_fn, merge_fn, defer_effects_fn, commit_fn, unlink_fn;
 var _Batch = class _Batch {
   constructor() {
     __privateAdd(this, _Batch_instances);
@@ -2626,12 +2085,12 @@ var _Batch = class _Batch {
      * Deferred effects (which run after async work has completed) that are DIRTY
      * @type {Set<Effect>}
      */
-    __privateAdd(this, _dirty_effects2, /* @__PURE__ */ new Set());
+    __privateAdd(this, _dirty_effects, /* @__PURE__ */ new Set());
     /**
      * Deferred effects that are MAYBE_DIRTY
      * @type {Set<Effect>}
      */
-    __privateAdd(this, _maybe_dirty_effects2, /* @__PURE__ */ new Set());
+    __privateAdd(this, _maybe_dirty_effects, /* @__PURE__ */ new Set());
     /**
      * A map of branches that still exist, but will be destroyed when this batch
      * is committed — we skip over these during `process`.
@@ -2794,10 +2253,10 @@ var _Batch = class _Batch {
    */
   transfer_effects(dirty_effects, maybe_dirty_effects) {
     for (const e of dirty_effects) {
-      __privateGet(this, _dirty_effects2).add(e);
+      __privateGet(this, _dirty_effects).add(e);
     }
     for (const e of maybe_dirty_effects) {
-      __privateGet(this, _maybe_dirty_effects2).add(e);
+      __privateGet(this, _maybe_dirty_effects).add(e);
     }
     dirty_effects.clear();
     maybe_dirty_effects.clear();
@@ -2898,8 +2357,8 @@ _blocking_pending = new WeakMap();
 _deferred = new WeakMap();
 _roots = new WeakMap();
 _new_effects = new WeakMap();
-_dirty_effects2 = new WeakMap();
-_maybe_dirty_effects2 = new WeakMap();
+_dirty_effects = new WeakMap();
+_maybe_dirty_effects = new WeakMap();
 _skipped_branches = new WeakMap();
 _unskipped_branches = new WeakMap();
 _decrement_queued = new WeakMap();
@@ -2934,12 +2393,12 @@ process_fn = function() {
       source_stacks.add(value);
     }
   }
-  for (const e of __privateGet(this, _dirty_effects2)) {
-    __privateGet(this, _maybe_dirty_effects2).delete(e);
+  for (const e of __privateGet(this, _dirty_effects)) {
+    __privateGet(this, _maybe_dirty_effects).delete(e);
     set_signal_status(e, DIRTY);
     this.schedule(e);
   }
-  for (const e of __privateGet(this, _maybe_dirty_effects2)) {
+  for (const e of __privateGet(this, _maybe_dirty_effects)) {
     set_signal_status(e, MAYBE_DIRTY);
     this.schedule(e);
   }
@@ -2986,8 +2445,8 @@ process_fn = function() {
     __privateMethod(_b3 = earlier_batch, _Batch_instances, merge_fn).call(_b3, this);
     return;
   }
-  __privateGet(this, _dirty_effects2).clear();
-  __privateGet(this, _maybe_dirty_effects2).clear();
+  __privateGet(this, _dirty_effects).clear();
+  __privateGet(this, _maybe_dirty_effects).clear();
   for (const fn of __privateGet(this, _commit_callbacks)) fn(this);
   __privateGet(this, _commit_callbacks).clear();
   previous_batch = this;
@@ -3016,6 +2475,7 @@ process_fn = function() {
     }
   }
   if (next_batch !== null) {
+    old_values.clear();
     __privateMethod(_d = next_batch, _Batch_instances, process_fn).call(_d);
   }
 };
@@ -3042,7 +2502,7 @@ traverse_fn = function(root3, effects, render_effects) {
       } else if (async_mode_flag && (flags2 & (RENDER_EFFECT | MANAGED_EFFECT)) !== 0) {
         render_effects.push(effect2);
       } else if (is_dirty(effect2)) {
-        if ((flags2 & BLOCK_EFFECT) !== 0) __privateGet(this, _maybe_dirty_effects2).add(effect2);
+        if ((flags2 & BLOCK_EFFECT) !== 0) __privateGet(this, _maybe_dirty_effects).add(effect2);
         update_effect(effect2);
       }
       var child2 = effect2.first;
@@ -3091,7 +2551,7 @@ merge_fn = function(batch) {
     if (d) deferred2.promise.then(d.resolve).catch(d.reject);
   }
   batch.async_deriveds.clear();
-  this.transfer_effects(__privateGet(batch, _dirty_effects2), __privateGet(batch, _maybe_dirty_effects2));
+  this.transfer_effects(__privateGet(batch, _dirty_effects), __privateGet(batch, _maybe_dirty_effects));
   const mark = (value) => {
     var reactions = value.reactions;
     if (reactions === null) return;
@@ -3111,7 +2571,7 @@ merge_fn = function(batch) {
           reaction
         );
         if (flags2 & (ASYNC | BLOCK_EFFECT) && !this.async_deriveds.has(effect2)) {
-          __privateGet(this, _maybe_dirty_effects2).delete(effect2);
+          __privateGet(this, _maybe_dirty_effects).delete(effect2);
           set_signal_status(effect2, DIRTY);
           this.schedule(effect2);
         }
@@ -3131,7 +2591,7 @@ merge_fn = function(batch) {
  */
 defer_effects_fn = function(effects) {
   for (var i = 0; i < effects.length; i += 1) {
-    defer_effect(effects[i], __privateGet(this, _dirty_effects2), __privateGet(this, _maybe_dirty_effects2));
+    defer_effect(effects[i], __privateGet(this, _dirty_effects), __privateGet(this, _maybe_dirty_effects));
   }
 };
 commit_fn = function() {
@@ -3204,7 +2664,7 @@ commit_fn = function() {
               set_signal_status(effect2, DIRTY);
               batch.schedule(effect2);
             } else {
-              __privateGet(batch, _dirty_effects2).add(effect2);
+              __privateGet(batch, _dirty_effects).add(effect2);
             }
           }
         }
@@ -3411,7 +2871,7 @@ function reset_all(effect2) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/sources.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/sources.js
 var eager_effects = /* @__PURE__ */ new Set();
 var old_values = /* @__PURE__ */ new Map();
 function set_eager_effects(v) {
@@ -3476,7 +2936,11 @@ function set(source2, value, should_proxy = false) {
 function internal_set(source2, value, updated_during_traversal = null) {
   var _a5, _b3, _c2;
   if (!source2.equals(value)) {
-    old_values.set(source2, is_destroying_effect ? value : source2.v);
+    if (is_destroying_effect) {
+      old_values.set(source2, value);
+    } else if (!old_values.has(source2)) {
+      old_values.set(source2, source2.v);
+    }
     var batch = Batch.ensure();
     batch.capture(source2, value);
     if (dev_fallback_default) {
@@ -3605,10 +3069,10 @@ function mark_reactions(signal, status, updated_during_traversal) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/proxy.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/proxy.js
 var regex_is_valid_identifier = /^[a-zA-Z_$][a-zA-Z_$0-9]*$/;
 function proxy(value) {
-  if (typeof value !== "object" || value === null || STATE_SYMBOL in value) {
+  if (typeof value !== "object" || value === null || STATE_SYMBOL in value || COMPONENT_SYMBOL in value) {
     return value;
   }
   const prototype = get_prototype_of(value);
@@ -3891,7 +3355,7 @@ function inspectable_array(array) {
   });
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dev/equality.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dev/equality.js
 function init_array_prototype_warnings() {
   const array_prototype2 = Array.prototype;
   const cleanup = Array.__svelte_cleanup;
@@ -3942,7 +3406,7 @@ function init_array_prototype_warnings() {
   };
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/operations.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/operations.js
 var $window;
 var $document;
 var is_firefox;
@@ -4034,6 +3498,14 @@ function first_child(node, is_text = false) {
   }
   return hydrate_node;
 }
+function only_child(node, is_text = false) {
+  if (!hydrating) {
+    return /* @__PURE__ */ get_first_child(node);
+  }
+  var first = child(node, is_text);
+  reset(node);
+  return first;
+}
 function sibling(node, count = 1, is_text = false) {
   let next_sibling = hydrating ? hydrate_node : node;
   var last_sibling;
@@ -4104,7 +3576,81 @@ function merge_text_nodes(text2) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/effects.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/error-handling.js
+var adjustments = /* @__PURE__ */ new WeakMap();
+function handle_error(error) {
+  var effect2 = active_effect;
+  if (effect2 === null) {
+    active_reaction.f |= ERROR_VALUE;
+    return error;
+  }
+  if (dev_fallback_default && error instanceof Error && !adjustments.has(error)) {
+    adjustments.set(error, get_adjustments(error, effect2));
+  }
+  if ((effect2.f & REACTION_RAN) === 0 && (effect2.f & EFFECT) === 0) {
+    if (dev_fallback_default && !effect2.parent && error instanceof Error) {
+      apply_adjustments(error);
+    }
+    throw error;
+  }
+  invoke_error_boundary(error, effect2);
+}
+function invoke_error_boundary(error, effect2) {
+  if (effect2 !== null && (effect2.f & DESTROYED) !== 0) {
+    return;
+  }
+  while (effect2 !== null) {
+    if ((effect2.f & BOUNDARY_EFFECT) !== 0 && (effect2.f & (DESTROYED | DESTROYING)) === 0) {
+      if ((effect2.f & REACTION_RAN) === 0) {
+        throw error;
+      }
+      try {
+        effect2.b.error(error);
+        return;
+      } catch (e) {
+        error = e;
+      }
+    }
+    effect2 = effect2.parent;
+  }
+  if (dev_fallback_default && error instanceof Error) {
+    apply_adjustments(error);
+  }
+  throw error;
+}
+function get_adjustments(error, effect2) {
+  var _a5, _b3, _c2;
+  const message_descriptor = get_descriptor(error, "message");
+  if (message_descriptor && !message_descriptor.configurable) return;
+  var indent = is_firefox ? "  " : "	";
+  var component_stack = `
+${indent}in ${((_a5 = effect2.fn) == null ? void 0 : _a5.name) || "<unknown>"}`;
+  var context = effect2.ctx;
+  while (context !== null) {
+    component_stack += `
+${indent}in ${(_b3 = context.function) == null ? void 0 : _b3[FILENAME].split("/").pop()}`;
+    context = context.p;
+  }
+  return {
+    message: error.message + `
+${component_stack}
+`,
+    stack: (_c2 = error.stack) == null ? void 0 : _c2.split("\n").filter((line) => !line.includes("svelte/src/internal")).join("\n")
+  };
+}
+function apply_adjustments(error) {
+  const adjusted = adjustments.get(error);
+  if (adjusted) {
+    define_property(error, "message", {
+      value: adjusted.message
+    });
+    define_property(error, "stack", {
+      value: adjusted.stack
+    });
+  }
+}
+
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/effects.js
 function validate_effect(rune) {
   if (active_effect === null) {
     if (active_reaction === null) {
@@ -4304,6 +3850,8 @@ function execute_effect_teardown(effect2) {
     set_active_reaction(null);
     try {
       teardown2.call(null);
+    } catch (error) {
+      invoke_error_boundary(error, effect2.parent);
     } finally {
       set_is_destroying_effect(previously_destroying_effect);
       set_active_reaction(previous_reaction);
@@ -4390,6 +3938,7 @@ function unlink_effect(effect2) {
 }
 function pause_effect(effect2, callback, destroy = true) {
   var transitions = [];
+  effect2.f |= PAUSED;
   pause_children(effect2, transitions, true);
   var fn = () => {
     if (destroy) destroy_effect(effect2);
@@ -4430,9 +3979,11 @@ function pause_children(effect2, transitions, local) {
   }
 }
 function resume_effect(effect2) {
+  effect2.f &= ~PAUSED;
   resume_children(effect2, true);
 }
 function resume_children(effect2, local) {
+  if ((effect2.f & PAUSED) !== 0) return;
   if ((effect2.f & INERT) === 0) return;
   effect2.f ^= INERT;
   if ((effect2.f & CLEAN) === 0) {
@@ -4466,10 +4017,10 @@ function move_effect(effect2, fragment) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/legacy.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/legacy.js
 var captured_signals = null;
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/runtime.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/runtime.js
 var is_updating_effect = false;
 var is_destroying_effect = false;
 function set_is_destroying_effect(value) {
@@ -4571,7 +4122,6 @@ function schedule_possible_effect_self_invalidation(signal, effect2, root3 = tru
   }
 }
 function update_reaction(reaction) {
-  var _a5, _b3, _c2;
   var previous_deps = new_deps;
   var previous_skipped_deps = skipped_deps;
   var previous_untracked_writes = untracked_writes;
@@ -4604,32 +4154,9 @@ function update_reaction(reaction) {
     );
     var result = fn();
     reaction.f |= REACTION_RAN;
-    var deps = reaction.deps;
-    var is_fork = (_a5 = current_batch) == null ? void 0 : _a5.is_fork;
-    if (new_deps !== null) {
-      var i;
-      if (!is_fork) {
-        remove_reactions(reaction, skipped_deps);
-      }
-      if (deps !== null && skipped_deps > 0) {
-        deps.length = skipped_deps + new_deps.length;
-        for (i = 0; i < new_deps.length; i++) {
-          deps[skipped_deps + i] = new_deps[i];
-        }
-      } else {
-        reaction.deps = deps = new_deps;
-      }
-      if (effect_tracking() && (reaction.f & CONNECTED) !== 0) {
-        for (i = skipped_deps; i < deps.length; i++) {
-          ((_c2 = (_b3 = deps[i]).reactions) != null ? _c2 : _b3.reactions = []).push(reaction);
-        }
-      }
-    } else if (!is_fork && deps !== null && skipped_deps < deps.length) {
-      remove_reactions(reaction, skipped_deps);
-      deps.length = skipped_deps;
-    }
+    var deps = update_dependencies(reaction);
     if (is_runes() && untracked_writes !== null && !untracking && deps !== null && (reaction.f & (DERIVED | MAYBE_DIRTY | DIRTY)) === 0) {
-      for (i = 0; i < /** @type {Source[]} */
+      for (var i = 0; i < /** @type {Source[]} */
       untracked_writes.length; i++) {
         schedule_possible_effect_self_invalidation(
           untracked_writes[i],
@@ -4664,6 +4191,7 @@ function update_reaction(reaction) {
     }
     return result;
   } catch (error) {
+    update_dependencies(reaction);
     return handle_error(error);
   } finally {
     reaction.f ^= REACTION_IS_UPDATING;
@@ -4676,6 +4204,34 @@ function update_reaction(reaction) {
     untracking = previous_untracking;
     update_version = previous_update_version;
   }
+}
+function update_dependencies(reaction) {
+  var _a5, _b3, _c2;
+  var deps = reaction.deps;
+  var is_fork = (_a5 = current_batch) == null ? void 0 : _a5.is_fork;
+  if (new_deps !== null) {
+    var i;
+    if (!is_fork) {
+      remove_reactions(reaction, skipped_deps);
+    }
+    if (deps !== null && skipped_deps > 0) {
+      deps.length = skipped_deps + new_deps.length;
+      for (i = 0; i < new_deps.length; i++) {
+        deps[skipped_deps + i] = new_deps[i];
+      }
+    } else {
+      reaction.deps = deps = new_deps;
+    }
+    if (effect_tracking() && (reaction.f & CONNECTED) !== 0) {
+      for (i = skipped_deps; i < deps.length; i++) {
+        ((_c2 = (_b3 = deps[i]).reactions) != null ? _c2 : _b3.reactions = []).push(reaction);
+      }
+    }
+  } else if (!is_fork && deps !== null && skipped_deps < deps.length) {
+    remove_reactions(reaction, skipped_deps);
+    deps.length = skipped_deps;
+  }
+  return deps;
 }
 function remove_reaction(signal, dependency) {
   let reactions = dependency.reactions;
@@ -4962,7 +4518,7 @@ function deep_read(value, visited = /* @__PURE__ */ new Set()) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/utils.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/utils.js
 function is_capture_event(name) {
   return name.endsWith("capture") && name !== "gotpointercapture" && name !== "lostpointercapture";
 }
@@ -5105,7 +4661,7 @@ function is_raw_text_element(name) {
   );
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/events.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/events.js
 var event_symbol = /* @__PURE__ */ Symbol("events");
 var all_registered_events = /* @__PURE__ */ new Set();
 var root_event_handles = /* @__PURE__ */ new Set();
@@ -5142,6 +4698,7 @@ function delegate(events) {
   }
 }
 var last_propagated_event = null;
+var last_propagated_event_clear_scheduled = false;
 function handle_event_propagation(event2) {
   var _a5, _b3;
   var handler_element = this;
@@ -5156,6 +4713,13 @@ function handle_event_propagation(event2) {
     path[0] || event2.target
   );
   last_propagated_event = event2;
+  if (!last_propagated_event_clear_scheduled) {
+    last_propagated_event_clear_scheduled = true;
+    setTimeout(() => {
+      last_propagated_event_clear_scheduled = false;
+      last_propagated_event = null;
+    });
+  }
   var path_idx = 0;
   var handled_at = last_propagated_event === event2 && event2[event_symbol];
   if (handled_at) {
@@ -5229,7 +4793,7 @@ function handle_event_propagation(event2) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/reconciler.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/reconciler.js
 var _a3;
 var policy = (
   // We gotta write it like this because after downleveling the pure comment may end up in the wrong location
@@ -5253,7 +4817,7 @@ function create_fragment_from_html(html2) {
   return elem.content;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/template.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/template.js
 function assign_nodes(start, end) {
   var effect2 = (
     /** @type {Effect} */
@@ -5408,7 +4972,492 @@ function append(anchor, dom) {
   );
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/render.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/reactivity/create-subscriber.js
+function createSubscriber(start) {
+  let subscribers = 0;
+  let version = source(0);
+  let stop;
+  if (dev_fallback_default) {
+    tag(version, "createSubscriber version");
+  }
+  return () => {
+    if (effect_tracking()) {
+      get2(version);
+      render_effect(() => {
+        if (subscribers === 0) {
+          stop = untrack(() => start(() => increment(version)));
+        }
+        subscribers += 1;
+        return () => {
+          queue_micro_task(() => {
+            subscribers -= 1;
+            if (subscribers === 0) {
+              stop == null ? void 0 : stop();
+              stop = void 0;
+              increment(version);
+            }
+          });
+        };
+      });
+    }
+  };
+}
+
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/blocks/boundary.js
+var flags = EFFECT_TRANSPARENT | EFFECT_PRESERVED;
+function boundary(node, props, children, transform_error) {
+  new Boundary(node, props, children, transform_error);
+}
+var _anchor, _hydrate_open, _props, _children, _effect, _main_effect, _pending_effect, _failed_effect, _offscreen_fragment, _local_pending_count, _pending_count, _pending_count_update_queued, _dirty_effects2, _maybe_dirty_effects2, _effect_pending, _effect_pending_subscriber, _Boundary_instances, hydrate_resolved_content_fn, hydrate_failed_content_fn, create_reset_fn, hydrate_pending_content_fn, render_fn, resolve_fn, run_fn, update_pending_count_fn, handle_error_fn;
+var Boundary = class {
+  /**
+   * @param {TemplateNode} node
+   * @param {BoundaryProps} props
+   * @param {((anchor: Node) => void)} children
+   * @param {((error: unknown) => unknown) | undefined} [transform_error]
+   */
+  constructor(node, props, children, transform_error) {
+    __privateAdd(this, _Boundary_instances);
+    /** @type {Boundary | null} */
+    __publicField(this, "parent");
+    __publicField(this, "is_pending", false);
+    /**
+     * API-level transformError transform function. Transforms errors before they reach the `failed` snippet.
+     * Inherited from parent boundary, or defaults to identity.
+     * @type {(error: unknown) => unknown}
+     */
+    __publicField(this, "transform_error");
+    /** @type {TemplateNode} */
+    __privateAdd(this, _anchor);
+    /** @type {TemplateNode | null} */
+    __privateAdd(this, _hydrate_open, hydrating ? hydrate_node : null);
+    /** @type {BoundaryProps} */
+    __privateAdd(this, _props);
+    /** @type {((anchor: Node) => void)} */
+    __privateAdd(this, _children);
+    /** @type {Effect} */
+    __privateAdd(this, _effect);
+    /** @type {Effect | null} */
+    __privateAdd(this, _main_effect, null);
+    /** @type {Effect | null} */
+    __privateAdd(this, _pending_effect, null);
+    /** @type {Effect | null} */
+    __privateAdd(this, _failed_effect, null);
+    /** @type {DocumentFragment | null} */
+    __privateAdd(this, _offscreen_fragment, null);
+    __privateAdd(this, _local_pending_count, 0);
+    __privateAdd(this, _pending_count, 0);
+    __privateAdd(this, _pending_count_update_queued, false);
+    /** @type {Set<Effect>} */
+    __privateAdd(this, _dirty_effects2, /* @__PURE__ */ new Set());
+    /** @type {Set<Effect>} */
+    __privateAdd(this, _maybe_dirty_effects2, /* @__PURE__ */ new Set());
+    /**
+     * A source containing the number of pending async deriveds/expressions.
+     * Only created if `$effect.pending()` is used inside the boundary,
+     * otherwise updating the source results in needless `Batch.ensure()`
+     * calls followed by no-op flushes
+     * @type {Source<number> | null}
+     */
+    __privateAdd(this, _effect_pending, null);
+    __privateAdd(this, _effect_pending_subscriber, createSubscriber(() => {
+      __privateSet(this, _effect_pending, source(__privateGet(this, _local_pending_count)));
+      if (dev_fallback_default) {
+        tag(__privateGet(this, _effect_pending), "$effect.pending()");
+      }
+      return () => {
+        __privateSet(this, _effect_pending, null);
+      };
+    }));
+    var _a5, _b3;
+    __privateSet(this, _anchor, node);
+    __privateSet(this, _props, props);
+    __privateSet(this, _children, (anchor) => {
+      var effect2 = (
+        /** @type {Effect} */
+        active_effect
+      );
+      effect2.b = this;
+      effect2.f |= BOUNDARY_EFFECT;
+      children(anchor);
+    });
+    this.parent = /** @type {Effect} */
+    active_effect.b;
+    this.transform_error = (_b3 = transform_error != null ? transform_error : (_a5 = this.parent) == null ? void 0 : _a5.transform_error) != null ? _b3 : ((e) => e);
+    __privateSet(this, _effect, block(() => {
+      if (hydrating) {
+        const comment2 = (
+          /** @type {Comment} */
+          __privateGet(this, _hydrate_open)
+        );
+        hydrate_next();
+        const server_rendered_pending = comment2.data === HYDRATION_START_ELSE;
+        const server_rendered_failed = comment2.data.startsWith(HYDRATION_START_FAILED);
+        if (server_rendered_failed) {
+          const serialized_error = JSON.parse(comment2.data.slice(HYDRATION_START_FAILED.length));
+          __privateMethod(this, _Boundary_instances, hydrate_failed_content_fn).call(this, serialized_error);
+        } else if (server_rendered_pending) {
+          __privateMethod(this, _Boundary_instances, hydrate_pending_content_fn).call(this);
+        } else {
+          __privateMethod(this, _Boundary_instances, hydrate_resolved_content_fn).call(this);
+        }
+      } else {
+        __privateMethod(this, _Boundary_instances, render_fn).call(this);
+      }
+    }, flags));
+    if (hydrating) {
+      __privateSet(this, _anchor, hydrate_node);
+    }
+  }
+  /**
+   * Defer an effect inside a pending boundary until the boundary resolves
+   * @param {Effect} effect
+   */
+  defer_effect(effect2) {
+    defer_effect(effect2, __privateGet(this, _dirty_effects2), __privateGet(this, _maybe_dirty_effects2));
+  }
+  /**
+   * Returns `false` if the effect exists inside a boundary whose pending snippet is shown
+   * @returns {boolean}
+   */
+  is_rendered() {
+    return !this.is_pending && (!this.parent || this.parent.is_rendered());
+  }
+  has_pending_snippet() {
+    return !!__privateGet(this, _props).pending;
+  }
+  /**
+   * Update the source that powers `$effect.pending()` inside this boundary,
+   * and controls when the current `pending` snippet (if any) is removed.
+   * Do not call from inside the class
+   * @param {1 | -1} d
+   * @param {Batch} batch
+   */
+  update_pending_count(d, batch) {
+    __privateMethod(this, _Boundary_instances, update_pending_count_fn).call(this, d, batch);
+    __privateSet(this, _local_pending_count, __privateGet(this, _local_pending_count) + d);
+    if (!__privateGet(this, _effect_pending) || __privateGet(this, _pending_count_update_queued)) return;
+    __privateSet(this, _pending_count_update_queued, true);
+    queue_micro_task(() => {
+      __privateSet(this, _pending_count_update_queued, false);
+      if (__privateGet(this, _effect_pending)) {
+        internal_set(__privateGet(this, _effect_pending), __privateGet(this, _local_pending_count));
+      }
+    });
+  }
+  get_effect_pending() {
+    __privateGet(this, _effect_pending_subscriber).call(this);
+    return get2(
+      /** @type {Source<number>} */
+      __privateGet(this, _effect_pending)
+    );
+  }
+  /** @param {unknown} error */
+  error(error) {
+    var _a5;
+    if (!__privateGet(this, _props).onerror && !__privateGet(this, _props).failed) {
+      throw error;
+    }
+    if ((_a5 = current_batch) == null ? void 0 : _a5.is_fork) {
+      if (__privateGet(this, _main_effect)) current_batch.skip_effect(__privateGet(this, _main_effect));
+      if (__privateGet(this, _pending_effect)) current_batch.skip_effect(__privateGet(this, _pending_effect));
+      if (__privateGet(this, _failed_effect)) current_batch.skip_effect(__privateGet(this, _failed_effect));
+      current_batch.oncommit(() => {
+        __privateMethod(this, _Boundary_instances, handle_error_fn).call(this, error);
+      });
+    } else {
+      __privateMethod(this, _Boundary_instances, handle_error_fn).call(this, error);
+    }
+  }
+};
+_anchor = new WeakMap();
+_hydrate_open = new WeakMap();
+_props = new WeakMap();
+_children = new WeakMap();
+_effect = new WeakMap();
+_main_effect = new WeakMap();
+_pending_effect = new WeakMap();
+_failed_effect = new WeakMap();
+_offscreen_fragment = new WeakMap();
+_local_pending_count = new WeakMap();
+_pending_count = new WeakMap();
+_pending_count_update_queued = new WeakMap();
+_dirty_effects2 = new WeakMap();
+_maybe_dirty_effects2 = new WeakMap();
+_effect_pending = new WeakMap();
+_effect_pending_subscriber = new WeakMap();
+_Boundary_instances = new WeakSet();
+hydrate_resolved_content_fn = function() {
+  try {
+    __privateSet(this, _main_effect, branch(() => __privateGet(this, _children).call(this, __privateGet(this, _anchor))));
+  } catch (error) {
+    this.error(error);
+  }
+};
+/**
+ * @param {unknown} error The deserialized error from the server's hydration comment
+ */
+hydrate_failed_content_fn = function(error) {
+  const failed = __privateGet(this, _props).failed;
+  const { reset: reset2, invoke_onerror } = __privateMethod(this, _Boundary_instances, create_reset_fn).call(this, error);
+  queue_micro_task(invoke_onerror);
+  if (!failed) return;
+  __privateSet(this, _failed_effect, branch(() => {
+    failed(
+      __privateGet(this, _anchor),
+      () => error,
+      () => reset2
+    );
+  }));
+};
+/**
+ * Creates the `reset` function for a failed boundary, along with a function
+ * that invokes `onerror` with it (if provided)
+ * @param {unknown} error
+ * @returns {{ reset: () => void, invoke_onerror: () => void }}
+ */
+create_reset_fn = function(error) {
+  var did_reset = false;
+  var calling_on_error = false;
+  const reset2 = () => {
+    if (did_reset) {
+      svelte_boundary_reset_noop();
+      return;
+    }
+    did_reset = true;
+    if (calling_on_error) {
+      svelte_boundary_reset_onerror();
+    }
+    if (__privateGet(this, _failed_effect) !== null) {
+      pause_effect(__privateGet(this, _failed_effect), () => {
+        __privateSet(this, _failed_effect, null);
+      });
+    }
+    __privateMethod(this, _Boundary_instances, run_fn).call(this, () => {
+      __privateMethod(this, _Boundary_instances, render_fn).call(this);
+    });
+  };
+  const invoke_onerror = () => {
+    var _a5, _b3;
+    try {
+      calling_on_error = true;
+      (_b3 = (_a5 = __privateGet(this, _props)).onerror) == null ? void 0 : _b3.call(_a5, error, reset2);
+      calling_on_error = false;
+    } catch (err) {
+      invoke_error_boundary(err, __privateGet(this, _effect) && __privateGet(this, _effect).parent);
+    }
+  };
+  return { reset: reset2, invoke_onerror };
+};
+hydrate_pending_content_fn = function() {
+  const pending2 = __privateGet(this, _props).pending;
+  if (!pending2) return;
+  this.is_pending = true;
+  __privateSet(this, _pending_effect, branch(() => pending2(__privateGet(this, _anchor))));
+  queue_micro_task(() => {
+    var fragment = __privateSet(this, _offscreen_fragment, document.createDocumentFragment());
+    var anchor = create_text();
+    var handled = false;
+    fragment.append(anchor);
+    __privateSet(this, _main_effect, __privateMethod(this, _Boundary_instances, run_fn).call(this, () => {
+      try {
+        return branch(() => __privateGet(this, _children).call(this, anchor));
+      } catch (error) {
+        try {
+          this.error(error);
+          handled = true;
+        } catch (error2) {
+          invoke_error_boundary(error2, __privateGet(this, _effect).parent);
+        }
+        return null;
+      }
+    }));
+    if (__privateGet(this, _main_effect) === null) {
+      __privateSet(this, _offscreen_fragment, null);
+      if (handled) __privateMethod(this, _Boundary_instances, resolve_fn).call(
+        this,
+        /** @type {Batch} */
+        current_batch
+      );
+      return;
+    }
+    if (__privateGet(this, _pending_count) === 0) {
+      __privateGet(this, _anchor).before(fragment);
+      __privateSet(this, _offscreen_fragment, null);
+      pause_effect(
+        /** @type {Effect} */
+        __privateGet(this, _pending_effect),
+        () => {
+          __privateSet(this, _pending_effect, null);
+        }
+      );
+      __privateMethod(this, _Boundary_instances, resolve_fn).call(
+        this,
+        /** @type {Batch} */
+        current_batch
+      );
+    }
+  });
+};
+render_fn = function() {
+  try {
+    this.is_pending = this.has_pending_snippet();
+    __privateSet(this, _pending_count, 0);
+    __privateSet(this, _local_pending_count, 0);
+    __privateSet(this, _main_effect, branch(() => {
+      __privateGet(this, _children).call(this, __privateGet(this, _anchor));
+    }));
+    if (__privateGet(this, _pending_count) > 0) {
+      var fragment = __privateSet(this, _offscreen_fragment, document.createDocumentFragment());
+      move_effect(__privateGet(this, _main_effect), fragment);
+      const pending2 = (
+        /** @type {(anchor: Node) => void} */
+        __privateGet(this, _props).pending
+      );
+      __privateSet(this, _pending_effect, branch(() => pending2(__privateGet(this, _anchor))));
+    } else {
+      __privateMethod(this, _Boundary_instances, resolve_fn).call(
+        this,
+        /** @type {Batch} */
+        current_batch
+      );
+    }
+  } catch (error) {
+    this.error(error);
+  }
+};
+/**
+ * @param {Batch} batch
+ */
+resolve_fn = function(batch) {
+  this.is_pending = false;
+  batch.transfer_effects(__privateGet(this, _dirty_effects2), __privateGet(this, _maybe_dirty_effects2));
+};
+/**
+ * @template T
+ * @param {() => T} fn
+ */
+run_fn = function(fn) {
+  var previous_effect = active_effect;
+  var previous_reaction = active_reaction;
+  var previous_ctx = component_context;
+  set_active_effect(__privateGet(this, _effect));
+  set_active_reaction(__privateGet(this, _effect));
+  set_component_context(__privateGet(this, _effect).ctx);
+  try {
+    Batch.ensure();
+    return fn();
+  } finally {
+    set_active_effect(previous_effect);
+    set_active_reaction(previous_reaction);
+    set_component_context(previous_ctx);
+  }
+};
+/**
+ * Updates the pending count associated with the currently visible pending snippet,
+ * if any, such that we can replace the snippet with content once work is done
+ * @param {1 | -1} d
+ * @param {Batch} batch
+ */
+update_pending_count_fn = function(d, batch) {
+  var _a5;
+  if (!this.has_pending_snippet()) {
+    if (this.parent) {
+      __privateMethod(_a5 = this.parent, _Boundary_instances, update_pending_count_fn).call(_a5, d, batch);
+    }
+    return;
+  }
+  __privateSet(this, _pending_count, __privateGet(this, _pending_count) + d);
+  if (__privateGet(this, _pending_count) === 0) {
+    __privateMethod(this, _Boundary_instances, resolve_fn).call(this, batch);
+    if (__privateGet(this, _pending_effect)) {
+      pause_effect(__privateGet(this, _pending_effect), () => {
+        __privateSet(this, _pending_effect, null);
+      });
+    }
+    if (__privateGet(this, _offscreen_fragment)) {
+      __privateGet(this, _anchor).before(__privateGet(this, _offscreen_fragment));
+      __privateSet(this, _offscreen_fragment, null);
+    }
+  }
+};
+/**
+ * @param {unknown} error
+ */
+handle_error_fn = function(error) {
+  if (__privateGet(this, _main_effect)) {
+    destroy_effect(__privateGet(this, _main_effect));
+    __privateSet(this, _main_effect, null);
+  }
+  if (__privateGet(this, _pending_effect)) {
+    destroy_effect(__privateGet(this, _pending_effect));
+    __privateSet(this, _pending_effect, null);
+  }
+  if (__privateGet(this, _failed_effect)) {
+    destroy_effect(__privateGet(this, _failed_effect));
+    __privateSet(this, _failed_effect, null);
+  }
+  if (hydrating) {
+    set_hydrate_node(
+      /** @type {TemplateNode} */
+      __privateGet(this, _hydrate_open)
+    );
+    next();
+    set_hydrate_node(skip_nodes());
+  }
+  let failed = __privateGet(this, _props).failed;
+  const handle_error_result = (transformed_error) => {
+    const { reset: reset2, invoke_onerror } = __privateMethod(this, _Boundary_instances, create_reset_fn).call(this, transformed_error);
+    invoke_onerror();
+    if (failed) {
+      __privateSet(this, _failed_effect, __privateMethod(this, _Boundary_instances, run_fn).call(this, () => {
+        try {
+          return branch(() => {
+            var effect2 = (
+              /** @type {Effect} */
+              active_effect
+            );
+            effect2.b = this;
+            effect2.f |= BOUNDARY_EFFECT;
+            failed(
+              __privateGet(this, _anchor),
+              () => transformed_error,
+              () => reset2
+            );
+          });
+        } catch (error2) {
+          invoke_error_boundary(
+            error2,
+            /** @type {Effect} */
+            __privateGet(this, _effect).parent
+          );
+          return null;
+        }
+      }));
+    }
+  };
+  queue_micro_task(() => {
+    var result;
+    try {
+      result = this.transform_error(error);
+    } catch (e) {
+      invoke_error_boundary(e, __privateGet(this, _effect) && __privateGet(this, _effect).parent);
+      return;
+    }
+    if (result !== null && typeof result === "object" && typeof /** @type {any} */
+    result.then === "function") {
+      result.then(
+        handle_error_result,
+        /** @param {unknown} e */
+        (e) => invoke_error_boundary(e, __privateGet(this, _effect) && __privateGet(this, _effect).parent)
+      );
+    } else {
+      handle_error_result(result);
+    }
+  });
+};
+
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/render.js
 var should_intro = true;
 function set_should_intro(value) {
   should_intro = value;
@@ -5502,7 +5551,7 @@ function _mount(Component, { target, anchor, props = {}, events, context, intro 
           );
         }
         should_intro = intro;
-        component2 = Component(anchor_node2, props) || {};
+        component2 = Component(anchor_node2, props) || mark_as_component();
         should_intro = true;
         if (hydrating) {
           active_effect.nodes.end = hydrate_node;
@@ -5581,16 +5630,12 @@ function unmount(component2, options) {
     return fn(options);
   }
   if (dev_fallback_default) {
-    if (STATE_SYMBOL in component2) {
-      state_proxy_unmount();
-    } else {
-      lifecycle_double_unmount();
-    }
+    lifecycle_double_unmount();
   }
   return Promise.resolve();
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/blocks/branches.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/blocks/branches.js
 var _batches, _onscreen, _offscreen, _outroing, _transition, _commit, _discard;
 var BranchManager = class {
   /**
@@ -5771,7 +5816,7 @@ _transition = new WeakMap();
 _commit = new WeakMap();
 _discard = new WeakMap();
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/blocks/if.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/blocks/if.js
 function if_block(node, fn, elseif = false) {
   var marker;
   if (hydrating) {
@@ -5810,7 +5855,7 @@ function if_block(node, fn, elseif = false) {
   }, flags2);
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/blocks/each.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/blocks/each.js
 function index(_, i) {
   return i;
 }
@@ -6291,13 +6336,24 @@ function validate_each_keys(array, key_fn) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/blocks/slot.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/blocks/slot.js
 function slot(anchor, $$props, name, slot_props, fallback_fn) {
-  var _a5;
+  var _a5, _b3;
   if (hydrating) {
     hydrate_next();
   }
-  var slot_fn = (_a5 = $$props.$$slots) == null ? void 0 : _a5[name];
+  if ((_a5 = $$props.$$host) == null ? void 0 : _a5.$$shadowRoot) {
+    const element2 = create_element("slot");
+    if (name !== "default") element2.name = name;
+    append(anchor, element2);
+    if (fallback_fn !== null) {
+      const fallback_anchor = create_text();
+      element2.append(fallback_anchor);
+      fallback_fn(fallback_anchor);
+    }
+    return;
+  }
+  var slot_fn = (_b3 = $$props.$$slots) == null ? void 0 : _b3[name];
   var is_interop = false;
   if (slot_fn === true) {
     slot_fn = $$props[name === "default" ? "children" : name];
@@ -6312,13 +6368,13 @@ function slot(anchor, $$props, name, slot_props, fallback_fn) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/transitions.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/transitions.js
 var animation_effect_override = null;
 function set_animation_effect_override(v) {
   animation_effect_override = v;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/blocks/svelte-element.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/blocks/svelte-element.js
 function element(node, get_tag, is_svg, render_fn2, get_namespace, location) {
   var _a5;
   let was_hydrating = hydrating;
@@ -6407,7 +6463,7 @@ function element(node, get_tag, is_svg, render_fn2, get_namespace, location) {
   }
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/attachments.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/attachments.js
 function attach(node, get_fn) {
   var fn = void 0;
   var e;
@@ -6444,7 +6500,7 @@ function clsx() {
   return n;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/shared/attributes.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/shared/attributes.js
 function clsx2(value) {
   if (typeof value === "object") {
     return clsx(value);
@@ -6507,7 +6563,7 @@ function to_style(value, styles) {
       normal_styles = styles;
     }
     if (value) {
-      value = String(value).replaceAll(/\s*\/\*.*?\*\/\s*/g, "").trim();
+      value = String(value).replaceAll(/\/\*.*?\*\//g, "").trim();
       var in_str = false;
       var in_apo = 0;
       var in_comment = false;
@@ -6572,7 +6628,7 @@ function to_style(value, styles) {
   return value == null ? null : String(value);
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/class.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/class.js
 function set_class(dom, is_html, value, hash2, prev_classes, next_classes) {
   var prev = (
     /** @type {any} */
@@ -6601,7 +6657,7 @@ function set_class(dom, is_html, value, hash2, prev_classes, next_classes) {
   return next_classes;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/style.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/style.js
 function update_styles(dom, prev = {}, next2, priority) {
   for (var key2 in next2) {
     var value = next2[key2];
@@ -6640,7 +6696,47 @@ function set_style(dom, value, prev_styles, next_styles) {
   return next_styles;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/bindings/select.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/bindings/select.js
+function set_selected(option, selected) {
+  if (selected) {
+    if (!option.hasAttribute("selected")) option.setAttribute("selected", "");
+  } else {
+    option.removeAttribute("selected");
+  }
+}
+function set_default_select_value(select, value) {
+  var mounting = !("__defaultValue" in select);
+  if (!mounting && select.__defaultValue === value) return;
+  select.__defaultValue = value;
+  apply_default_select_value(select, !mounting || "__value" in select);
+}
+function apply_default_select_value(select, preserve) {
+  var value = select.__defaultValue;
+  var multiple = select.multiple;
+  var values = multiple ? value != null ? value : [] : null;
+  if (multiple && !is_array(values)) return;
+  var index2 = select.selectedIndex;
+  var selected = preserve && multiple ? new Set(select.selectedOptions) : null;
+  for (var option of select.options) {
+    var option_value = get_option_value(option);
+    set_selected(
+      option,
+      multiple ? (
+        /** @type {any[]} */
+        values.includes(option_value)
+      ) : is(option_value, value)
+    );
+  }
+  if (!preserve) return;
+  if (selected !== null) {
+    for (option of select.options) {
+      var was_selected = selected.has(option);
+      if (option.selected !== was_selected) option.selected = was_selected;
+    }
+  } else if (select.selectedIndex !== index2) {
+    select.selectedIndex = index2;
+  }
+}
 function select_option(select, value, mounting = false) {
   if (select.multiple) {
     if (value == void 0) {
@@ -6666,7 +6762,11 @@ function select_option(select, value, mounting = false) {
   }
 }
 function init_select(select) {
-  var observer = new MutationObserver(() => {
+  var observer = new MutationObserver((entries) => {
+    if (entries.every(is_selectedcontent_mutation)) return;
+    if ("__defaultValue" in select) {
+      apply_default_select_value(select, false);
+    }
     if ("__value" in select) {
       select_option(select, select.__value);
     }
@@ -6693,8 +6793,21 @@ function get_option_value(option) {
     return option.value;
   }
 }
+function is_selectedcontent_mutation(entry) {
+  if (
+    /** @type {Element} */
+    entry.target.closest("selectedcontent") !== null
+  ) {
+    return true;
+  }
+  if (entry.type === "childList") {
+    var nodes = [...entry.addedNodes, ...entry.removedNodes];
+    return nodes.length > 0 && nodes.every((node) => node.nodeName === "SELECTEDCONTENT");
+  }
+  return false;
+}
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/attributes.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/attributes.js
 var CLASS = /* @__PURE__ */ Symbol("class");
 var STYLE = /* @__PURE__ */ Symbol("style");
 var IS_CUSTOM_ELEMENT = /* @__PURE__ */ Symbol("is custom element");
@@ -6732,15 +6845,6 @@ function set_checked(element2, checked) {
   }
   element2.checked = checked;
 }
-function set_selected(element2, selected) {
-  if (selected) {
-    if (!element2.hasAttribute("selected")) {
-      element2.setAttribute("selected", "");
-    }
-  } else {
-    element2.removeAttribute("selected");
-  }
-}
 function set_attribute2(element2, attribute, value, skip_warning) {
   var attributes = get_attributes(element2);
   if (hydrating) {
@@ -6758,7 +6862,7 @@ function set_attribute2(element2, attribute, value, skip_warning) {
   }
   if (value == null) {
     element2.removeAttribute(attribute);
-  } else if (typeof value !== "string" && get_setters(element2).includes(attribute)) {
+  } else if (typeof value !== "string" && get_setters(element2).has(attribute)) {
     element2[attribute] = value;
   } else {
     element2.setAttribute(attribute, value);
@@ -6767,13 +6871,11 @@ function set_attribute2(element2, attribute, value, skip_warning) {
 function set_attributes(element2, prev, next2, css_hash, should_remove_defaults = false, skip_warning = false) {
   var _a5;
   if (hydrating && should_remove_defaults && element2.nodeName === INPUT_TAG) {
-    var input = (
-      /** @type {HTMLInputElement} */
-      element2
-    );
-    var attribute = input.type === "checkbox" ? "defaultChecked" : "defaultValue";
-    if (!(attribute in next2)) {
-      remove_input_defaults(input);
+    if (!("defaultValue" in next2 || "defaultChecked" in next2)) {
+      remove_input_defaults(
+        /** @type {HTMLInputElement} */
+        element2
+      );
     }
   }
   var attributes = get_attributes(element2);
@@ -6785,8 +6887,9 @@ function set_attributes(element2, prev, next2, css_hash, should_remove_defaults 
   }
   var current = prev || {};
   var is_option_element = element2.nodeName === OPTION_TAG;
+  var is_select_element = element2.nodeName === SELECT_TAG;
   for (var key2 in prev) {
-    if (!(key2 in next2)) {
+    if (!(key2 in next2) && key2[0] + key2[1] !== "$$") {
       next2[key2] = null;
     }
   }
@@ -6878,29 +6981,30 @@ function set_attributes(element2, prev, next2, css_hash, should_remove_defaults 
         name = normalize_attribute(name);
       }
       var is_default = name === "defaultValue" || name === "defaultChecked";
+      if (is_select_element && name === "defaultValue") continue;
       if (value == null && !is_custom_element && !is_default) {
         attributes[key3] = null;
         if (name === "value" || name === "checked") {
-          let input2 = (
+          let input = (
             /** @type {HTMLInputElement} */
             element2
           );
           const use_default = prev === void 0;
           if (name === "value") {
-            let previous = input2.defaultValue;
-            input2.removeAttribute(name);
-            input2.defaultValue = previous;
-            input2.value = input2.__value = use_default ? previous : null;
+            let previous = input.defaultValue;
+            input.removeAttribute(name);
+            input.defaultValue = previous;
+            input.value = input.__value = use_default ? previous : null;
           } else {
-            let previous = input2.defaultChecked;
-            input2.removeAttribute(name);
-            input2.defaultChecked = previous;
-            input2.checked = use_default ? previous : false;
+            let previous = input.defaultChecked;
+            input.removeAttribute(name);
+            input.defaultChecked = previous;
+            input.checked = use_default ? previous : false;
           }
         } else {
           element2.removeAttribute(key3);
         }
-      } else if (is_default || setters.includes(name) && (is_custom_element || typeof value !== "string")) {
+      } else if (is_default || (is_custom_element || typeof value !== "string") && setters.has(name)) {
         element2[name] = value;
         if (name in attributes) attributes[name] = UNINITIALIZED;
       } else if (typeof value !== "function") {
@@ -6929,12 +7033,17 @@ function attribute_effect(element2, fn, sync = [], async2 = [], blockers = [], c
         should_remove_defaults,
         skip_warning
       );
-      if (inited && is_select && "value" in next2) {
-        select_option(
+      if (inited && is_select) {
+        var select2 = (
           /** @type {HTMLSelectElement} */
-          element2,
-          next2.value
+          element2
         );
+        if ("defaultValue" in next2) {
+          set_default_select_value(select2, next2.defaultValue);
+        }
+        if ("value" in next2) {
+          select_option(select2, next2.value);
+        }
       }
       for (let symbol of Object.getOwnPropertySymbols(effects)) {
         if (!next2[symbol]) destroy_effect(effects[symbol]);
@@ -6955,12 +7064,14 @@ function attribute_effect(element2, fn, sync = [], async2 = [], blockers = [], c
         element2
       );
       effect(() => {
-        select_option(
-          select,
+        var attrs = (
           /** @type {Record<string | symbol, any>} */
-          prev.value,
-          true
+          prev
         );
+        if ("defaultValue" in attrs) {
+          set_default_select_value(select, attrs.defaultValue);
+        }
+        select_option(select, attrs.value, true);
         init_select(select);
       });
     }
@@ -6983,7 +7094,7 @@ function get_setters(element2) {
   var cache_key = element2.getAttribute("is") || element2.nodeName;
   var setters = setters_cache.get(cache_key);
   if (setters) return setters;
-  setters_cache.set(cache_key, setters = []);
+  setters_cache.set(cache_key, setters = /* @__PURE__ */ new Set());
   var descriptors;
   var proto = element2;
   var element_proto = Element.prototype;
@@ -6992,7 +7103,7 @@ function get_setters(element2) {
     for (var key2 in descriptors) {
       if (descriptors[key2].set && // better safe than sorry, we don't want spread attributes to mess with HTML content
       key2 !== "innerHTML" && key2 !== "textContent" && key2 !== "innerText") {
-        setters.push(key2);
+        setters.add(key2);
       }
     }
     proto = get_prototype_of(proto);
@@ -7030,7 +7141,7 @@ function srcset_url_equal(element2, srcset) {
   );
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/legacy/lifecycle.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/legacy/lifecycle.js
 function init(immutable = false) {
   const context = (
     /** @type {ComponentContextLegacy} */
@@ -7089,7 +7200,7 @@ function observe_all(context, props) {
   props();
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/reactivity/props.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/reactivity/props.js
 var legacy_rest_props_handler = {
   get(target, key2) {
     if (target.exclude.includes(key2)) return;
@@ -7355,7 +7466,7 @@ function prop(props, key2, flags2, fallback2) {
   );
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/legacy/legacy-client.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/legacy/legacy-client.js
 function createClassComponent(options) {
   return new Svelte4Component(options);
 }
@@ -7459,7 +7570,7 @@ var Svelte4Component = class {
 _events = new WeakMap();
 _instance = new WeakMap();
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/client/dom/elements/custom-element.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/client/dom/elements/custom-element.js
 var SvelteElement;
 if (typeof HTMLElement === "function") {
   SvelteElement = class extends HTMLElement {
@@ -7684,7 +7795,7 @@ function get_custom_elements_slots(element2) {
   return result;
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/index-client.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/index-client.js
 if (dev_fallback_default) {
   let throw_rune_error = function(rune) {
     if (!(rune in globalThis)) {
@@ -7712,19 +7823,19 @@ if (dev_fallback_default) {
   throw_rune_error("$bindable");
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/version.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/version.js
 var PUBLIC_VERSION = "5";
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/disclose-version.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/disclose-version.js
 var _a4, _b2, _c;
 if (typeof window !== "undefined") {
   ((_c = (_b2 = (_a4 = window.__svelte) != null ? _a4 : window.__svelte = {}).v) != null ? _c : _b2.v = /* @__PURE__ */ new Set()).add(PUBLIC_VERSION);
 }
 
-// node_modules/.pnpm/svelte@5.56.9/node_modules/svelte/src/internal/flags/legacy.js
+// node_modules/.pnpm/svelte@5.57.0/node_modules/svelte/src/internal/flags/legacy.js
 enable_legacy_mode_flag();
 
-// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.56.9/node_modules/lucide-svelte/dist/defaultAttributes.js
+// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.57.0/node_modules/lucide-svelte/dist/defaultAttributes.js
 var defaultAttributes = {
   xmlns: "http://www.w3.org/2000/svg",
   width: 24,
@@ -7738,7 +7849,7 @@ var defaultAttributes = {
 };
 var defaultAttributes_default = defaultAttributes;
 
-// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.56.9/node_modules/lucide-svelte/dist/Icon.svelte
+// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.57.0/node_modules/lucide-svelte/dist/Icon.svelte
 var root = from_svg(`<svg><!><!></svg>`);
 function Icon($$anchor, $$props) {
   const $$sanitized_props = legacy_rest_props($$props, ["children", "$$slots", "$$events", "$$legacy"]);
@@ -7795,7 +7906,7 @@ function Icon($$anchor, $$props) {
   pop();
 }
 
-// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.56.9/node_modules/lucide-svelte/dist/icons/external-link.svelte
+// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.57.0/node_modules/lucide-svelte/dist/icons/external-link.svelte
 function External_link($$anchor, $$props) {
   const $$sanitized_props = legacy_rest_props($$props, ["children", "$$slots", "$$events", "$$legacy"]);
   const iconNode = [
@@ -7822,7 +7933,7 @@ function External_link($$anchor, $$props) {
   }));
 }
 
-// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.56.9/node_modules/lucide-svelte/dist/icons/file.svelte
+// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.57.0/node_modules/lucide-svelte/dist/icons/file.svelte
 function File($$anchor, $$props) {
   const $$sanitized_props = legacy_rest_props($$props, ["children", "$$slots", "$$events", "$$legacy"]);
   const iconNode = [
@@ -7848,7 +7959,7 @@ function File($$anchor, $$props) {
   }));
 }
 
-// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.56.9/node_modules/lucide-svelte/dist/icons/folder-open.svelte
+// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.57.0/node_modules/lucide-svelte/dist/icons/folder-open.svelte
 function Folder_open($$anchor, $$props) {
   const $$sanitized_props = legacy_rest_props($$props, ["children", "$$slots", "$$events", "$$legacy"]);
   const iconNode = [
@@ -7873,7 +7984,7 @@ function Folder_open($$anchor, $$props) {
   }));
 }
 
-// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.56.9/node_modules/lucide-svelte/dist/icons/square-check-big.svelte
+// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.57.0/node_modules/lucide-svelte/dist/icons/square-check-big.svelte
 function Square_check_big($$anchor, $$props) {
   const $$sanitized_props = legacy_rest_props($$props, ["children", "$$slots", "$$events", "$$legacy"]);
   const iconNode = [
@@ -7899,7 +8010,7 @@ function Square_check_big($$anchor, $$props) {
   }));
 }
 
-// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.56.9/node_modules/lucide-svelte/dist/icons/square.svelte
+// node_modules/.pnpm/lucide-svelte@0.525.0_svelte@5.57.0/node_modules/lucide-svelte/dist/icons/square.svelte
 function Square($$anchor, $$props) {
   const $$sanitized_props = legacy_rest_props($$props, ["children", "$$slots", "$$events", "$$legacy"]);
   const iconNode = [
@@ -7950,8 +8061,7 @@ function DeletionConfirmationModalComponent($$anchor, $$props) {
   }
   var fragment = root_1();
   var p = first_child(fragment);
-  var text2 = child(p, true);
-  reset(p);
+  var text2 = only_child(p, true);
   var ul = sibling(p, 2);
   each(ul, 21, () => filesAndFoldersSorted, index, ($$anchor2, file) => {
     var li = root2();
@@ -8043,11 +8153,9 @@ function DeletionConfirmationModalComponent($$anchor, $$props) {
   reset(div_1);
   var div_2 = sibling(div_1, 2);
   var button_3 = child(div_2);
-  var text_4 = child(button_3, true);
-  reset(button_3);
+  var text_4 = only_child(button_3, true);
   var button_4 = sibling(button_3, 2);
-  var text_5 = child(button_4, true);
-  reset(button_4);
+  var text_5 = only_child(button_4, true);
   reset(div_2);
   reset(div);
   template_effect(

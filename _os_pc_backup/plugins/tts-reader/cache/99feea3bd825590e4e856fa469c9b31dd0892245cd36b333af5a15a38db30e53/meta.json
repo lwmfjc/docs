@@ -1,0 +1,1 @@
+{"key":"edge::zh-CN-XiaoxiaoNeural::测试连接成功。","mimeType":"audio/mpeg","timings":[{"text":"测试","charOffset":0,"charLength":2,"startMs":100,"durationMs":500},{"text":"连接","charOffset":2,"charLength":2,"startMs":625,"durationMs":350},{"text":"成功","charOffset":4,"charLength":2,"startMs":987.5,"durationMs":487.5}],"bytes":12240,"createdAt":1798014217047,"lastAccess":1798014217047}

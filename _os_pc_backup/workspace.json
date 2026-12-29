@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "86e09c059304a5e5",
+        "id": "36735e2428f6dcbe",
         "type": "tabs",
         "children": [
           {
-            "id": "5c3b487f9f0fc505",
+            "id": "11418f3eedc29fa3",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/020-x/index.md",
+                "file": "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/03创业维艰_屯卦第三/index.md",
                 "mode": "source",
                 "source": false
               },
@@ -22,17 +22,13 @@
             }
           },
           {
-            "id": "eae5fb18cf687428",
+            "id": "8803a41503830754",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-019/index.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "index"
+              "title": "新标签页"
             }
           }
         ]
@@ -47,7 +43,6 @@
       {
         "id": "bb8bff9663f6a883",
         "type": "tabs",
-        "dimension": 36.76470588235294,
         "children": [
           {
             "id": "cb2a18b06e86cbcc",
@@ -55,7 +50,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "path:\"content.zh/docs/technology/Ros/ROS2ForBeginners第1级_基础知识/\"  service call",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -78,23 +73,15 @@
               "icon": "lucide-bookmark",
               "title": "书签"
             }
-          }
-        ],
-        "currentTab": 1
-      },
-      {
-        "id": "802adf77f0314e6e",
-        "type": "tabs",
-        "dimension": 63.23529411764705,
-        "children": [
+          },
           {
-            "id": "44ac17082a18a706",
+            "id": "4531fc07f066bd2c",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": true,
+                "autoReveal": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
@@ -102,12 +89,12 @@
               "title": "文件列表"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "horizontal",
-    "width": 279.5,
-    "collapsed": true
+    "width": 265.5
   },
   "right": {
     "id": "8ef25d9ebd1552f4",
@@ -118,27 +105,12 @@
         "type": "tabs",
         "children": [
           {
-            "id": "29994c75655e319e",
-            "type": "leaf",
-            "state": {
-              "type": "outline",
-              "state": {
-                "file": "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/020-x/index.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "大纲"
-            }
-          },
-          {
             "id": "1e63122f5edc53a5",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "content.zh/docs/culture/儒家/向善的孟子_傅佩荣/01第一章_最委屈的圣人/index.md",
+                "file": "content.zh/docs/technology/Ros/ROS2ForBeginners第1级/0703创建并构建你的第一个自定义消息/index.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -148,7 +120,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "index 的反向链接列表"
+              "title": "反向链接"
             }
           },
           {
@@ -172,22 +144,50 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "content.zh/docs/technology/cpp/chernoCPP/49_/61(60)避免使用命名空间/index.md",
+                "file": "content.zh/docs/technology/Ros/ROS2ForBeginners第1级/0703创建并构建你的第一个自定义消息/index.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "index 的出链列表"
+              "title": "出链"
+            }
+          },
+          {
+            "id": "001ec4bd351315f9",
+            "type": "leaf",
+            "state": {
+              "type": "quiet-outline",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "quiet-outline"
+            }
+          },
+          {
+            "id": "358286e7f9c1ec89",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/03创业维艰_屯卦第三/index.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 252
+    "width": 200
   },
   "left-ribbon": {
     "hiddenItems": {
+      "chinese-popover-dict:生词本": false,
+      "read-along:导出当前笔记为语音伴读页面": false,
       "bases:新建数据库": false,
       "switcher:打开快速切换": true,
       "graph:查看关系图谱": true,
@@ -195,60 +195,62 @@
       "daily-notes:打开/创建今天的日记": true,
       "templates:插入模板": true,
       "command-palette:打开命令面板": false,
-      "file-cleaner-redux:Clean files": false,
       "templater-obsidian:Templater": false,
       "update-time-updater:Update modified date": false,
       "zenmode:Toggle zen mode": false,
-      "obsidian-excalidraw-plugin:新建绘图文件": false
+      "file-cleaner-redux:Clean files": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false,
+      "tts-reader:TTS Reader：朗读当前文档 / 悬浮播放器": false
     }
   },
-  "active": "5c3b487f9f0fc505",
+  "active": "11418f3eedc29fa3",
   "lastOpenFiles": [
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-019/index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/020-x/index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/020-x",
-    "attachments/quickAddScripts/syncFolderName.js",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-019/img/ly-20260829105814642.png",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-019/img/ly-20260829105617812.png",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-019/img/ly-20260829105552582.png",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-019/img/ly-20260829104529449.png",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-019/img/ly-20260828234917015.png",
-    "_os_pc_backup/plugins/obsidian-front-matter-title-plugin/index.md",
-    "_os_pc_backup/plugins/folder-notes/index.md",
-    "_os_pc_backup/plugins/open-tab-settings/index.md",
-    "_os_pc_backup/plugins/obsidian-front-matter-title-plugin/manifest.json",
-    "_os_pc_backup/plugins/obsidian-front-matter-title-plugin/main.js",
-    "_os_pc_backup/plugins/obsidian-front-matter-title-plugin/data.json",
-    "_os_pc_backup/plugins/obsidian-front-matter-title-plugin",
-    "_os_pc_backup/plugins/folder-notes/styles.css",
-    "_os_pc_backup/plugins/folder-notes/manifest.json",
-    "_os_pc_backup/plugins/folder-notes/main.js",
-    "_os_pc_backup/plugins/folder-notes/data.json",
-    "_os_pc_backup/plugins/oz-image-plugin/index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/001-014/index.md",
-    "content.zh/_index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-x/img/ly-20260828184356149.png",
-    "content.zh/docs/technology/AI/HelloWorld/index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-x/img/ly-20260828183231466.png",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-x/img/ly-20260828183117326.png",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/_index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-x/img/index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-x/img/ly-20260828181441202.png",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-x/img/ly-20260828181335183.png",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/_index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/015-y/index.md",
-    "content.zh/docs/technology/Python/CompletePython3Bootcamp/01-/01-14/index.md",
-    "content.zh/docs/problem/Linux/20230815/index.md",
-    "content.zh/docs/technology/Linux/create_clone/index.md",
-    "content.zh/docs/technology/Linux/SHELL(learnLinuxTV)_/06ExitCode/index.md",
-    "content.zh/docs/problem/Linux/20230803/index.md",
-    "content.zh/docs/technology/cpp/chernoCPP/01-48/01-04设置cpp/index.md",
-    "content.zh/docs/life/20260824-黑暗为何存在/index.md",
-    "content.zh/docs/technology/Linux/Vmware上安装Ubuntu/index.md",
-    "content.zh/docs/life/思考/未命名/index.md",
-    "content.zh/docs/technology/Linux/hanshunping_/07-11/index.md",
-    "content.zh/docs/problem/Linux/20250331/index.md",
-    "content.zh/docs/technology/cpp/chernoCPP/01-48/31字符串/index.md",
-    "content.zh/docs/problem/Linux/20230817/index.md"
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/03创业维艰_屯卦第三/index.md",
+    "attachments/quickAddScripts/italic.js",
+    "attachments/quickAddScripts/mark - 副本.js",
+    "未命名.base",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/index.md",
+    "content.zh/docs/culture/完全破解易经密码_刘君祖/60发而中节_节卦第六十/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000045.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000044.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000043.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000042.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000041.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000040.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000039.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000038.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000035.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img/000037.jpg",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/65后记 革言三就/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/65后记 革言三就/img",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/62学而时习_小过卦第六十二/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/64究竟涅槃_未济卦第六十四/img",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/63思患豫防_既济卦第六十三/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/63思患豫防_既济卦第六十三/img",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/62学而时习_小过卦第六十二/img",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/61信受奉行_中孚卦第六十一/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/61信受奉行_中孚卦第六十一/img",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/60发而中节_节卦第六十/img",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/60发而中节_节卦第六十/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/59王化远播_涣卦第五十九/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/56天地羁旅_旅卦第五十六/img",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/58朋友讲习_兑卦第五十八/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/57申命行事_巽卦第五十七/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/56天地羁旅_旅卦第五十六/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/55丰功伟业_丰卦第五十五/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/54永终知敝_归妹卦第五十四/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/52止欲修行_艮卦第五十二/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/51恐惧修省_震卦第五十一/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/53雁行团队_渐卦第五十三/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/50调和鼎鼐_鼎卦第五十/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/49变革创新_革卦第四十九/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/48研发转型_井卦第四十八/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/47致命遂志_困卦第四十七/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/46高度成长_升卦第四十六/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/45出类拔萃_萃卦第四十五/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/44危机防治_姤卦第四十四/index.md",
+    "content.zh/docs/culture/易经/完全破解易经密码_刘君祖/43戒急用忍_夬卦第四十三/index.md",
+    "content.zh/docs/technology/Ros/ROS2ForBeginners第1级/未命名.canvas"
   ]
 }

@@ -120,17 +120,58 @@
           }
         ]
       }
+    },
+    {
+      "id": "7d8f9042-bdab-4e79-abc4-80ebf66441e0",
+      "name": "高亮最后加空格",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "name": "New macro",
+        "id": "ccb85c53-b235-4371-8fdd-e321bbe8c94e",
+        "commands": [
+          {
+            "name": "mark",
+            "type": "UserScript",
+            "id": "ed457ffb-8926-45fe-9c58-fd2e227ea3af",
+            "path": "attachments/quickAddScripts/mark.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "93d4f6d7-09bb-40d4-83db-4231cb73d9c8",
+      "name": "下划线",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "name": "New macro",
+        "id": "d48422cf-ecff-4939-b65e-8e04f37a0d09",
+        "commands": [
+          {
+            "name": "italic",
+            "type": "UserScript",
+            "id": "c923de5b-efdc-4b57-819d-446cb1a60d92",
+            "path": "attachments/quickAddScripts/italic.js",
+            "settings": {}
+          }
+        ]
+      }
     }
   ],
   "inputPrompt": "single-line",
   "persistInputPromptDrafts": true,
   "useSelectionAsCaptureValue": true,
+  "namePastedImagesAfterNoteTitle": false,
   "searchNestedChoices": true,
   "templateFolderLauncherRow": "bottom",
   "devMode": false,
   "templateFolderPaths": [],
   "announceUpdates": "none",
-  "version": "2.23.0",
+  "version": "2.27.0",
   "globalVariables": {},
   "onePageInputEnabled": false,
   "disableOnlineFeatures": true,

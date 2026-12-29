@@ -1,6 +1,6 @@
 {
   "zenMode": false,
-  "leftSidebar": false,
+  "leftSidebar": true,
   "rightSidebar": false,
   "fullscreen": false,
   "exitButtonVisibility": "always",
@@ -12,5 +12,6 @@
   "focusedFileMode": false,
   "hideStatusBar": false,
   "hideLinkedMentions": false,
-  "hideScrollBar": false
+  "hideScrollBar": false,
+  "hideSpellcheck": false
 }

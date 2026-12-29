@@ -1,0 +1,69 @@
+{
+  "interfaceLanguage": "zh",
+  "exportFolder": "Read Along",
+  "stylePreset": "clean",
+  "preserveFolderStructure": true,
+  "addTitleFromFilename": true,
+  "linkWikilinksToHtml": true,
+  "embedLocalImages": false,
+  "openHtmlInObsidian": true,
+  "createLauncherNote": false,
+  "insertLinkInSource": true,
+  "ttsEnabled": false,
+  "ttsAppId": "",
+  "ttsAccessKey": "",
+  "ttsResourceId": "volc.service_type.10029",
+  "ttsApiUrl": "https://openspeech.bytedance.com/api/v3/tts/unidirectional",
+  "ttsVoiceType": "zh_female_lingling_uranus_bigtts",
+  "ttsVoices": [
+    {
+      "name": "刘飞",
+      "voiceType": "zh_male_liufei_uranus_bigtts",
+      "style": "男声 · 沉稳磁性",
+      "hue": 255,
+      "recommended": true
+    },
+    {
+      "name": "玲玲姐 2.0",
+      "voiceType": "zh_female_lingling_uranus_bigtts",
+      "style": "女声",
+      "hue": 343
+    },
+    {
+      "name": "儒雅逸辰 2.0",
+      "voiceType": "zh_male_ruyayichen_uranus_bigtts",
+      "style": "男声 · 气泡音",
+      "hue": 339
+    },
+    {
+      "name": "大壹",
+      "voiceType": "zh_male_dayi_uranus_bigtts",
+      "style": "男声 · 沉稳",
+      "hue": 343
+    },
+    {
+      "name": "温暖阿虎/Alvin 2.0",
+      "voiceType": "zh_male_wennuanahu_uranus_bigtts",
+      "style": "男声 · 温暖",
+      "hue": 234
+    },
+    {
+      "name": "魅力苏菲 2.0",
+      "voiceType": "zh_female_sophie_uranus_bigtts",
+      "style": "女声 · 高冷御姐",
+      "hue": 213
+    },
+    {
+      "name": "湾湾小何",
+      "voiceType": "zh_female_wanwanxiaohe_moon_bigtts",
+      "style": "女声 · 甜美台湾腔",
+      "hue": 72
+    },
+    {
+      "name": "台湾口音",
+      "voiceType": "zh_male_zhoujielun_emo_v2_mars_bigtts",
+      "style": "男声 · 台湾腔",
+      "hue": 123
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "enabled": true,
+  "triggerMode": "hover_modifier",
+  "hoverModifierKey": "Control",
+  "hoverDelayMs": 300,
+  "dialect": "mandarin",
+  "speechSpeed": 0.8,
+  "audioEngine": "google_neural",
+  "autoPlayAudio": false,
+  "phoneticDisplay": "pinyin",
+  "showAccentedPinyin": true,
+  "showTraditional": true,
+  "traditionalSeparator": " - ",
+  "maxDefinitions": 6,
+  "showActionButtons": true,
+  "theme": "auto",
+  "popoverWidth": 370,
+  "popoverHeight": 165,
+  "blurIntensity": 34,
+  "textColorPreset": "white",
+  "fontSizeHanzi": 21,
+  "fontSizePinyin": 13,
+  "fontSizeTranslation": 16,
+  "maxWordLength": 12,
+  "enableReverseLookup": false,
+  "reverseLookupLanguage": "auto",
+  "vocabularyFilePath": "Chinese Vocabulary.md",
+  "autoSaveContextSentence": true,
+  "practiceMode": false,
+  "vocabularySort": "date_desc",
+  "selectCantonesePhrases": false,
+  "readerMode": false,
+  "chineseFontFamily": "default",
+  "customChineseFont": "",
+  "chineseFontScope": "popover_and_sidebar",
+  "readerModeFontFamily": "default",
+  "readerModeCustomFont": "",
+  "readerModeFontScale": 100,
+  "showHskBadge": false,
+  "showCharacterBreakdown": false,
+  "showStrokeOrder": false,
+  "showWordNotesButton": false,
+  "rubyDialect": "pinyin",
+  "anki": {
+    "enabled": false,
+    "serverUrl": "http://127.0.0.1:8765",
+    "deckName": "Chinese",
+    "modelName": "Basic",
+    "tags": [
+      "obsidian-chinese"
+    ]
+  },
+  "ankiSyncOnStar": false,
+  "uiLanguage": "auto",
+  "activeDictPack": "en",
+  "installedDictPacks": [
+    "en"
+  ],
+  "translationLanguage": "auto",
+  "showPartOfSpeech": false,
+  "showRadicals": false,
+  "toneColoring": "off",
+  "wordNotesFolder": "Chinese/Words",
+  "copyFormat": "default",
+  "enablePopoverHotkeys": true,
+  "enableDraggablePopover": true,
+  "enableResizablePopover": true,
+  "maxRecentHistory": 50,
+  "history": [
+    {
+      "word": "跟两个阳爻的关系既",
+      "traditional": "跟兩個陽爻的關係既",
+      "pinyin": "gēn liǎng ge yáng yáo de guān xi jì",
+      "jyutping": "gan1 loeng5 go3 joeng4 ngaau4 dik1 gwaan1 hai6 gei3",
+      "definitions": [
+        "heel two positive (electric.) the solid and broken lines of the eight trigrams 八卦 of relation already",
+        "跟 (heel) + 两个 (two) + 阳 (positive (electric.)) + 爻 (the solid and broken lines of the eight trigrams 八卦) + 的 (of) + 关系 (relation) + 既 (already)"
+      ],
+      "timestamp": 1798525894164
+    },
+    {
+      "word": "两个",
+      "traditional": "兩個",
+      "pinyin": "liǎng ge",
+      "jyutping": "loeng5 go3",
+      "definitions": [
+        "two; two items"
+      ],
+      "timestamp": 1798525893601
+    },
+    {
+      "word": "邅",
+      "pinyin": "zhān",
+      "jyutping": "zin1",
+      "definitions": [
+        "not making progress"
+      ],
+      "timestamp": 1798524231803
+    },
+    {
+      "word": "甚至社会的教育",
+      "traditional": "甚至社會的教育",
+      "pinyin": "shèn zhì shè huì de jiào yù",
+      "jyutping": "sam6 zi3 se5 wui2 dik1 gaau3 juk6",
+      "definitions": [
+        "even society of to educate",
+        "甚至 (even) + 社会 (society) + 的 (of) + 教育 (to educate)"
+      ],
+      "timestamp": 1798510011452
+    },
+    {
+      "word": "生命科学",
+      "traditional": "生命科學",
+      "pinyin": "shēng mìng kē xué",
+      "jyutping": "sang1 ming6 fo1 hok6",
+      "definitions": [
+        "life sciences"
+      ],
+      "timestamp": 1798509880647
+    }
+  ]
+}

@@ -6,14 +6,18 @@
   "obsidian-style-settings",
   "global-proxy",
   "obsidian-latex-suite",
-  "obsidian-image-toolkit",
   "quickadd",
   "obsidian-front-matter-title-plugin",
   "file-cleaner-redux",
   "editing-toolbar",
   "custom-font-loader",
   "obsidian-custom-attachment-location",
-  "folder-notes",
   "obsidian-excalidraw-plugin",
-  "file-explorer-plus"
+  "folder-notes",
+  "obsidian-quiet-outline",
+  "advanced-rename-and-delete-handler",
+  "obsidian-auto-hide",
+  "chinese-popover-dict",
+  "read-along",
+  "tts-reader"
 ]
