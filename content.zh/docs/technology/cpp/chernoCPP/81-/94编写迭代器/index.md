@@ -13,7 +13,7 @@ cssAttach:
 cssclasses:
   - book03
 ---
-- 迭代器是用来遍历==某种数据结构==的容器的
+- 迭代器是用来遍历==某种数据结构== 的容器的
 - 迭代器统一了接口，所以通过同样的接口不同的实现来迭代不同的容器
 - 迭代器：记录一个指针，然后遍历就像移动指针一样，直到末尾
 
@@ -163,7 +163,7 @@ public:
 	{
 		//allocate 2 elements
 		ReAlloc(2);
-		std::cout << "====构造器中初始化容量2======" << std::endl;
+		std::cout << "==== 构造器中初始化容量2==== ==" << std::endl;
 	}
 
 	void PushBack(const T& value)
@@ -184,7 +184,7 @@ public:
 
 		m_Size++;
 		std::cout << "添加元素:" << value << std::endl;
-		std::cout << "==================" << std::endl;
+		std::cout << "==== ==== ==== ==== ==" << std::endl;
 	}
 
 	//1. PushBack的push右值引用的版本
@@ -212,7 +212,7 @@ public:
 
 		m_Size++;
 		std::cout << "添加元素:" << value << std::endl;
-		std::cout << "==================" << std::endl;
+		std::cout << "==== ==== ==== ==== ==" << std::endl;
 	}
 
 	//变长参数模板，三个点 ... 表示它可以接收
@@ -243,7 +243,7 @@ public:
 		new(&m_Data[m_Size]) T(std::forward<Args>(args)...);
 
 		std::cout << "添加元素:" << m_Data[m_Size] << std::endl;
-		std::cout << "==================" << std::endl;
+		std::cout << "==== ==== ==== ==== ==" << std::endl;
 
 		//1. 取值（Evaluate）：首先取出 m_Size 当前的值（比如现在是 0）。
 		//2. 定位（Access）：利用这个旧值 0 找到 m_Data[0] 的引用，作为函数的返回值准备好。

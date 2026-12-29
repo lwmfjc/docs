@@ -13,26 +13,26 @@ cssAttach:
 cssclasses:
   - book03
 ---
-将零散的 OpenGL 原生 API 封装成 ==C++ 类==。这不仅是为了让 `main` 函数变干净，更是为了构建一个可复用的==渲染引擎底层==。
+将零散的 OpenGL 原生 API 封装成 ==C++ 类== 。这不仅是为了让 `main` 函数变干净，更是为了构建一个可复用的==渲染引擎底层== 。
 
 # 13-16抽象OpenGL成类
 
 ## 为什么要抽象？（工程思维）
 
-- ==现状==：`main.cpp` 已经膨胀到几百行，充斥着大量的 `glGen`、`glBind`。
-- ==目标==：我们不希望在业务逻辑里看到底层的 `unsigned int ID`。我们要操作的是“对象”（Object）。    
-- ==类划分预想==：    
-    - ==VertexBuffer==：管理 `GL_ARRAY_BUFFER`。        
-    - ==IndexBuffer==：管理 `GL_ELEMENT_ARRAY_BUFFER`。        
-    - ==VertexArray==：管理属性布局（Layout）和 VAO。
+- ==现状== ：`main.cpp` 已经膨胀到几百行，充斥着大量的 `glGen`、`glBind`。
+- ==目标== ：我们不希望在业务逻辑里看到底层的 `unsigned int ID`。我们要操作的是“对象”（Object）。    
+- ==类划分预想== ：    
+    - ==VertexBuffer== ：管理 `GL_ARRAY_BUFFER`。        
+    - ==IndexBuffer== ：管理 `GL_ELEMENT_ARRAY_BUFFER`。        
+    - ==VertexArray== ：管理属性布局（Layout）和 VAO。
    
 ## 封装 VertexBuffer 类
 
 这是最基础的一步。将 VBO 的创建、绑定和销毁封装起来。
 
-- ==构造函数==：接收数据和大小，直接 `glGen` 并 `glBufferData`。    
-- ==析构函数==：调用 `glDeleteBuffers`，实现 ==RAII==（资源获取即初始化）机制，防止内存泄漏。    
-- ==关键方法==：`Bind()` 和 `Unbind()`。
+- ==构造函数== ：接收数据和大小，直接 `glGen` 并 `glBufferData`。    
+- ==析构函数== ：调用 `glDeleteBuffers`，实现 ==RAII== （资源获取即初始化）机制，防止内存泄漏。    
+- ==关键方法== ：`Bind()` 和 `Unbind()`。
     
 ```cpp
 // 你的博客可以展示这个极简结构
@@ -51,8 +51,8 @@ public:
 
 与 VertexBuffer 几乎一模一样，但有两点不同：
 
-1.  ==目标类型==：固定为 `GL_ELEMENT_ARRAY_BUFFER`。    
-2.  ==计数器==：增加一个 `m_Count` 变量，记录有多少个索引（Indices），因为 `glDrawElements` 绘图时需要这个数字。
+1.  ==目标类型== ：固定为 `GL_ELEMENT_ARRAY_BUFFER`。    
+2.  ==计数器== ：增加一个 `m_Count` 变量，记录有多少个索引（Indices），因为 `glDrawElements` 绘图时需要这个数字。
 
 
 # 代码
@@ -749,7 +749,7 @@ int main(void)
 		shader.SetUniform4f("u_Color", 0.8f, 0.3f, 0.8f, 1.0f);
 
 
-		//===这里故意把他解绑了（假设他去绑定别的去了）===
+		//===这里故意把他解绑了（假设他去绑定别的去了）== =
 		vb.Unbind();
 
 		shader.Unbind();
@@ -759,7 +759,7 @@ int main(void)
 		//在解绑vao之前处理，否则就记录进去了
 		ib.Unbind();
 
-		//========================================
+		//==== ==== ==== ==== ==== ==== ==== ==== ==== ==== 
 
 		float r = 0.0f;
 		float increment = 0.05f;
@@ -787,7 +787,7 @@ int main(void)
 			shader.Bind();
 			//在u_Color的位置上设置数值
 			shader.SetUniform4f("u_Color", r, 0.3f, 0.0f, 1.0f);
-			//========设置uniform========
+			//==== ==== 设置uniform==== ==== 
 
 			renderer.Draw(va, ib, shader);
 			 

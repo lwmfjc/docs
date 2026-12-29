@@ -45,14 +45,14 @@ Java8 中的 `ConcurrentHashMap` 使用的 `Synchronized` 锁加 CAS 的机制�
    */
   private final Node<K,V>[] initTable() {
       Node<K,V>[] tab; int sc;
-      while ((tab = table) == null || tab.length == 0) {
+      while ((tab = table) == null || tab.length ==  0) {
           //　如果 sizeCtl < 0 ,说明另外的线程执行CAS 成功，正在进行初始化。
           if ((sc = sizeCtl) < 0)
               // 让出 CPU 使用权
               Thread.yield(); // lost initialization race; just spin
           else if (U.compareAndSwapInt(this, SIZECTL, sc, -1)) {
               try {
-                  if ((tab = table) == null || tab.length == 0) {
+                  if ((tab = table) == null || tab.length ==  0) {
                       int n = (sc > 0) ? sc : DEFAULT_CAPACITY;
                       @SuppressWarnings("unchecked")
                       Node<K,V>[] nt = (Node<K,V>[])new Node<?,?>[n];
@@ -84,7 +84,7 @@ Java8 中的 `ConcurrentHashMap` 使用的 `Synchronized` 锁加 CAS 的机制�
   >
   > 即为当前 key 定位出的 Node，**如果为空表示当前位置可以写入**数据，利用 **CAS** 尝试写入，**失败则自旋**保证成功。
   >
-  > 如果当前位置的 hashcode == MOVED == -1,则需要进行扩容。
+  > 如果当前位置的 hashcode == MOVED ==  -1,则需要进行扩容。
   >
   > 如果都不满足，则**利用 synchronized 锁写入**数据。
   >

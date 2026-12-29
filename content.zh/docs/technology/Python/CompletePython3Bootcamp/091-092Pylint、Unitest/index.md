@@ -147,7 +147,7 @@ if __name__ == '__main__':
 ╭─ ~/python_test/mydir4                                               Py ly
 ╰─❯ python test_cap.py
 F.
-======================================================================
+==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==
 FAIL: test_muliple_words (__main__.TestCap.test_muliple_words)
 ----------------------------------------------------------------------
 Traceback (most recent call last):

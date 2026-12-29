@@ -20,7 +20,7 @@ cssclasses:
 ```python
 #两偶数则取最小，否则取最大
 In [9]: def lesser_of_two_evens(a,b):
-   ...:     if(a%2==0 and b%2==0):
+   ...:     if(a%2==0 and b%2== 0):
    ...:         return min(a,b)
    ...:     else:
    ...:         return max(a,b)
@@ -53,7 +53,7 @@ Out[20]: False
 ```python
 #存在20或者相加为20时返回True，否则False
 In [26]: def makes_twenty(n1,n2):
-    ...:     if(n1==20 or n2==20 or n1+n2 == 20):
+    ...:     if(n1==20 or n2== 20 or n1+n2 == 20):
     ...:         return True
     ...:     else:
     ...:         return False
@@ -73,7 +73,7 @@ Out[30]: True
 
 #或者
 In [31]: def makes_twenty(n1,n2):
-    ...:     return (n1==20 or n2==20 or n1+n2 == 20);
+    ...:     return (n1==20 or n2== 20 or n1+n2 == 20);
     ...:
 
 In [32]: makes_twenty(12,18)
@@ -202,7 +202,7 @@ In [3]: def has_33(nums):
    ...:             if(has3):
    ...:                 n-=1
    ...:             has3=False
-   ...:         if(n==2 and has3==True):
+   ...:         if(n==2 and has3== True):
    ...:             return True
    ...:     return False
    ...:
@@ -226,7 +226,7 @@ Out[8]: False
 In [13]: def has_33_2(nums):
     ...:     #只需要访问到倒数第2个数即可
     ...:     for i in range(0,len(nums)-1):
-    ...:         if nums[i] == 3 and nums[i+1] == 3:
+    ...:         if nums[i] == 3 and nums[i+1] ==  3:
     ...:             return True
     ...:     return False
     ...:

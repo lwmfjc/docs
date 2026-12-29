@@ -18,7 +18,7 @@ cssclasses:
 >在MySQL命令行的默认设置下，事务都是自动提交的，即执行SQL语句后就会马上执行COMMIT操作。因此开始一个事务，必须使用BEGIN、START TRANSACTION，(显示开启事务）或者执行SET AUTOCOMMIT=0，以禁用当前会话的自动提交。
 
 1. select语句一般用来输出用户变量，比如select @变量名，用于输出数据源不是表格的数据。
-2. 系统变量在变量名前面有==两个@==  
+2. 系统变量在变量名前面有==两个@==   
 
 ```mysql
 mysql> show variables like 'autocommit';
@@ -62,7 +62,7 @@ REPEATABLE_READ重复读的隔离级别只能在一定程度上防止幻读 ~~�
 ### 新增后修改
 事务a新增数据后提交，在事务b执行中修改了该数据，则该数据会显示出来（影响了）
 ```mysql
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> begin;
 mysql> select * from user;
 +----+-----+
@@ -72,9 +72,9 @@ mysql> select * from user;
 |  2 |  20 |
 |  3 |  33 |
 +----+-----+
-#=======事务a=======
+#==== ===事务a== ==== =
 mysql> insert into user(age) values(44);
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> select * from user;
 +----+-----+
 | id | age |
@@ -83,9 +83,9 @@ mysql> select * from user;
 |  2 |  20 |
 |  3 |  33 |
 +----+-----+
-#=======事务a=======
+#==== ===事务a== ==== =
 mysql> update user set age=55 where id = 4;
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> select * from user;
 +----+-----+
 | id | age |
@@ -94,7 +94,7 @@ mysql> select * from user;
 |  2 |  20 |
 |  3 |  33 |
 +----+-----+
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> update user set age=55 where id = 4;
 mysql> select * from user;
 +----+-----+
@@ -110,7 +110,7 @@ mysql> select * from user;
 ### 删除后修改
 事务a删除数据后提交，在事务b执行中修改了该数据，该数据也照样存在（不影响）
 ```mysql
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> begin;
 mysql> select * from user;
 +----+-----+
@@ -120,9 +120,9 @@ mysql> select * from user;
 |  2 |  20 |
 |  3 |  33 |
 +----+-----+
-#=======事务a=======
+#==== ===事务a== ==== =
 mysql> delete from user where id = 3;
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> select * from user;
 +----+-----+
 | id | age |
@@ -131,11 +131,11 @@ mysql> select * from user;
 |  2 |  20 |
 |  3 |  33 |
 +----+-----+
-#=======事务a=======
+#==== ===事务a== ==== =
 mysql> update user set age=44 where id = 3;
 Query OK, 0 rows affected (0.00 sec)
 Rows matched: 0  Changed: 0  Warnings: 0
-#=======事务b=======
+#==== ===事务b== ==== =
 # 实际上id为3的数据已经在事务a被删除了，但是
 # 这里没有体现
 mysql> select * from user;
@@ -165,7 +165,7 @@ mysql> select * from user;
 ![](img/ly-20250322232233758.png)
 ### 查询某条后修改、删除
 ```mysql
-#=======操作前======
+#==== ===操作前== ==== 
 mysql> select * from user;
 +----+-----+
 | id | age |
@@ -173,7 +173,7 @@ mysql> select * from user;
 |  1 |  10 |
 |  2 |  20 |
 +----+-----+
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> begin;
 mysql> select * from user where id = 2;
 +----+-----+
@@ -181,13 +181,13 @@ mysql> select * from user where id = 2;
 +----+-----+
 |  2 |  20 |
 +----+-----+
-#=======事务a=阻塞超时======
+#==== ===事务a=阻塞超时== ==== 
 mysql> update user set age = 55 where id = 2;
 ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
-#=======事务a=阻塞超时======
+#==== ===事务a=阻塞超时== ==== 
 mysql> delete from user where id = 2;
 ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
-#=======事务a=新增一条数据======
+#==== ===事务a=新增一条数据== ==== 
 myql>  insert into user(age) values(55);
 Query OK, 1 row affected (0.00 sec)
 mysql> select * from user;
@@ -204,7 +204,7 @@ mysql> select * from user;
 ~~我觉得这里涉及到了间隙锁，假设有id为1,13,15,18的数据，此时查询id为20的数据的话，id>18的所有数据都被锁定。如果删除了18，那么id>15的数据都会被锁定~~  
 解决了读未提交；读已提交、可重复读？（事务b修改的数据在提交前，事务a如果读取的话会被阻塞）；幻读？（事务b查询的数据如果不存在，那么会被加入间隙锁）
 ```mysql
-#=======操作前======
+#==== ===操作前== ==== 
 mysql> select * from user;
 +----+-----+
 | id | age |
@@ -216,11 +216,11 @@ mysql> select * from user;
 | 18 |  22 |
 +----+-----+
 
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> begin;
 mysql> select * from user where id = 25;
 Empty set (0.00 sec)
-#=======事务a=======
+#==== ===事务a== ==== =
 mysql> select * from user;
 +----+-----+
 | id | age |
@@ -264,7 +264,7 @@ ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
 ### 查询全部
 所有写操作都会被阻塞
 ```mysql
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> begin;
 mysql> select * from user where id = 5;
 +----+-----+
@@ -272,12 +272,12 @@ mysql> select * from user where id = 5;
 +----+-----+
 |  5 |  33 |
 +----+-----+
-#=======事务a=======
+#==== ===事务a== ==== =
 #插入成功
 mysql> insert into user(age) values(33);
 Query OK, 1 row affected (0.00 sec)
 
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> select * from user ;
 +----+-----+
 | id | age |
@@ -288,7 +288,7 @@ mysql> select * from user ;
 |  6 |  33 |
 +----+-----+
 4 rows in set (0.00 sec)
-#=======事务a=======
+#==== ===事务a== ==== =
 #所有写操作都会被阻塞
 #阻塞了，超时失败（除非事务b的查询提交了）
 mysql> insert into user(age) values(33);
@@ -296,7 +296,7 @@ ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
 ```
 ### 幻读解决
 ```mysql
-#=======事务b=======
+#==== ===事务b== ==== =
 mysql> begin;
 mysql> select * from user;
 +----+-----+
@@ -307,12 +307,12 @@ mysql> select * from user;
 |  5 |  33 |
 |  6 |  33 |
 +----+-----+
-#=======事务a=======
+#==== ===事务a== ==== =
 #这里被阻塞了，插入失败
 mysql> insert into user(age) value(55);
 #注意看，这里有锁
 ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
-#=======事务b========
+#==== ===事务b== ==== ==
 mysql> select * from user;
 +----+-----+
 | id | age |
@@ -326,14 +326,14 @@ mysql> select * from user;
 # 事务隔离级别的实现原理
 ## 行锁
 1. 行锁加在索引条件上（且用上了索引），如果是非索引条件（或者没用上索引），则是表锁  
-2. 也就是说使用==主键索引(where id=xx)需要加一把锁，只使用二级索引(where index2=xx)需要在二级索引和主键索引上各加一把锁==。
+2. 也就是说使用==主键索引(where id=xx)需要加一把锁，只使用二级索引(where index2=xx)需要在二级索引和主键索引上各加一把锁== 。
 ## 串行化
 自动使用共享锁和排他锁  
 如果是其他隔离级别，则需要手动使用`lock in share mode`或者`for update`才会使用共享锁或排他锁  
 ![](img/ly-20250322232233758.png)  
 ## 锁
 切记：间隙锁的区间是左开右开的，临键锁的区间是左开右闭的。  
-间隙锁是为了在==串行化==下解决==幻读==问题而提出的  
+间隙锁是为了在==串行化== 下解决==幻读== 问题而提出的  
 间隙锁（gap-lock）和临键锁(next-key-lock)  
 ### 资料
 ![](img/ly-20250323183521782.png)  
@@ -341,7 +341,7 @@ mysql> select * from user;
 ### 二级索引
 #### 范围查询
 查询age>20且age<25的记录，且加排他锁  
-此时会给==age>20且age<25的所有记录==及其==下一条记录==加临键锁(左开右闭)  
+此时会给==age>20且age<25的所有记录== 及其==下一条记录== 加临键锁(左开右闭)  
 	拓展：如果索引上的条件是`age=25`（单点扫描区间，只包含一个值），那么下一条(33,3)加的是gap锁  
 ![](img/ly-20250324005611324.png)  
 
@@ -358,7 +358,7 @@ mysql> select * from user;
 | 15 |  25 | lix      | M    |
 +----+-----+----------+------+
 6 rows in set (0.00 sec)
-#=======事务b======
+#==== ===事务b== ==== 
 ysql> begin;
 mysql> select * from user where  age > 20 and age < 25 for update;
 +----+-----+----------+------+
@@ -368,7 +368,7 @@ mysql> select * from user where  age > 20 and age < 25 for update;
 |  5 |  23 | xx       | M    |
 +----+-----+----------+------+
 2 rows in set (0.01 sec)
-#=======事务a======
+#==== ===事务a== ==== 
 mysql> insert into user(id,age,name,sex) values(5,21,'xx','M'));
 erro!!!!
 mysql> insert into user(id,age,name,sex) values(12,20,'xx','M');
@@ -405,7 +405,7 @@ mysql> select * from user;
 | 10 |  20 | hah      | W    |
 | 15 |  25 | lix      | M    |
 +----+-----+----------+------+
-#=======事务b======
+#==== ===事务b== ==== 
 mysql> begin;
 mysql> select * from user where  age=33 for update;
 +----+-----+------+------+
@@ -416,7 +416,7 @@ mysql> select * from user where  age=33 for update;
 +----+-----+------+------+
 2 rows in set (0.00 sec)
 #我觉得这里为(33,3),(33,6)以及下一条(age=Supresum[页面最大值]，也就是额外为等值后的下一条记录加临键锁)都加了临键锁
-#=======事务a======
+#==== ===事务a== ==== 
 mysql> insert into user(id,age,name,sex) values(2,33,'xx','M');
 erro!!!! 
 mysql> insert into user(id,age,name,sex) values(2,30,'xx','M'));
@@ -445,12 +445,12 @@ mysql> select *   from user ;begin;
 | 10 |  20 | hah      | W    |
 | 15 |  25 | lix      | M    |
 +----+-----+----------+------+
-#=======事务b======
+#==== ===事务b== ==== 
 begin;
 mysql> select * from user where  age=28 for update;
 Empty set (0.00 sec)
 #此时(33,3)加了gap锁（不是临键锁）
-#=======事务a======
+#==== ===事务a== ==== 
 mysql> insert into user(id,age,name,sex) values(13,28,'xx','M');
 ^C^C -- query aborted
 ERROR 1317 (70100): Query execution was interrupted
@@ -480,20 +480,20 @@ mysql> select * from user where age = 33 lock in share mode;
 # undo 日志
 1. 事务发生错误时回滚rollback
 2. 提供了MVCC非锁定读（快照读）  
-利用MVCC进行的读取，又称 ==一致性读==(ConsistentRead),或==一致性无锁读==，或==快照读==。与之相对的是==锁定读== 
+利用MVCC进行的读取，又称 ==一致性读== (ConsistentRead),或==一致性无锁读== ，或==快照读== 。与之相对的是==锁定读==  
 
-- 已提交读：事务执行中，==每次==select查询之前，都生成一次快照(ReadView)  
-- 可重复读: ==只在事务的第一次select前==生成快照(ReadView)，之后一直用这个快照查找是否可见的数据  
+- 已提交读：事务执行中，==每次== select查询之前，都生成一次快照(ReadView)  
+- 可重复读: ==只在事务的第一次select前== 生成快照(ReadView)，之后一直用这个快照查找是否可见的数据  
 - 快照是什么？快照决定了可以查看到的已经commit的数据变动。
-- ==当前事务可以看到自己修改的记录==（导致可重复读没法完全解决幻读~~修改后的数据能被查到~~）
+- ==当前事务可以看到自己修改的记录== （导致可重复读没法完全解决幻读~~修改后的数据能被查到~~）
 ## read-committed读已提交
 每次select前都重新生成快照，所以能看到每次select前已经commit的数据变动(修改~~已提交读~~、以及新增或删除的数据~~幻读~~)
 ## repeatable-read可重复读
-==只在事务的第一次select前==生成快照(ReadView)。所以如果生成快照后(其他事务)提交的数据，在`可重复读`下是不会被查询到的。
+==只在事务的第一次select前== 生成快照(ReadView)。所以如果生成快照后(其他事务)提交的数据，在`可重复读`下是不会被查询到的。
 正常情况下其他事务新增删除的数据在这个事务下不会被察觉到的，但是如果新增的事务在这个事务下修改了，那么就能查到。
 ## ReadView细讲
 ### 包含内容
-- m_ids: 生成ReadView时，系统中==活跃的读写事务的事务id列表==
+- m_ids: 生成ReadView时，系统中==活跃的读写事务的事务id列表== 
 - min_trx_id: m_ids中最小值
 - max_trx_id: 系统应该分配给下一个事务的事务id值
    >不是max(m_ids)+1，如果目前三个事务1,2,3，事务3提交了之后。目前m_ids为[1,2]，但是max_trx_id为4
@@ -507,22 +507,22 @@ mysql> select * from user where age = 33 lock in share mode;
 
 如果某个版本的数据对当前事务不可见，那就顺着版本链找到下一个版本的数据，并继续执行上面的步骤来判断记录的可见性;依此类推，直到版本链中的最后一个版本。如果记录的最后一个版本也不可见，就意味着该条记录对当前事务完全不可见，查询结果就不包含该记录。
 # 意向共享锁、意向排他锁
-要获取一张==表的共享锁或者排他锁==，首先得确定这张表有没有被其他事务获取过行锁X锁，总不能一行一行扫描查看吧?  
-- 意向共享锁(IS锁)：事务计划给记录加==行共享锁==前，必须先取得该表的IS锁
-- 意向排他锁(IX锁)：事务计划给记录加==行排他锁==前，必须先取得该表的IX锁
+要获取一张==表的共享锁或者排他锁== ，首先得确定这张表有没有被其他事务获取过行锁X锁，总不能一行一行扫描查看吧?  
+- 意向共享锁(IS锁)：事务计划给记录加==行共享锁== 前，必须先取得该表的IS锁
+- 意向排他锁(IX锁)：事务计划给记录加==行排他锁== 前，必须先取得该表的IX锁
 # 死锁
 发生死锁时，当前事务会立即抛出错误并回滚
 ```mysql
-#=======事务b===
+#==== ===事务b== =
 begin;
 select * from user where id = 3 for update;
-#=======事务a===
+#==== ===事务a== =
 begin;
 select * from user where id = 1 for update;
-#=======事务b===
+#==== ===事务b== =
 begin;
 select * from user where id = 1 for update;
-#=======事务a===
+#==== ===事务a== =
 begin;
 select * from user where id = 3 for update;
 #出错，mysql检测到了死锁，会直接回滚事务

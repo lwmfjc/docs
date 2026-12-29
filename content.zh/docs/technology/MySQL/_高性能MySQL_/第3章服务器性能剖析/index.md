@@ -64,7 +64,7 @@ lastmod: 2025-01-05T08:42:13+08:00
 
 
         Rank Response time    Calls R/Call Item
-        ==== ================ ===== ====== =======
+        ====  ==== ==== ==== ====  ==== = ==== == == ==== =
             1 11256.3618 68.1% 78069 0.1442 SELECT InvitesNew
             2 2029.4730 12.3% 14415 0.1408 SELECT StatusUpdate
             3 1345.3445 8.1% 3520 0.3822 SHOW STATUS
@@ -220,7 +220,7 @@ Percona Server的慢查询日志比MySQL官方版本记录了更多细节且有�
 
         # Profile
         # Rank Query ID Response time Calls R/Call V/M Item
-        # ==== ================== ================ ===== ====== ===== =======
+        # ====  ==== ==== ==== ==== == == ==== ==== ==== == == === == ====  ==== = ==== ===
         #    1 0xBFCF8E3F293F6466 11256.3618 68.1% 78069  0.1442 0.21 SELECT InvitesNew?
         #    2 0x620B8CAB2B1C76EC  2029.4730 12.3% 14415  0.1408 0.21 SELECT StatusUpdate?
         #    3 0xB90978440CC11CC7  1345.3445  8.1%  3520  0.3822 0.00 SHOW  STATUS

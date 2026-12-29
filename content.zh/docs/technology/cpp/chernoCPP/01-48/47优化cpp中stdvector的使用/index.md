@@ -87,7 +87,7 @@ int main()
 {
 	std::vector<Vertex> vertices;
 	//vertices.push_back({ 1,2,3 });
-	//std::cout << "==0===" << std::endl;
+	//std::cout << "==0== =" << std::endl;
 	//vertices.push_back({ 4,5,6 });
 
 	//对上面两行代码优化
@@ -95,17 +95,17 @@ int main()
 	vertices.reserve(1);
 	// 2. 原地构造，防止临时拷贝
 	vertices.emplace_back(1, 2, 3);
-	std::cout << "==0===" << std::endl;
+	std::cout << "==0== =" << std::endl;
 	//超出容量，会拷贝原来的{1,2,3}到新数组，并且销毁
 	// 原数组中的{1,2,3}
 	vertices.emplace_back(4, 5, 6);
 
 
-	std::cout << "==1===" << std::endl;
+	std::cout << "==1== =" << std::endl;
 	Function(vertices);
-	std::cout << "==2===" << std::endl;
+	std::cout << "==2== =" << std::endl;
 	vertices.erase(vertices.begin() + 1);
-	std::cout << "==3===" << std::endl;
+	std::cout << "==3== =" << std::endl;
 	for (Vertex& v : vertices)
 		std::cout << v << std::endl;
 	std::cin.get();
@@ -113,23 +113,23 @@ int main()
 /*
 copied constructor handled //第一个临时对象复制到vector中之后，马上又销毁了
 destructor handled
-==0===
+==0== =
 copied constructor handled //空间不够了，需要把第一个元素复制到新数组中。第二个元素创建临时对象，并复制到新数组中
 copied constructor handled
 destructor handled  //旧的数组中的第一个元素被销毁了
 destructor handled  //第二个元素的临时对象被销毁了
-==1===
-==2===
+==1== =
+==2== =
 destructor handled
-==3===
+==3== =
 1,2,3
 */
 
 /*优化后不需要把临时对象复制到vector中，也不需要销毁临时对象了
-==1===
-==2===
+==1== =
+==2== =
 destructor handled
-==3===
+==3== =
 1,2,3
 */
 ```

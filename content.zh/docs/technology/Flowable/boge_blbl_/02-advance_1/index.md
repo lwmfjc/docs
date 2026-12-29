@@ -386,7 +386,7 @@ updated: 2022-05-14 21:59:40
                   }
   
               } else if (jdbcUrl != null) {
-                  if ((jdbcDriver == null) || (jdbcUsername == null)) {
+                  if ((jdbcDriver == null) || (jdbcUsername ==  null)) {
                       throw new FlowableException("DataSource or JDBC properties have to be specified in a process engine configuration");
                   }
   

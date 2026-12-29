@@ -221,7 +221,7 @@ Executor框架不仅包括**线程池的管理**，提供**线程工厂**、**�
               maximumPoolSize < corePoolSize ||
               keepAliveTime < 0)
               throw new IllegalArgumentException();
-          if (workQueue == null || threadFactory == null || handler == null)
+          if (workQueue == null || threadFactory ==  null || handler == null)
               throw new NullPointerException();
           this.corePoolSize = corePoolSize;
           this.maximumPoolSize = maximumPoolSize;
@@ -520,7 +520,7 @@ execute方法源码
                   //(rs=SHUTDOWN && firstTask == null)如果线程池状态小于STOP，也就是RUNNING或者SHUTDOWN状态下，同时传入的任务实例firstTask为null，则需要添加到工作线程集合和启动新的Worker
                    // firstTask == null证明只新建线程而不执行任务
                     if (rs < SHUTDOWN ||
-                        (rs == SHUTDOWN && firstTask == null)) {
+                        (rs == SHUTDOWN && firstTask ==  null)) {
                         if (t.isAlive()) // precheck that t is startable
                             throw new IllegalThreadStateException();
                         workers.add(w);
@@ -739,7 +739,7 @@ execute方法源码
                                          new LinkedBlockingQueue<Runnable>(),
                                          threadFactory);
        } 
-   //================或================
+   //==== ==== ==== ==== 或==== ==== ==== ==== 
    public static ExecutorService newFixedThreadPool(int nThreads) {
            return new ThreadPoolExecutor(nThreads, nThreads,
                                          0L, TimeUnit.MILLISECONDS,
@@ -849,7 +849,7 @@ execute方法源码
                                                     long initialDelay,
                                                     long period,
                                                     TimeUnit unit) {
-          if (command == null || unit == null)
+          if (command == null || unit ==  null)
               throw new NullPointerException();
           if (period <= 0)
               throw new IllegalArgumentException();

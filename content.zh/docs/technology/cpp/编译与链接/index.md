@@ -145,14 +145,14 @@ libmotor.a
 现在：
 
 ```bash
-#=============此时可以不需要.o文件了======
+#==== ==== ==== =此时可以不需要.o文件了==== ==
 ╭─ ~/ly_vscode/HelloCMake/12_1 main ?1
 ╰─❯ rm -rf motor.o
 
 ╭─ ~/ly_vscode/HelloCMake/12_1 main ?1
 ╰─❯ ls
 app.cpp  libmotor.a  motor.cpp  motor.h
-#=============此时可以不需要.o文件了======
+#==== ==== ==== =此时可以不需要.o文件了==== ==
 
 ╭─ ~/ly_vscode/HelloCMake/12_1 main ?1
 ╰─❯ g++ app.cpp -L. -lmotor -o app

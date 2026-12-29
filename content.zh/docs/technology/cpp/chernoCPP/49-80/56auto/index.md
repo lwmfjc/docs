@@ -174,7 +174,7 @@ int main()
 		std::cout << *it << std::endl;
 	}
 
-	std::cout << "======1=====" << std::endl;
+	std::cout << "==== ==1== ===" << std::endl;
 
 	//类型过于冗长，用auto替代
 	for (auto it = strings.begin();
@@ -182,7 +182,7 @@ int main()
 	{
 		std::cout << *it << std::endl;
 	}
-	std::cout << "======2=====" << std::endl;
+	std::cout << "==== ==2== ===" << std::endl;
 
 	//类型别名 (Type Aliasing) [现代C++风格]：，支持模板别名（模板化using）
 	using UIterator = std::vector<std::string>::iterator;
@@ -196,7 +196,7 @@ int main()
 	{
 		std::cout << *it << std::endl;
 	}
-	std::cout << "======3=====" << std::endl;
+	std::cout << "==== ==3== ===" << std::endl;
 
 	//类型过于冗长，用auto替代
 	for (TIterator it = strings.begin();
@@ -204,7 +204,7 @@ int main()
 	{
 		std::cout << *it << std::endl;
 	}
-	std::cout << "======4=====" << std::endl;
+	std::cout << "==== ==4== ===" << std::endl;
 	std::vector<std::string> vectors;
 	vectors.push_back("hello");
 	vectors.push_back("world");

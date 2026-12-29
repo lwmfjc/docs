@@ -79,10 +79,10 @@ int main()
 ```
 #  1\. 问题所在：不必要的内存分配 
 
-传统的 `std::string` 在进行截取、传递或操作时，往往会触发==动态内存分配（Heap Allocation）==。
+传统的 `std::string` 在进行截取、传递或操作时，往往会触发==动态内存分配（Heap Allocation）== 。
 
 - 即使你只是想查看字符串的一部分，`std::string::substr` 也会创建一个全新的字符串副本（超过缓冲区大小才会创建）。
-- ==内存分配是昂贵的操作，频繁分配会显著降低程序运行速度==。
+- ==内存分配是昂贵的操作，频繁分配会显著降低程序运行速度== 。
 
 ```cpp
 #ifdef LY_EP80 
@@ -123,15 +123,15 @@ int main()
 	name1.substr(0, 20);
 	 
 
-	std::cout << "=======0========" << std::endl;
+	std::cout << "==== ===0== ==== ==" << std::endl;
 
 	//堆分配64字节
 	std::string name2 = "01234567890123456789012345678901234567890123456789";//50个字符 
 
-	std::cout << "=======1========" << std::endl;
+	std::cout << "==== ===1== ==== ==" << std::endl;
 	//堆分配48字节（因为substr的结果加上\0是33字节）
 	std::string firstName2 = name2.substr(0, 32);
-	std::cout << "=======2========" << std::endl;
+	std::cout << "==== ===2== ==== ==" << std::endl;
 	//堆分配32字节
 	std::string lastName2 = name2.substr(0, 31);
 
@@ -145,11 +145,11 @@ int main()
 Allocating 32 bytes of memory.
 firstName1--length:15
 Allocating 32 bytes of memory.
-=======0========
+==== ===0== ==== ==
 Allocating 64 bytes of memory.
-=======1========
+==== ===1== ==== ==
 Allocating 48 bytes of memory.
-=======2========
+==== ===2== ==== ==
 Allocating 32 bytes of memory.
 */
 #endif
@@ -159,8 +159,8 @@ Allocating 32 bytes of memory.
 
 `std::string_view` 本质上是一个\*\*“观察者”\*\*，它只包含两个简单的部分：
 
-- 一个指向现有字符串数据的==指针==。
-- 字符串的==长度==。 它不会复制数据，也不会分配内存，只是“看向”已经存在的内存区域。
+- 一个指向现有字符串数据的==指针== 。
+- 字符串的==长度== 。 它不会复制数据，也不会分配内存，只是“看向”已经存在的内存区域。
 
 ```cpp
 #ifdef LY_EP80 
@@ -192,10 +192,10 @@ int main()
 	//堆分配64字节
 	std::string name2 = "01234567890123456789012345678901234567890123456789";//50个字符 
 
-	std::cout << "=======1========" << std::endl;
+	std::cout << "==== ===1== ==== ==" << std::endl;
 	//堆分配48字节（因为substr的结果加上\0是33字节）
 	std::string firstName2 = name2.substr(0, 32);
-	std::cout << "=======2========" << std::endl;
+	std::cout << "==== ===2== ==== ==" << std::endl;
 	//堆分配32字节
 	std::string lastName2 = name2.substr(0, 31); 
 
@@ -232,9 +232,9 @@ int main()
 }
 /*
 Allocating 64 bytes of memory.
-=======1========
+==== ===1== ==== ==
 Allocating 48 bytes of memory.
-=======2========
+==== ===2== ==== ==
 Allocating 32 bytes of memory.
 Allocat times:3
 Allocat times:3
@@ -250,18 +250,18 @@ Name: 01234567890123456789012345678901234567890123456789
 
 Cherno 通过编写一个自定义的内存分配器（重载 `new` 运算符）来监控分配次数：
 
-- ==使用 `std::string`==：每次调用 `substr` 都会看到控制台打印出内存分配的记录。
-- ==使用 `std::string_view`==：在处理相同的子字符串操作时，控制台显示==零次==内存分配。这在处理大型文本或高频循环时，性能提升非常巨大。
+- ==使用 `std::string`== ：每次调用 `substr` 都会看到控制台打印出内存分配的记录。
+- ==使用 `std::string_view`== ：在处理相同的子字符串操作时，控制台显示==零次== 内存分配。这在处理大型文本或高频循环时，性能提升非常巨大。
 
 #  4\. 关键应用场景 
 
-- ==函数参数==：建议将 `const std::string&` 替换为 `std::string_view`。这样无论传入的是字符串常量、字符数组还是 `std::string` 对象，都不会产生多余的拷贝或分配。
-- ==解析大型文本==：在处理数兆字节的文件时，使用 `string_view` 进行切片解析，速度会比常规方法快得多。
+- ==函数参数== ：建议将 `const std::string&` 替换为 `std::string_view`。这样无论传入的是字符串常量、字符数组还是 `std::string` 对象，都不会产生多余的拷贝或分配。
+- ==解析大型文本== ：在处理数兆字节的文件时，使用 `string_view` 进行切片解析，速度会比常规方法快得多。
 
 #  5\. 注意事项与潜在陷阱 
 
-- ==生命周期问题==：由于 `string_view` 只是个观察者，它不拥有内存。如果原始字符串被销毁（例如指向了一个局部变量），`string_view` 就会变成悬空指针，导致崩溃。
-- ==Null 终止符==：`string_view` 不保证以 `\0` 结尾。如果你需要将其传递给传统的 C 语言 API（如 `printf` 或 `strlen`），必须非常小心。
+- ==生命周期问题== ：由于 `string_view` 只是个观察者，它不拥有内存。如果原始字符串被销毁（例如指向了一个局部变量），`string_view` 就会变成悬空指针，导致崩溃。
+- ==Null 终止符== ：`string_view` 不保证以 `\0` 结尾。如果你需要将其传递给传统的 C 语言 API（如 `printf` 或 `strlen`），必须非常小心。
 
 ### 结论
 

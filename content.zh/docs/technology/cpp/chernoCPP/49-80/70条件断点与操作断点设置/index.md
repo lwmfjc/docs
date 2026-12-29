@@ -44,7 +44,7 @@ int main()
 ```
 
 - 先添加断点，然后再点击Action，最后添加打印内容`i is {i} ,values of a,b is : {(float)a}, {(float)b}` 
-- 然后设置Condition，设置为`i == 3`，即只有在i == 3时才触发断点
+- 然后设置Condition，设置为`i == 3`，即只有在i ==  3时才触发断点
   
 
 ![](img/ly-20260227182641735.png)  

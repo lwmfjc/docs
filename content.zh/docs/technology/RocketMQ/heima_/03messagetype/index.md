@@ -69,7 +69,7 @@ updated: 2022-04-07 14:31:59
                     "msgId:" + msgId + "queueId" + queueId);
             TimeUnit.SECONDS.sleep(1);
         }
-        log.info("发送结束===================");
+        log.info("发送结束==== ==== ==== ==== ===");
         producer.shutdown();
     }
 ```
@@ -116,7 +116,7 @@ updated: 2022-04-07 14:31:59
 
             //TimeUnit.SECONDS.sleep(1);
         }
-        log.info("发送结束===================");
+        log.info("发送结束==== ==== ==== ==== ===");
         TimeUnit.SECONDS.sleep(3);
     }
 ```
@@ -141,7 +141,7 @@ updated: 2022-04-07 14:31:59
 
             //TimeUnit.SECONDS.sleep(1);
         }
-        log.info("发送结束===================");
+        log.info("发送结束==== ==== ==== ==== ===");
         TimeUnit.SECONDS.sleep(3);
     }
 ```
@@ -350,7 +350,7 @@ public class SyncProducer {
             log.info(result.toString());
             log.info("status:" + sendStatus );
         }
-        log.info("发送结束===================");
+        log.info("发送结束==== ==== ==== ==== ===");
         //producer.shutdown();
     }
 }

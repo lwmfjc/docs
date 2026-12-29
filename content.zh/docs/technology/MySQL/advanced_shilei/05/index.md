@@ -41,7 +41,7 @@ ib_buffer_pool 	 private_key.pem
 	1. 写Undo Log到Undo Log Buffer（记录旧值）
 	2. 修改Buffer Pool中的数据页（生成脏页） 
 	3. 写Redo Log到Redo Log Buffer（记录物理变更）
-	   修改BufferPool后，还会MySQL还会生成对应的==Binlog 事件==逻辑操作记录），先写入线程的私有内存缓冲区（==Binlog Cache==）
+	   修改BufferPool后，还会MySQL还会生成对应的==Binlog 事件== 逻辑操作记录），先写入线程的私有内存缓冲区（==Binlog Cache== ）
 2. 事务提交
 	1. Redo Log 标记为 Prepare
 	2. 写Binlog并刷盘
@@ -79,13 +79,13 @@ undolog是用来记录数据的旧值的，如果修改buffer pool后再写入un
 
 如果是redolog-prepare--~~--①--~~-->binlog--~~--②--~~-->redolog-commit  
 
-如果在①宕机不会有影响。因为mysql使用redolog恢复数据时，会发现redolog为prepare阶段且==没有对应的binlog日志==，那么恢复后会回滚数据(利用undolog)  
+如果在①宕机不会有影响。因为mysql使用redolog恢复数据时，会发现redolog为prepare阶段且==没有对应的binlog日志== ，那么恢复后会回滚数据(利用undolog)  
 
-如果在②宕机，mysql使用redolog恢复数据时，会发现redolog为prepare阶段且==有对应的binlog日志==，那么会直接恢复数据并且==不回滚数据(因为binlog日志是完整的)==
+如果在②宕机，mysql使用redolog恢复数据时，会发现redolog为prepare阶段且==有对应的binlog日志== ，那么会直接恢复数据并且==不回滚数据(因为binlog日志是完整的)== 
 # 刷盘时机
 ## redolog
 
-1. [强制]redolog buffer空间(==innodb_log_buffer_size==参数)不足时(比如超过一半)
+1. [强制]redolog buffer空间(==innodb_log_buffer_size== 参数)不足时(比如超过一半)
 2. innodb_flush_log_at_trx_commit 
 	1. =1: 每次事务提交时刷盘，保证持久性，性能偏低
 	2. =0: 事务提交时不刷盘
@@ -96,15 +96,15 @@ undolog是用来记录数据的旧值的，如果修改buffer pool后再写入un
 
 - 刷盘对象：脏页 
 
-1. 后台线程==持续监控==脏页比例,超过阈值刷盘
+1. 后台线程==持续监控== 脏页比例,超过阈值刷盘
 2. 可以手动触发(`SET GLOBAL innodb_max_dirty_pages_pct = 0; `)
 
 ## undolog
 
-1. ==事务提交时==(异步刷到磁盘的Undo表空间，不阻塞事务提交)
+1. ==事务提交时== (异步刷到磁盘的Undo表空间，不阻塞事务提交)
 	1. Undo Log 的修改本身会记录到 Redo Log，因此其持久化由 Redo Log 机制间接保证
 2. 空间不足
-3. 后台线程==定时刷盘==, 期清理已提交事务的UndoLog，并异步刷盘
+3. 后台线程==定时刷盘== , 期清理已提交事务的UndoLog，并异步刷盘
 
 # 优化相关
 - 查询的单位是字节
@@ -252,7 +252,7 @@ log-bin=mysql-bin
 binlog_format=MIXED
 
 ```
-- 在服务器上直接删除binlog日志，会造成MySQL无法启动`[ERROR] Failed to open log [ERROR] Could not open log file [ERROR] Can’t init tc log [ERROR] Aborting`，（且正常情况每次重启mysql后新binlog的position都是154）  ==解决方法==：将已经删除的binlog条目从mysql-bin.index文件中删除，MySQL顺利启动。
+- 在服务器上直接删除binlog日志，会造成MySQL无法启动`[ERROR] Failed to open log [ERROR] Could not open log file [ERROR] Can’t init tc log [ERROR] Aborting`，（且正常情况每次重启mysql后新binlog的position都是154）  ==解决方法== ：将已经删除的binlog条目从mysql-bin.index文件中删除，MySQL顺利启动。
 - 安全删除binlog日志 `PURGE BINARY LOGS TO 'mysql-bin.000001';`(无法删除运行中的mysql下的binlog日志)
 ### 慢查询日志
 - 明文，可以直接看(binlog不行)
@@ -409,7 +409,7 @@ SET INSERT_ID=16/*!*/;
 #250326  0:17:01 server id 1  end_log_pos 459 CRC32 0x5e444be0 	Query	thread_id=2	exec_time=0	error_code=0
 use `test`/*!*/;
 SET TIMESTAMP=1742919421/*!*/;
-#======================ly: 插入了数据=================
+#==== ==== ==== ==== ==== ==ly: 插入了数据== ==== ==== ==== ===
 insert into user(age,name,sex) values(30,'er_wang','W')
 /*!*/;
 # at 459
@@ -426,7 +426,7 @@ BEGIN
 # at 634
 #250326  0:17:14 server id 1  end_log_pos 750 CRC32 0xb0fee72b 	Query	thread_id=2	exec_time=0	error_code=0
 SET TIMESTAMP=1742919434/*!*/;
-#======================ly: 更新了数据=================
+#==== ==== ==== ==== ==== ==ly: 更新了数据== ==== ==== ==== ===
 update user set name = 'xxx' where id = 10
 /*!*/;
 # at 750
@@ -443,8 +443,8 @@ DELIMITER ;
 	- 记录每行数据的变化（修改前/后的完整行数据）
 	- mysqlbinlog --base64-output选项就是针对这个模式的
 		- ATTO(默认)。输出内容：原始BASE64字符串。可读性：低。适用场景：数据重放、原始日志保存。
-		- NEVER。输出内容：==过滤BASE64块==，保留元信息。可读性：中。适用场景：快速查看日志结构。
-		- DECODE-ROWS -v。输出内容：==伪SQL注释（带字段详情）==。可读性：高。适用场景：人工分析、审计。
+		- NEVER。输出内容：==过滤BASE64块== ，保留元信息。可读性：中。适用场景：快速查看日志结构。
+		- DECODE-ROWS -v。输出内容：==伪SQL注释（带字段详情）== 。可读性：高。适用场景：人工分析、审计。
 - statement模式---test_statement数据库--mysql-bin.000007(数据最小)~~如果修改了1000条数据，也许这个模式只要一条sql，而row则需要记录1000行所有数据前后变动~~
 	- 只记录修改数据的 SQL
 - mixed模式---test_mixed数据库--mysql-bin.000008(最终1303字节，中等)
@@ -466,7 +466,7 @@ SET INSERT_ID=2/*!*/;
 SET TIMESTAMP=1742960957/*!*/;
 insert into stu(birth,name) values(now(),'hello')
 /*!*/;
-#======ly事件开始于1447，结束于1478======
+#==== ==ly事件开始于1447，结束于1478== ==== 
 # at 1447
 #250326 11:49:17 server id 1  end_log_pos 1478 CRC32 0x2e1f6111 	Xid = 83
 COMMIT/*!*/;
@@ -548,9 +548,9 @@ echo "" > LOG_FILE
 echo "$(date) - 开始全量备份" >> $LOG_FILE
 mysqldump -u root -phello.root --single-transaction --master-data=2 --flush-logs --all-databases > $BACKUP_DIR/full/full_backup_$DATE.sql 2>> $LOG_FILE
 #这行mysqldump命令执行后，会马上执行flush-logs，生成新binlog-new。之后所有的增删改都在binlog-new上，且不会在全量备份中
-#====部分表备份====
+#==== 部分表备份==== 
 #mysqldump -uroot -p test2 mytest > ~/mytest.sql
-#====执行sql并查询数据====
+#==== 执行sql并查询数据==== 
 #mysql -h192.168.1.211 -uly -p -D test -e "select * from user where age > 10 " > hello.txt
 #id	age	name	sex
 #1	22	zhangsan	W
@@ -651,8 +651,8 @@ root@db211:/var/lib/mysql# ls -l | grep 00000
 -rw-r----- 1 mysql mysql      1416 Mar 27 00:39 mysql-bin.000001
 -rw-r----- 1 mysql mysql      3697 Mar 27 01:08 mysql-bin.000002
 
-#=================================================
-#=================================================
+#==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== =
+#==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== =
 #也可以先导出为sql文件，再查看数据并导出
 root@db211:/var/lib/mysql# mysqlbinlog mysql-bin.000003 > recover.sql;
 root@db211:/var/lib/mysql# ls -l | grep reco

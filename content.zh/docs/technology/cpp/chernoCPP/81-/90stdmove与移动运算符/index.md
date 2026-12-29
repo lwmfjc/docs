@@ -15,13 +15,13 @@ cssclasses:
 ---
 #  `std::move` 到底是什么？
 
-- ==核心真相==：`std::move` ==并不移动任何东西==。它只是一个简单的类型转换（Casting）。
-- ==底层逻辑==：它把一个左值（Lvalue）强制转换为右值引用（Rvalue Reference）。它的作用仅仅是告诉编译器：“嘿，==我知道这个变量原本是个持久的对象，但现在我不再需要它了，请把它当成一个临时对象，允许别人‘偷’走它的资源==。”
-- ==代码本质==：`std::move(x)` 基本上等同于 `static_cast<T&&>(x)`。
+- ==核心真相== ：`std::move` ==并不移动任何东西== 。它只是一个简单的类型转换（Casting）。
+- ==底层逻辑== ：它把一个左值（Lvalue）强制转换为右值引用（Rvalue Reference）。它的作用仅仅是告诉编译器：“嘿，==我知道这个变量原本是个持久的对象，但现在我不再需要它了，请把它当成一个临时对象，允许别人‘偷’走它的资源== 。”
+- ==代码本质== ：`std::move(x)` 基本上等同于 `static_cast<T&&>(x)`。
 
 #  移动赋值运算符 (Move Assignment Operator)
 
-- ==场景引入==：第 89 集讲的是构造新对象，而这一集讲的是==给已有对象重新赋值==。
+- ==场景引入== ：第 89 集讲的是构造新对象，而这一集讲的是==给已有对象重新赋值== 。
 
 ```cpp
 String dest = "Hello";
@@ -31,23 +31,23 @@ String dest = "Hello";
 dest = String("World"); // 这里会涉及移动赋值
 ```
 
-- ==手写实现步骤==：
+- ==手写实现步骤== ：
     
-    1.  ==清理旧资源==：在接管别人的资源前，必须先 `delete[] m_Data` 释放自己当前的内存（否则会内存泄漏）。
-    2.  ==接管资源==：像移动构造函数一样，把对方的指针和大小拷过来。
-    3.  ==置空对方==：将源对象的指针设为 `nullptr`。
-    4.  ==返回自身==：`return *this;` 以支持链式赋值。
+    1.  ==清理旧资源== ：在接管别人的资源前，必须先 `delete[] m_Data` 释放自己当前的内存（否则会内存泄漏）。
+    2.  ==接管资源== ：像移动构造函数一样，把对方的指针和大小拷过来。
+    3.  ==置空对方== ：将源对象的指针设为 `nullptr`。
+    4.  ==返回自身== ：`return *this;` 以支持链式赋值。
 
 #  为什么 `std::move` 是必需的？
 
-- ==实战演示==：Cherno 展示了当你想==把一个已命名的变量移动到另一个地方==时，必须显式使用 `std::move`。
-- ==原因==：即使一个变量的类型是 `String&&`，只要它有名字，它就是一个==左值==。
-- ==安全性==：这种设计是为了防止你无意中移动了以后还要用到的数据。使用 `std::move` 是一种显式的“主权放弃”。
+- ==实战演示== ：Cherno 展示了当你想==把一个已命名的变量移动到另一个地方== 时，必须显式使用 `std::move`。
+- ==原因== ：即使一个变量的类型是 `String&&`，只要它有名字，它就是一个==左值== 。
+- ==安全性== ：这种设计是为了防止你无意中移动了以后还要用到的数据。使用 `std::move` 是一种显式的“主权放弃”。
 
 #  常见的错误用法与陷阱
 
-- ==不要移动 `const` 对象==：如果你尝试 `std::move` 一个 `const` 对象，它会默默地退化回==拷贝==。因为移动语义需要修改原对象（将其置空），而 `const` 禁止修改。
-- ==自赋值检查==：在移动赋值运算符中，通常建议检查 `if (this != &other)`，防止自己移动给自己导致资源被意外提前释放。
+- ==不要移动 `const` 对象== ：如果你尝试 `std::move` 一个 `const` 对象，它会默默地退化回==拷贝== 。因为移动语义需要修改原对象（将其置空），而 `const` 禁止修改。
+- ==自赋值检查== ：在移动赋值运算符中，通常建议检查 `if (this != &other)`，防止自己移动给自己导致资源被意外提前释放。
 
 
 # (例子1)移动构造函数与移动赋值函数
@@ -218,17 +218,17 @@ int main()
 	//之后move给了Entity（Entity内部的m_Name接管了这个临时String指针指向的堆内存）
 	Entity entity("Cherno");
 	entity.PrintName();
-	std::cout << "===0==" << std::endl;
+	std::cout << "===0== " << std::endl;
 	String string = "Hello";
-	std::cout << "===1==" << std::endl;
+	std::cout << "===1== " << std::endl;
 	String dest = string;//这是复制
-	std::cout << "===2==" << std::endl;
+	std::cout << "===2== " << std::endl;
 	String dest1 = std::move(string);//调用移动构造函数
 	dest1.Print();
-	std::cout << "===3==" << std::endl;
+	std::cout << "===3== " << std::endl;
 	//如果没写移动赋值,编译器会“退而求其次”，去调用拷贝赋值运算符 operator=(const String & other)
 	dest = "abc";
-	std::cout << "===4==" << std::endl;
+	std::cout << "===4== " << std::endl;
 	 
 	dest = std::move(string);
 	dest.Print();//string已经被移动了，变成了空壳，所以dest打印出来是空的
@@ -245,23 +245,23 @@ Entity( String&& name)
 Destroyed!
 ~String()
 Cherno
-===0==
+===0== 
 Created!
 String(const char* string)
-===1==
+===1== 
 Copied!
 String(const String& other)
-===2==
+===2== 
 Moved!
 String(String&& other)
 Hello
-===3==
+===3== 
 Created!
 String(const char* string)
 Move Assigned!
 Destroyed!
 ~String()
-===4==
+===4== 
 Move Assigned!
 
 */
@@ -439,26 +439,26 @@ int main()
 	Entity entity("Cherno");
 	//打印字符串
 	entity.PrintName();
-	std::cout << "=====0=====" << std::endl;
+	std::cout << "==== =0==== =" << std::endl;
 
 	//隐式调用构造函数String(const char* string)，Created! 
 	String string = "Hello";
-	std::cout << "=====1=====" << std::endl;
+	std::cout << "==== =1==== =" << std::endl;
 
 	//隐式调用(复制)构造函数， 本质上就是“通过复制一个已有的对象来创建一个新对象”，这就是所谓的“复制构造”。
 	String dest = string;
-	std::cout << "=====2.1=====" << std::endl;
+	std::cout << "==== =2.1==== =" << std::endl;
 	//使用接受字符串右值引用的构造函数，来构造一个String
 	String dest1 = (String&&)string;
-	std::cout << "=====2.2=====" << std::endl;
+	std::cout << "==== =2.2==== =" << std::endl;
 	String dest2((String&&)string);//这个string内部的指针已经被dest1接管了，所以dest2构造的时候，string已经是空壳了，所以dest2也是空的
-	std::cout << "=====2.3=====" << std::endl;
+	std::cout << "==== =2.3==== =" << std::endl;
 
 	//这样写无需知道string是什么类型的
 	//remove_reference_t<_Ty>&& move(_Ty&& _Arg)  ，查看源码可知返回的是右值引用
 	//这里是移动构造，而非移动赋值，因为dest3是第一次定义并使用
 	String dest3 = std::move(string);
-	std::cout << "=====3=====" << std::endl;
+	std::cout << "==== =3==== =" << std::endl;
 
 	//当将一个变量(数值、表达式)赋给一个已有变量时，使用的是赋值
 	//就像这里是移动赋值
@@ -477,22 +477,22 @@ Entity( String&& name)
 Destroyed!
 ~String()
 Cherno
-=====0=====
+==== =0==== =
 Created!
 String(const char* string)
-=====1=====
+==== =1==== =
 Copied!
 String(const String& other)
-=====2.1=====
+==== =2.1==== =
 Moved!
 String(String&& other)
-=====2.2=====
+==== =2.2==== =
 Moved!
 String(String&& other)
-=====2.3=====
+==== =2.3==== =
 Moved!
 String(String&& other)
-=====3=====
+==== =3==== =
 Move Assigned!
 */
 #endif
@@ -666,7 +666,7 @@ private:
 int main()
 { 
 	{
-		std::cout << "=====0=====" << std::endl;
+		std::cout << "==== =0==== =" << std::endl;
 
 
 		//使用String(const char* string)构造String对象，Created!
@@ -674,23 +674,23 @@ int main()
 		//使用默认构造函数构造String对象
 		String dest;
 
-		std::cout << "=====1=====" << std::endl;
+		std::cout << "==== =1==== =" << std::endl;
 		std::cout << "Apple: ";
 		apple.Print();
 		std::cout << "Dest: ";
 		dest.Print();
-		std::cout << "=====1=====" << std::endl;
+		std::cout << "==== =1==== =" << std::endl;
 
 		//使用移动赋值运算符将apple的资源移入dest，Move Assigned!
 		//相当于dest.operator=(std::move(apple));
 		dest = std::move(apple);
 
-		std::cout << "=====2=====" << std::endl;
+		std::cout << "==== =2==== =" << std::endl;
 		std::cout << "Apple: ";
 		apple.Print();
 		std::cout << "Dest: ";
 		dest.Print();
-		std::cout << "=====2=====" << std::endl;
+		std::cout << "==== =2==== =" << std::endl;
 
 		//综上，没有任何复制就移动了整个字符数组的所有权，交换了两个
 		//变量
@@ -701,18 +701,18 @@ int main()
 	return 0;
 }
 /* 
-=====0=====
+==== =0==== =
 Created!
 String(const char* string)
-=====1=====
+==== =1==== =
 Apple: Apple
 Dest:
-=====1=====
+==== =1==== =
 Move Assigned!
-=====2=====
+==== =2==== =
 Apple:
 Dest: Apple
-=====2=====
+==== =2==== =
 Destroyed!
 ~String()
 Destroyed!
@@ -723,7 +723,7 @@ Destroyed!
 
 #  结尾 | 总结：拷贝 vs 移动
 
-- ==拷贝 (Copy)==：两份独立的资源，安全但慢。
-- ==移动 (Move)==：一份资源的所有权转移，极快。
-- ==金句==：如果你希望你的 C++ 程序拥有极致性能，学会何时及如何使用 `std::move` 是必修课。
+- ==拷贝 (Copy)== ：两份独立的资源，安全但慢。
+- ==移动 (Move)== ：一份资源的所有权转移，极快。
+- ==金句== ：如果你希望你的 C++ 程序拥有极致性能，学会何时及如何使用 `std::move` 是必修课。
 - 当包含移动构造函数时，应该也包含移动赋值函数

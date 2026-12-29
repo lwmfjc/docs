@@ -101,7 +101,7 @@ updated: 2022-11-21 10:54:33
       */
       public abstract void run();
   }
-  //=========================================
+  //==== ==== ==== ==== ==== ==== ==== ==== ==== ==== =
   //Callable.java
   @FunctionalInterface
   public interface Callable<V> {
@@ -305,7 +305,7 @@ updated: 2022-11-21 10:54:33
     >       int corePoolSize, ThreadFactory threadFactory) {
     >   return new ScheduledThreadPoolExecutor(corePoolSize, threadFactory);
     > }
-    > ====================>
+    > ==== ==== ==== ==== ==== >
     > public ScheduledThreadPoolExecutor(int corePoolSize,
     >                                  ThreadFactory threadFactory) {
     >   super(corePoolSize, Integer.MAX_VALUE, 0, NANOSECONDS,
@@ -353,7 +353,7 @@ updated: 2022-11-21 10:54:33
                 maximumPoolSize < corePoolSize ||
                 keepAliveTime < 0)
                 throw new IllegalArgumentException();
-            if (workQueue == null || threadFactory == null || handler == null)
+            if (workQueue == null || threadFactory ==  null || handler == null)
                 throw new NullPointerException();
             this.corePoolSize = corePoolSize;
             this.maximumPoolSize = maximumPoolSize;
@@ -618,7 +618,7 @@ updated: 2022-11-21 10:54:33
                     //(rs=SHUTDOWN && firstTask == null)如果线程池状态小于STOP，也就是RUNNING或者SHUTDOWN状态下，同时传入的任务实例firstTask为null，则需要添加到工作线程集合和启动新的Worker
                      // firstTask == null证明只新建线程而不执行任务
                       if (rs < SHUTDOWN ||
-                          (rs == SHUTDOWN && firstTask == null)) {
+                          (rs == SHUTDOWN && firstTask ==  null)) {
                           if (t.isAlive()) // precheck that t is startable
                               throw new IllegalThreadStateException();
                           workers.add(w);
@@ -947,7 +947,7 @@ AQS是一个抽象类，主要用来**构建锁**和**同步器**
   2. `CountDownLatch` 是**一次性**的，计数器的值只能在构造方法中初始化一次，之后没有任何机制再次对其设置值，当 **`CountDownLatch` 使用完毕**后，它**不能再次被使用**。
 
 - CountDownLatch的原理是什么
-   `CountDownLatch` 是共享锁的一种实现,它默认构造 **AQS 的 `state` 值为 `count`**。当线程使用 `countDown()` 方法时,其实使用了**`tryReleaseShared`**方法**以 CAS 的操作来减少 `state`,**直至 `state` 为 0 。当调用 **`await()`** 方法的时候，**如果 `state` 不为 0**，那就证明任务还没有执行完毕，`await()` 方法就会**一直阻塞**，也就是说 **`await()` 方法之后的语句不会被执行**。然后，**`CountDownLatch` 会自旋 CAS 判断 `state == 0`**，如果 **`state == 0`** 的话，就会**释放所有等待的线程**，**`await()` 方法之后的语句得到执行**。
+   `CountDownLatch` 是共享锁的一种实现,它默认构造 **AQS 的 `state` 值为 `count`**。当线程使用 `countDown()` 方法时,其实使用了**`tryReleaseShared`**方法**以 CAS 的操作来减少 `state`,**直至 `state` 为 0 。当调用 **`await()`** 方法的时候，**如果 `state` 不为 0**，那就证明任务还没有执行完毕，`await()` 方法就会**一直阻塞**，也就是说 **`await()` 方法之后的语句不会被执行**。然后，**`CountDownLatch` 会自旋 CAS 判断 `state == 0`**，如果 **`state ==  0`** 的话，就会**释放所有等待的线程**，**`await()` 方法之后的语句得到执行**。
 
 - 用过 CountDownLatch 么？什么场景下用的？  
    `CountDownLatch` 的作用就是 **允许 count 个线程阻塞在一个地方**，直至所有线程的任务都执行完毕。之前在项目中，有一个**使用多线程读取多个文件**处理的场景，我用到了 `CountDownLatch` 。具体场景是下面这样的：

@@ -1967,7 +1967,7 @@ I\* Determine whether arguments can be added without overflow \*I I\* WARNING: T
 
 int tadd_ok(int x, int y) { int sum= x+y;
 
-return (sum-x == y) && (sum-y == x);
+return (sum-x == y) && (sum-y ==  x);
 
 ｝
 
@@ -3129,7 +3129,7 @@ r 了 5 倍 。 在 设 计 A r ia ne 4 火 箭 软 件 时 ， 他 们 小 心 
 3.  d == (double) (fl o a 七 ）d
 4.  f == (fl o a 七）(double) f
 
-    E. f == - (-f) F.1.0/2==1/2.0 G. d\*d \>= 0. 0
+    E. f == - (-f) F.1.0/2== 1/2.0 G. d\*d \>= 0. 0
 
     H. (f+d)-f ==d
 

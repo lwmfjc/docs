@@ -863,9 +863,9 @@ co de王丑：；
 
 在这个电路中， 两位的信号.cod e 就可以用来控制 对 4 个数据字 A、 B、C 和 D 做选择。根据可能的 c od e 值， 可以用相等测试来表示信号 s l 和 s 0 的产生：
 
-bool s1 =code== 2 II code== 3;
+bool s1 =code== 2 II code==  3;
 
-bool s0 = code == 1 11 code == 3;
+bool s0 = code == 1 11 code ==  3;
 
 还有一 种更简洁的方式来表示这样的属性： 当 c o d e 在集合{ 2 , 3 }中时 s 1 为 1, 而
 
@@ -2573,7 +2573,7 @@ A" 的块扮演两个角色。它为后 面的阶段将 v a l P 信号合并到 
 
 word d_val A = [
 
-D_icode in { ICALL, IJXX} : D_valP; \# Use incremented PC d_srcA == e_dstE: e_valE; \# Forward valE from execute d_srcA == M_dstM: m_valM; \# Forward valM from memory d_srcA == M_dstE: M_valE; \# Forward valE from memory d_srcA == W_dstM: W_valM; \# Forward valM from write back d_srcA == W_dstE: W_va l E; \# Forward valE from write back
+D_icode in { ICALL, IJXX} : D_valP; \# Use incremented PC d_srcA == e_dstE: e_valE; \# Forward valE from execute d_srcA ==  M_dstM: m_valM; \# Forward valM from memory d_srcA == M_dstE: M_valE; \# Forward valE from memory d_srcA ==  W_dstM: W_valM; \# Forward valM from write back d_srcA == W_dstE: W_va l E; \# Forward valE from write back
 
 1 : d_rvalA; \# Use value read from register file
 
@@ -3785,7 +3785,7 @@ rrmovq %rsp,;r人 ax
 
 word d_valB = [
 
-d_srcB == e_dstE : e_valE; \# Forward valE from execute d_srcB == M_dstM: m_valM; \# Forward valM from memory d_srcB == M_dstE : M_valE; \# Forward valE from memory d_srcB == W_dstM : W_valM; \# Forward valM from write back d_srcB == W_dstE : W_valE; \# Forward valE from write back
+d_srcB == e_dstE : e_valE; \# Forward valE from execute d_srcB ==  M_dstM: m_valM; \# Forward valM from memory d_srcB == M_dstE : M_valE; \# Forward valE from memory d_srcB ==  W_dstM : W_valM; \# Forward valM from write back d_srcB == W_dstE : W_valE; \# Forward valE from write back
 
 1 : d_rvalB; \# Use value read from register file
 

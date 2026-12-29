@@ -21,7 +21,7 @@ cssclasses:
 pip install NumPy
 pip install Matplotlib
 pit install SciPy
-#=====或者====
+#==== =或者==== 
 conda install NumPy
 conda install Matplotlib
 conda install SciPy

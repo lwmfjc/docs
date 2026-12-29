@@ -59,7 +59,7 @@ sudo apt install zsh -y
 ```
 
 ```shell
-#===========================
+#==== ==== ==== ==== ==== ==== ===
 proxychains wget https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh
 
 proxychains sh install.sh

@@ -283,7 +283,7 @@ Flowable使用UEL进行表达式解析，UEL代表统一表达式语言，是EE6
 
 一些开箱即用的函数
 
-- **variables:get(varName)**：检索变量的值。与直接在表达式中写变量名的主要区别在于，当变量不存在时，使用这个函数不会抛出异常。例如，如果*myVariable*不存在，`${myVariable == "hello"}`会抛出异常，但$`{var:get(myVariable) == 'hello'}`会正常工作。
+- **variables:get(varName)**：检索变量的值。与直接在表达式中写变量名的主要区别在于，当变量不存在时，使用这个函数不会抛出异常。例如，如果*myVariable*不存在，`${myVariable == "hello"}`会抛出异常，但$`{var:get(myVariable) ==  'hello'}`会正常工作。
 - **variables:getOrDefault(varName, defaultValue)**：类似于*get*，但可以选择提供默认值，当变量未设置或值为*null*时返回。
 - **variables:exists(varName)** ：如果变量具有非空值，则返回*true 。*
 - **variables:isEmpty(varName)** (alias *:empty* ) : 检查变量值是否不为空。根据变量类型，行为如下：

@@ -21,8 +21,8 @@ cssclasses:
 
 请提前下载好以下固件文件：
 
-1. ==过渡固件:==  be12 pro openWRT过渡固件.bin
-2. ==正式固件:== openwrt-mediatek-filogic-tenda_be12-pro-squashfs-sysupgrade.bin ，固件可在 https://firmware-selector.openwrt.org 搜索“Tenda BE12 Pro进行下载  ~~目前我在【下载应向】这里下载的固件没有web管理界面（luci及luci汉化），所以要点上面那个【关于此构建-自定义原装软件包，如下图2】~~ 。
+1. ==过渡固件:==   be12 pro openWRT过渡固件.bin
+2. ==正式固件:==  openwrt-mediatek-filogic-tenda_be12-pro-squashfs-sysupgrade.bin ，固件可在 https://firmware-selector.openwrt.org 搜索“Tenda BE12 Pro进行下载  ~~目前我在【下载应向】这里下载的固件没有web管理界面（luci及luci汉化），所以要点上面那个【关于此构建-自定义原装软件包，如下图2】~~ 。
    ![](img/ly-20260510221846138.png)  
    
    ![](img/ly-20260512231857067.png)  
@@ -34,7 +34,7 @@ cssclasses:
 
 1.    电脑通过网线连接到路由器的 LAN 口，登录路由器原厂管理界面（通常为 192.168.0.1 或 tendawifi.com）。
 2.    进入 **系统管理**\-> **软件升级**\-> **本地升级**；
-3.    选择文件：==be12 pro openWRT过渡固件.bin== ；
+3.    选择文件：==be12 pro openWRT过渡固件.bin==  ；
 4.    点击升级，等待进度条完成；
 5.    设备将自动重启；
 
@@ -48,12 +48,12 @@ cssclasses:
 3. 此时进入到 OpenWrt 主界面，选择系统 -> 备份与更新 -> 更新固件 
    ![](img/ly-20260510222159121.png)
 4. 选择正式固件进行升级：openwrt-mediatek-filogic-tenda\_be12-pro-squashfs-sysupgrade.bin；
-5. ==取消勾选== "保留设置并继续使用当前的配置“，建议进行纯净安装；
+5. ==取消勾选==  "保留设置并继续使用当前的配置“，建议进行纯净安装；
 ![](img/ly-20260510222248920.png)
 6.    等待路由器刷入新固件，重启完成后，您已成功刷入完整的 OpenWrt 系统！  
 ![](img/ly-20260510222313059.png)  
 
-注意：==openWRT系统默认Wi-Fi是关闭的==，可在主页选择 网络 ->无线，选择启用SSID。为充分发挥无线性能，如果你在Australia，可以选择AU-Australia， 信道选择低信道，比如36（避免选择100~144 Band3信道），频宽选择160MHz。选对应所在地，符合法规无线电限制要求。  
+注意：==openWRT系统默认Wi-Fi是关闭的== ，可在主页选择 网络 ->无线，选择启用SSID。为充分发挥无线性能，如果你在Australia，可以选择AU-Australia， 信道选择低信道，比如36（避免选择100~144 Band3信道），频宽选择160MHz。选对应所在地，符合法规无线电限制要求。  
 
 ![](img/ly-20260510222410314.png)  
 

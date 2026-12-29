@@ -816,7 +816,7 @@ void uart_isr() interrupt 4
          * 表示一条命令结束
          ****************************************/
 
-        if(rcv_data == '\r' || rcv_data == '\n')
+        if(rcv_data == '\r' || rcv_data ==  '\n')
         {
             /*
                 防止空命令

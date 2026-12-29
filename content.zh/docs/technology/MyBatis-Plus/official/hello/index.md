@@ -409,10 +409,10 @@ updated: 2022-05-20 17:16:29
                     return false;
                 }
                 User other = (User) that;
-                return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-                    && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()))
-                    && (this.getAge() == null ? other.getAge() == null : this.getAge().equals(other.getAge()))
-                    && (this.getEmail() == null ? other.getEmail() == null : this.getEmail().equals(other.getEmail()));
+                return (this.getId() == null ? other.getId() ==  null : this.getId().equals(other.getId()))
+                    && (this.getName() == null ? other.getName() ==  null : this.getName().equals(other.getName()))
+                    && (this.getAge() == null ? other.getAge() ==  null : this.getAge().equals(other.getAge()))
+                    && (this.getEmail() == null ? other.getEmail() ==  null : this.getEmail().equals(other.getEmail()));
             }
         
             @Override

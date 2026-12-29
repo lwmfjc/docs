@@ -86,7 +86,7 @@ cssclasses:
 - 可读性、易用性
 - 大量现有库、框架
 - 解决开发时间（不是运行时间）
-- 大量直接可用的==基础Python==和==基础模块==、外部库
+- 大量直接可用的==基础Python== 和==基础模块== 、外部库
 	- 自动化简单任务（搜索文件、读写文件、自动发送电子文件）
 	- 数据科学，机器学习
 	- 创建网站（Django，Flask）
@@ -103,7 +103,7 @@ cssclasses:
 
 # Python安装
 
-- 用免费的Anaconda发行版，将==安装Python语言==以及一个易于使用的==开发环境==和==导航器启动工具==、其他库、其他工具 ~~包括Jupyter Notebook环境~~ ，简要运行JupyterNotebook ~~整个分析过程、代码和结果都会保存在同一个 .ipynb 文件中。Jupyter Notebook 就像一个“可以边写代码、边写文档、边看结果”的交互式实验本~~   
+- 用免费的Anaconda发行版，将==安装Python语言== 以及一个易于使用的==开发环境== 和==导航器启动工具== 、其他库、其他工具 ~~包括Jupyter Notebook环境~~ ，简要运行JupyterNotebook ~~整个分析过程、代码和结果都会保存在同一个 .ipynb 文件中。Jupyter Notebook 就像一个“可以边写代码、边写文档、边看结果”的交互式实验本~~   
 - 介绍一些在线免安装运行Python的网站
 
 ## 下载anaconda
@@ -138,7 +138,7 @@ Enviroment 那里，也可以指定版本号 ~~但是base和anacona3这两个环
 
 ## 启动anaconda时自动启动vscode并卡住
 
-在Anaconda里，点开“File”--“References”，拉到最下面有VS Code path栏，把其中的路径改成完整的VS Code路径，==保存== ~~一定要记得保存~~ ，然后重启Anaconda就好了。
+在Anaconda里，点开“File”--“References”，拉到最下面有VS Code path栏，把其中的路径改成完整的VS Code路径，==保存==  ~~一定要记得保存~~ ，然后重启Anaconda就好了。
 
 
 ## 修改启动 jupyter时的默认目录

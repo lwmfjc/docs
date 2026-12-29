@@ -273,7 +273,7 @@ updated: 2022-09-28 10:51:00
             System.out.println(t1==f1); //true
     
             System.out.println(Boolean.TRUE==Boolean.TRUE); //true
-            //============================================//
+            //==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== //
     		Integer i1 = 33; //这里发生了自动装箱，相当于Integer.valueOf(30)
             Integer i2 = 33;
             System.out.println(i1 == i2);// 输出 true
@@ -286,7 +286,7 @@ updated: 2022-09-28 10:51:00
             Double i4 = 1.2;
             System.out.println(i3 == i4);// 输出 false
     
-            //===========================================//
+            //==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ===//
     		Integer i1 = 40;
             Integer i2 = new Integer(40);
             System.out.println(i1==i2);

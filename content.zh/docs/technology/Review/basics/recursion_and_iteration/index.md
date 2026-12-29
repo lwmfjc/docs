@@ -30,7 +30,7 @@ updated: 2022-09-22 21:20:07
 
 ```java
       public static int f(int n){
-            if(n==1 || n==2){
+            if(n==1 || n== 2){
                 return n;
             }
             return f(n-2)+f(n-1);
@@ -61,7 +61,7 @@ updated: 2022-09-22 21:20:07
         if (n < 1) {
             throw new IllegalArgumentException(n + "不能小于1");
         }
-        if (n == 1 || n == 2) {
+        if (n == 1 || n ==  2) {
             return n;
         }
         int one=2;//最后只走1步，会有2种走法

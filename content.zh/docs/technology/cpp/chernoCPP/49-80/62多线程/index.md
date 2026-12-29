@@ -188,7 +188,7 @@ int main()
 
 
 	worker.join();
-	std::cout << "===child thread finished~~==" << std::endl;
+	std::cout << "===child thread finished~~== " << std::endl;
 
 	//子线程完成前不会执行该行代码
 	std::cin.get();
@@ -202,10 +202,10 @@ working...
 working...
 		 //这就是用户按下的回车行
 working...
-===child thread over~==
+===child thread over~== 
 
 */
 ```
 
-子线程配合join可以用来做==清理==工作，主线程等待子线程清理完毕后再退出或执行某些操作  
+子线程配合join可以用来做==清理== 工作，主线程等待子线程清理完毕后再退出或执行某些操作  
 

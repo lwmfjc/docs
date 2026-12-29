@@ -31,7 +31,7 @@ else:
 #method7
 ```
 
-- 所有处于if下的==*缩进*==层级 ~~method1,method2~~ 的代码，只有在条件 ~~some_condition~~ 为真时才会执行  
+- 所有处于if下的==*缩进*== 层级 ~~method1,method2~~ 的代码，只有在条件 ~~some_condition~~ 为真时才会执行  
 - method7永远都会执行，而其他的则依据条件而论
 
 ```shell

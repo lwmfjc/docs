@@ -13,9 +13,9 @@ cssAttach:
 cssclasses:
   - book03
 ---
-- 枚举，其实就是==一组==值  
+- 枚举，其实就是==一组== 值  
 - 想用整数 ~~只能是整数，比如char，signed char，unsigned char，short，unsigned short，int，unsigned int，long，unsigned long，long long，unsigned long long，不能是浮点类型~~ 来表示某些状态，并且给他们命名
-- 这里解释一下char为什么分 char 和 signed char：==signed char 明确表示 -128~127 的小整数；unsigned char 明确表示 0~255；char 是专门给字符用的类型，它的符号性由编译器决定。==
+- 这里解释一下char为什么分 char 和 signed char：==signed char 明确表示 -128~127 的小整数；unsigned char 明确表示 0~255；char 是专门给字符用的类型，它的符号性由编译器决定。== 
 - 
 ```cpp
 #ifdef LY_EP23

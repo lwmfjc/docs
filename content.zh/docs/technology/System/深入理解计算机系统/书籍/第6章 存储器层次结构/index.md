@@ -3364,7 +3364,7 @@ char•cptr; int•iptr;
 
 有如下假设：
 
--   s i ze o f (c har ) ==l 和 s i ze c f (i n t ) ==4 。
+-   s i ze o f (c har ) ==l 和 s i ze c f (i n t ) == 4 。
     -   b u f f er 起 始 于内存地址 0。
 -   高速缓存初始为空 。
 -   唯一的内存访问是对千 b u f f er 数组中元素的访问 。变昼 1 、j 、c p tr 和 i p tr 存放在寄存器中。下面代码中百分之多少的写会在高速缓存中不命中？

@@ -69,7 +69,7 @@ Use g|b|v|c|d|e|r|t keys to rotate to absolute orientations. 'f' to cancel a rot
 #另一个终端查看服务
 ╭─ ~/HelloROS2/ros2_ws main
 ╰─❯ ros2 service list
-#=====4个（服务名称使用动词）=====
+#==== =4个（服务名称使用动词）==== =
 /clear 
 /kill
 /reset
@@ -82,7 +82,7 @@ Use g|b|v|c|d|e|r|t keys to rotate to absolute orientations. 'f' to cancel a rot
 /teleop_turtle/list_parameters
 /teleop_turtle/set_parameters
 /teleop_turtle/set_parameters_atomically
-#=====3个（服务名称使用动词）=====
+#==== =3个（服务名称使用动词）==== =
 /turtle1/set_pen
 /turtle1/teleport_absolute
 /turtle1/teleport_relative

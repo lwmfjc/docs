@@ -4553,7 +4553,7 @@ while ((c = getchar()) !='\\n'&& c != EDF)
 
 \*dest++ = c;
 
-if (c == EDF && dest == s)
+if (c == EDF && dest ==  s)
 
 I\* No characters read \*I return NULL;
 

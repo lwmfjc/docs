@@ -186,7 +186,7 @@ int main()
 	print("c");
 ```
 
-- 第一步：`using namespace apple;` 执行完这一行后，apple 空间里的所有内容（包括 functions 这个子命名空间）对 main 函数来说都变成了*==直接可见==*的。
+- 第一步：`using namespace apple;` 执行完这一行后，apple 空间里的所有内容（包括 functions 这个子命名空间）对 main 函数来说都变成了*==直接可见== *的。
 - 第二步：`using namespace functions;` 此时，编译器去寻找 functions。因为你刚刚已经“打开”了 apple，编译器发现：“噢！我知道 functions 是谁，它就在 apple 里面，而且我现在能看到它。”
 
 如果调换这两行，那么连编译都会报错

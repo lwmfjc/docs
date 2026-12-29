@@ -376,7 +376,7 @@ Process finished with exit code 0
   - `CountDownLatch` 是**一次性**的，计数器的值**只能**在构造方法中**初始化一次**，之后**没有任何机制再次对其设置值**，当 `CountDownLatch` 使用完毕后，它不能再次被使用。
 - 原理
   - CountDownLatch是共享锁的一种实现（**我的理解是 本质上是说AQS内部的state变量可以被多个线程同时修改，所以是"共享"**），默认构造AQS的state值为count。当线程使用countDown()方法时，其实是使用了tryReleaseShared方法以CAS操作来减少state，直至state为0
-  - 当**调用await()**方法时，**如果state不为0**，那就证明任务还没有执行完毕,await()方法会**一直阻塞**，即await()方法之后的语句不会被执行。**之后**CountDownLatch会自旋CAS判断state==0，如果**state == 0就会释放所有等待线程**，await()方法之后的语句得到执行
+  - 当**调用await()**方法时，**如果state不为0**，那就证明任务还没有执行完毕,await()方法会**一直阻塞**，即await()方法之后的语句不会被执行。**之后**CountDownLatch会自旋CAS判断state==0，如果**state ==  0就会释放所有等待线程**，await()方法之后的语句得到执行
 
 ### CountDownLatch的两种典型用法
 
@@ -660,7 +660,7 @@ public class BarrierTest1 {
             }
             try {
                 cyclicBarrier.await( );
-                System.out.println("数量11===="+cyclicBarrier.getNumberWaiting());
+                System.out.println("数量11==== "+cyclicBarrier.getNumberWaiting());
                 System.out.println("111");
             } catch (Exception e) {
                 System.out.println("数量异常1111==="+cyclicBarrier.getNumberWaiting());
@@ -676,11 +676,11 @@ public class BarrierTest1 {
                 e.printStackTrace();
             }
             try {
-                System.out.println("数量2222===="+cyclicBarrier.getNumberWaiting());
+                System.out.println("数量2222==== "+cyclicBarrier.getNumberWaiting());
                 cyclicBarrier.await(111,TimeUnit.SECONDS);
                 System.out.println("222");
             } catch (Exception e) {
-                System.out.println("数量异常2222===="+cyclicBarrier.getNumberWaiting());
+                System.out.println("数量异常2222==== "+cyclicBarrier.getNumberWaiting());
                 System.out.println("报错2");
             }
         });
@@ -691,23 +691,23 @@ public class BarrierTest1 {
                 e.printStackTrace();
             }
             try {
-                System.out.println("数量33 await前===="+cyclicBarrier.getNumberWaiting());
+                System.out.println("数量33 await前==== "+cyclicBarrier.getNumberWaiting());
                 cyclicBarrier.await();
-                System.out.println("数量33 await后===="+cyclicBarrier.getNumberWaiting());
+                System.out.println("数量33 await后==== "+cyclicBarrier.getNumberWaiting());
                 System.out.println("333");
             } catch (Exception e) {
-                System.out.println("数量异常333===="+cyclicBarrier.getNumberWaiting());
+                System.out.println("数量异常333==== "+cyclicBarrier.getNumberWaiting());
                 System.out.println("报错3");
             }
         });
     }
 }
 /*
- 数量2222====1
-数量33 await前====2 (第1、2个处于wait状态)
-数量33 await后====0 （得到栅栏数量3，wait线程数重置为0）
+ 数量2222==== 1
+数量33 await前==== 2 (第1、2个处于wait状态)
+数量33 await后==== 0 （得到栅栏数量3，wait线程数重置为0）
 333
-数量11====0 （此时第1、2个线程都会释放，且数量重置为0）
+数量11==== 0 （此时第1、2个线程都会释放，且数量重置为0）
 111
 222
 */

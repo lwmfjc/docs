@@ -482,7 +482,7 @@ gmake[2]: Leaving directory '/home/ly/HelloMake/cmakeTest6_2/build'
 gmake[2]: Entering directory '/home/ly/HelloMake/cmakeTest6_2/build'
 [ 20%] Building CXX object CMakeFiles/math.dir/math.cpp.o
 /usr/bin/c++    -MD -MT CMakeFiles/math.dir/math.cpp.o -MF CMakeFiles/math.dir/math.cpp.o.d -o CMakeFiles/math.dir/math.cpp.o -c /home/ly/HelloMake/cmakeTest6_2/math.cpp
-[ 40%] Linking CXX static library libmath.a  #========这里创建了一个链接库===========
+[ 40%] Linking CXX static library libmath.a  #==== ==== 这里创建了一个链接库==== ==== ===
 /usr/bin/cmake -P CMakeFiles/math.dir/cmake_clean_target.cmake
 /usr/bin/cmake -E cmake_link_script CMakeFiles/math.dir/link.txt --verbose=1
 /usr/bin/ar qc libmath.a CMakeFiles/math.dir/math.cpp.o
@@ -851,11 +851,11 @@ cd /home/ly/HelloMake/cmakeTest6_2/build && /usr/bin/cmake -E cmake_depends "Uni
 gmake[2]: Leaving directory '/home/ly/HelloMake/cmakeTest6_2/build'
 /usr/bin/gmake  -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/build
 gmake[2]: Entering directory '/home/ly/HelloMake/cmakeTest6_2/build'
-[ 75%] Building CXX object CMakeFiles/app.dir/main.cpp.o #===app的编译，这里没有了math.cpp.o ===
+[ 75%] Building CXX object CMakeFiles/app.dir/main.cpp.o #===app的编译，这里没有了math.cpp.o == =
 /usr/bin/c++    -MD -MT CMakeFiles/app.dir/main.cpp.o -MF CMakeFiles/app.dir/main.cpp.o.d -o CMakeFiles/app.dir/main.cpp.o -c /home/ly/HelloMake/cmakeTest6_2/main.cpp
 [100%] Linking CXX executable app 
 /usr/bin/cmake -E cmake_link_script CMakeFiles/app.dir/link.txt --verbose=1
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/app.dir/link.d CMakeFiles/app.dir/main.cpp.o -o app  libmath.a  #======最后的链接========
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/app.dir/link.d CMakeFiles/app.dir/main.cpp.o -o app  libmath.a  #==== ==最后的链接== ==== ==
 gmake[2]: Leaving directory '/home/ly/HelloMake/cmakeTest6_2/build'
 [100%] Built target app
 gmake[1]: Leaving directory '/home/ly/HelloMake/cmakeTest6_2/build'

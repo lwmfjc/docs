@@ -145,7 +145,7 @@ struct Vector2
 
 	bool operator==(const Vector2& other) const
 	{
-		return x == other.x && y == other.y;
+		return x == other.x && y ==  other.y;
 	}
 
 	bool operator!=(const Vector2& other) const
@@ -183,7 +183,7 @@ int main()
 ```
 
 运算符重载本质上就是函数。虽然你可以自定义运算符的行为（即函数体里写什么），但你不能改变 C++ 语言定义的运算符规则，包括：
-- ==优先级==（Precedence）：例如 * 永远比 + 先执行。
+- ==优先级== （Precedence）：例如 * 永远比 + 先执行。
 - 结合性（Associativity）：决定了同级运算符是从左往右还是从右往左计算。
 - 操作数数量：你不能把一元运算符变成二元运算符。
 

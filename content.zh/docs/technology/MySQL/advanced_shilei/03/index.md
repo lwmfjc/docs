@@ -59,7 +59,7 @@ log500 2000万≈3 (m阶平衡树)
 MySQL中，一个节点1页，也就是16KB（可以改），而一个节点可以放（主键bigint(8字节)+页号地址 6字节)单元1170个，假设是1000，那两层可以放100 0000万个节点。由于1个节点16KB，如果一条数据用1KB的话，那么最底层每个叶子节点就是放16条数据。那就是3层可以放1600万条数据。这是估算，细算的话应该是2000万左右
 ![](img/ly-20250320180127946.png)
 ### 其他
-操作系统==内存管理==按页面4K为单位。MySQL默认使用InnoDB存储引擎，其数据块大小（block size）一般默认为16KB
+操作系统==内存管理== 按页面4K为单位。MySQL默认使用InnoDB存储引擎，其数据块大小（block size）一般默认为16KB
 ## using index
 ```mysql
 mysql> explain select name from student where name = 'liuxiang' \G

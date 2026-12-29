@@ -176,13 +176,13 @@ Build started at 23:02...
 1>Engine.vcxproj -> E:\cppStudyTemp\ChernoCpp\Game51\x64\Debug\Engine.lib //这里自动编译了Engine,因为Game添加了engine reference
 2>------ Build started: Project: Game51, Configuration: Debug x64 ------
 2>Game51.vcxproj -> E:\cppStudyTemp\ChernoCpp\Game51\x64\Debug\Game51.exe
-========== Build: 2 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
-========== Build completed at 23:02 and took 04.672 seconds ==========
+==== ==== == Build: 2 succeeded, 0 failed, 0 up-to-date, 0 skipped == ==== ==== 
+==== ==== == Build completed at 23:02 and took 04.672 seconds == ==== ==== 
 ```
 
 
 # 结束
 
 - 如果把Game.exe直接拖动到任意的其他文件夹，双击依然可以运行，因为它是静态链接Engine  
-- 在vs中能有多个项目，很实用。因为如果我们真的在构建一个游戏引擎，我们这个解决方案可能有好几个使用该引擎的示例，或者几个游戏之类的，他们都引用那个引擎文件/殷勤项目，所以我们要对其进行模块化，这样我们就能让所有核心代码都==集中==在一个项目，这样我们的所有示例、可执行文件都与那个集中式项目关联
+- 在vs中能有多个项目，很实用。因为如果我们真的在构建一个游戏引擎，我们这个解决方案可能有好几个使用该引擎的示例，或者几个游戏之类的，他们都引用那个引擎文件/殷勤项目，所以我们要对其进行模块化，这样我们就能让所有核心代码都==集中== 在一个项目，这样我们的所有示例、可执行文件都与那个集中式项目关联
 

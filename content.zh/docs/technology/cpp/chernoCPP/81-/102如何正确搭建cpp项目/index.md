@@ -38,5 +38,5 @@ git clone git@github.com:lwmfjc/ChernoTemplateProject.git
 
 ![](img/ly-20260311160204390.png)  
 
-==这集先跳过，貌似有点不太常用 ~~注：看到00:07:34~~ ==
+==这集先跳过，貌似有点不太常用 ~~注：看到00:07:34~~ == 
 

@@ -175,7 +175,7 @@ int main()
 1. 第一棒：创建临时对象
 编译器先在栈上创建一个临时对象（假设叫 temp）。此时会调用你的普通构造函数 `Vertex(float x, float y, float z)`。
 2. 第二棒：传参给 push_back
-push_back 函数需要接收这个 temp。由于 temp 是个临时对象，它==只能传递给带有 const 的引用`（const Vertex&`）==。
+push_back 函数需要接收这个 temp。由于 temp 是个临时对象，它==只能传递给带有 const 的引用`（const Vertex&`）== 。
 3. 第三棒：在 vector 内部“克隆”
 这是最关键的一步。vector 已经在堆（Heap）上为你找好了空位。它会拿着刚才传进来的 temp 作为参考，在那个空位上调用你的复制构造函数。
 
@@ -230,7 +230,7 @@ Vector 扩容（Reallocation） 机制：
 
 ## 避免复制整个vector
 
-==主要看Function函数==
+==主要看Function函数== 
 
 ```cpp
 #include <iostream>
@@ -302,13 +302,13 @@ int main()
 { 
 	std::vector<Vertex> vertices;
 	vertices.push_back({ 1,2,3 });	
-	std::cout << "==0===" << std::endl;
+	std::cout << "==0== =" << std::endl;
 	vertices.push_back({ 4,5,6 });
-	std::cout << "==1===" << std::endl;
+	std::cout << "==1== =" << std::endl;
 	Function(vertices);
-	std::cout << "==2===" << std::endl;
+	std::cout << "==2== =" << std::endl;
 	vertices.erase(vertices.begin() + 1);
-	std::cout << "==3===" << std::endl;
+	std::cout << "==3== =" << std::endl;
 	for (Vertex& v : vertices)
 		std::cout << v << std::endl;
 	std::cin.get();
@@ -316,15 +316,15 @@ int main()
 /*
 copied constructor handled //第一个临时对象复制到vector中之后，马上又销毁了
 destructor handled
-==0===
+==0== =
 copied constructor handled //空间不够了，需要把第一个元素复制到新数组中。第二个元素创建临时对象，并复制到新数组中
 copied constructor handled
 destructor handled  //旧的数组中的第一个元素被销毁了
 destructor handled  //第二个元素的临时对象被销毁了
-==1===
-==2===
+==1== =
+==2== =
 destructor handled
-==3===
+==3== =
 1,2,3
 */
 ```

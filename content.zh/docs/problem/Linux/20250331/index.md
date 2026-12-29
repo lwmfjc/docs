@@ -39,10 +39,10 @@ Synchronizing state of ssh.service with SysV service script with /lib/systemd/sy
 Executing: /lib/systemd/systemd-sysv-install disable ssh
 Removed "/etc/systemd/system/multi-user.target.wants/ssh.service".
 Removed "/etc/systemd/system/sshd.service".
-#=================================
+#==== ==== ==== ==== ==== ==== ==== ==== =
 ly@tabs8:~$ ls -l /etc/systemd/system/multi-user.target.wants | grep ssh
 ly@tabs8:~$ ls -l /etc/systemd/system/ | grep ssh
-#================开机自启动========
+#==== ==== ==== ==== 开机自启动==== ==== 
 ly@tabs8:~$ sudo systemctl enable ssh
 Synchronizing state of ssh.service with SysV service script with /lib/systemd/systemd-sysv-install.
 Executing: /lib/systemd/systemd-sysv-install enable ssh
@@ -57,7 +57,7 @@ lrwxrwxrwx. 1 root root 31 Apr  3 15:05 ssh.service -> /lib/systemd/system/ssh.s
 ly@tabs8:~$ ls -l /etc/systemd/system/ | grep ssh
 lrwxrwxrwx. 1 root root   31 Apr  3 15:05 sshd.service -> /lib/systemd/system/ssh.service
 
-#====总的来说，我只要在/etc/systemd/system/下创建自己的服务S，然后systemctl enable S即可
+#==== 总的来说，我只要在/etc/systemd/system/下创建自己的服务S，然后systemctl enable S即可
 ```
 
 ## service编写(这里没用上)
@@ -86,7 +86,7 @@ WantedBy=multi-user.target   # 定义服务所属的“目标”（开机自启�
 #发行版 [rootfs.tar]
 #源地址 ${EXTERNAL_STORAGE}/linuxdeploy/bookworm.tar.xz
 
-#=====!!!!安装类型[ 目录]会有一些问题，比如ssh提示权限过高，不太懂..=======
+#==== =!!!!安装类型[ 目录]会有一些问题，比如ssh提示权限过高，不太懂..==== ===
 #安装路径[ ${ENV_DIR}/rootfs/bookworm ] --> [ /data/data/ru.meefik.linuxdeploy/files/rootfs/bookworm ]----安装类型[ 目录]
 #安装路径[ /data/media/0/linuxdeploy/bookworm ]----安装类型[ 目录] 
 #建议放镜像
@@ -108,7 +108,7 @@ WantedBy=multi-user.target   # 定义服务所属的“目标”（开机自启�
 
 ✔ /mnt/media_rw/822C-9525/000Ly1-->tabs8-2 (这个路径下只有外置存储卡822C-9525)
 
-================以下路径挂载到linuxdeploy系统后，用普通用户没法查看编辑(root可以)========================
+==== ==== ==== ==== 以下路径挂载到linuxdeploy系统后，用普通用户没法查看编辑(root可以)==== ==== ==== ==== ==== ==== 
 /mnt/androidwritable/0/822C-9525/000Ly1
 /mnt/installer/0/822C-9525/000Ly1
 /mnt/user/0/822C-9525/000Ly1
@@ -124,7 +124,7 @@ drwx--x--- root     media_rw    self(内置存储)
 ✔ /mnt/pass_through/0/emulated/0/000Ly-->tabs8-insd #这条路径映射后debian系统普通用户可用
 /mnt/pass_through/0/self/primary/000Ly #这条路径映射后debian系统普通用户不可用
 
-#=====================================
+#==== ==== ==== ==== ==== ==== ==== ==== ==== =
 /data/media/0 #这个路径也可以供给普通用户挂载用
 ```
 # 镜像相关
@@ -175,7 +175,7 @@ dumpe2fs -h bookworm.img | grep -E "Block count|Block size"
 #Block count:              1310720
 #Block size:               4096
 #expr 1310720 \* 4 / 1024 / 1024 = 5 (G)
-#================扩容成功============
+#==== ==== ==== ==== 扩容成功==== ==== ==== 
 ```
 ### 镜像缩容(termux上)
 ```shell
@@ -198,7 +198,7 @@ truncate -s 15G bookworm.img
 ```shell
 The filesystem size (according to the superblock) is 10485760 blocks (约 40GB，假设块大小=4KB)
 The physical size of the device is 2621440 blocks
-#===============文件系统40G，但物理大小只有10G
+#==== ==== ==== ===文件系统40G，但物理大小只有10G
 #只要把文件系统大小和物理大小统一即可(扩容或者缩容都可以)
 e2fsck -f bookworm.img后提示
 e2fsck: Attempt to read block from filesystem resulted in short read while trying to open bookworm.img
@@ -266,7 +266,7 @@ deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-backports main contrib
 deb https://mirrors.tuna.tsinghua.edu.cn/debian-security bookworm-security main contrib non-free non-free-firmware
 # deb-src https://mirrors.tuna.tsinghua.edu.cn/debian-security bookworm-security main contrib non-free non-free-firmware
 
-#===========或者阿里云源=================== 
+#==== ==== ===或者阿里云源== ==== ==== ==== ==== = 
 
 deb https://mirrors.aliyun.com/debian/ bookworm main contrib non-free non-free-firmware
 #deb-src https://mirrors.aliyun.com/debian/ bookworm main contrib non-free non-free-firmware
@@ -425,8 +425,8 @@ sudo vim /etc/tigervnc/vncserver.users
 ``` shell
 #sudo systemctl enable tigervncserver@:1.service
 #Created symlink /etc/systemd/system/multi-user.target.wants/tigervncserver@:1.service → /lib/systemd/system/tigervncserver@.service.
-#======1. Sysv模式下，@不能用。所以应该修改连接名
-#======2. 但是在Sysv模式下，/etc/systemd/system没办法触发，改了也没用改为在/etc/init.d/下写脚本hello，然后以脚本名hello作为服务名启动服务 sudo systemctl enable hello
+#==== ==1. Sysv模式下，@不能用。所以应该修改连接名
+#==== ==2. 但是在Sysv模式下，/etc/systemd/system没办法触发，改了也没用改为在/etc/init.d/下写脚本hello，然后以脚本名hello作为服务名启动服务 sudo systemctl enable hello
 
 #重新建立软连接
 #sudo ln -sf /lib/systemd/system/tigervnc.service /etc/systemd/system/multi-user.target.wants/tigervnc.service
@@ -645,7 +645,7 @@ sudo cp LXGWWenKaiMono-*.ttf /usr/share/fonts/LxgwWenKai/
 sudo chmod 644 /usr/share/fonts/LxgwWenKai/*
 sudo fc-cache -fv
 
-#========手动安装的字体卸载============
+#==== ==== 手动安装的字体卸载==== ==== ==== 
 sudo rm -rf /usr/share/fonts/LxgwWenKai/
 sudo fc-cache -fv
 
@@ -678,8 +678,8 @@ fcitx5-configtool #取消勾选Only show current language配置中文输入法�
 #fcitx5自动开启
 mkdir -p ~/.config/autostart && cp /usr/share/applications/org.fcitx.Fcitx5.desktop ~/.config/autostart
 
-#===============弃用====================
-#======让终端显示英文==================
+#==== ==== ==== ===弃用== ==== ==== ==== ==== ==
+#==== ==让终端显示英文== ==== ==== ==== ==== 
 echo 'export LC_MESSAGES=en_US.UTF-8' >> ~/.bashrc
 #zh_CN.UTF-8 中文
 source ~/.bashrc  # 立即生效
@@ -717,7 +717,7 @@ sudo vim /etc/pulse/default.pa
 #注释115行 load-module module-console-kit 
 #运行 pactl list | grep 'Name\|Description' 并标识监视系统音频的模块。看看有没有auto_null.monitor
 
-#===========================
+#==== ==== ==== ==== ==== ==== ===
 sudo vim /etc/init.d/pashare 
 #!/bin/bash
 ### BEGIN INIT INFO
@@ -813,7 +813,7 @@ smem -t -k -P "smem"
 ```
 ## onlyoffice(太大，弃用)
 ```
-#==========onlyoffice-start==============
+#==== ==== ==onlyoffice-start== ==== ==== ==== 
 #-----安装-------
 # 添加 OnlyOffice 的 GPG 密钥
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys CB2DE8E5
@@ -848,7 +848,7 @@ sudo apt-key del CB2DE8E5
 sudo apt autoremove
 # 清理下载的 deb 缓存
 sudo apt clean
-#==========onlyoffice-end==============
+#==== ==== ==onlyoffice-end== ==== ==== ==== 
 ```
 
 ## 其他
@@ -876,7 +876,7 @@ sudo apt install  mousepad ristretto #记事本 图片查看器
 #sudo apt install atril #pdf
 sudo apt install libreoffice #office软件
 sudo apt install xournalpp #pdf编辑器
-=======
+==== ===
 sudo apt install libreoffice libreoffice-l10n-zh-cn # 中文包
 
 >>>>>>> c7bb9f0c34881ac1ce1782e4b88b510fef787d02

@@ -171,7 +171,7 @@ int main()
 
 ## (例子)自动转换失败
 
-转换运算符（Conversion Operators）虽然强大，但在面对 C 风格的==变长参数==函数（如 printf, scanf, ImGui::Text）时是无效的。 在这些场景下，编译器无法根据上下文推断出需要进行隐式转换，因此你必须进行显式转换。  
+转换运算符（Conversion Operators）虽然强大，但在面对 C 风格的==变长参数== 函数（如 printf, scanf, ImGui::Text）时是无效的。 在这些场景下，编译器无法根据上下文推断出需要进行隐式转换，因此你必须进行显式转换。  
 
 ```cpp
 struct PerFrameData

@@ -90,16 +90,16 @@ X|O|X
 ```python
 In [35]: def win_check(board,mark):
     ...:     #所有行
-    ...:     return ((board[1]==mark and board[2]== mark and board[3] == mark) or
-    ...:     (board[4]== board[5]== board[6] == mark) or
-    ...:     (board[7]== board[8]== board[9] == mark) or
+    ...:     return ((board[1]==mark and board[2]==  mark and board[3] == mark) or
+    ...:     (board[4]== board[5]==  board[6] == mark) or
+    ...:     (board[7]== board[8]==  board[9] == mark) or
     ...:     #所有列
-    ...:     (board[1]== board[4]== board[7] == mark) or
-    ...:     (board[2]== board[5]== board[8] == mark) or
-    ...:     (board[3]== board[6]== board[9] == mark) or
+    ...:     (board[1]== board[4]==  board[7] == mark) or
+    ...:     (board[2]== board[5]==  board[8] == mark) or
+    ...:     (board[3]== board[6]==  board[9] == mark) or
     ...:     #对角线
-    ...:     (board[1]== board[5]== board[9] == mark) or
-    ...:     (board[3]== board[5]== board[7] == mark)
+    ...:     (board[1]== board[5]==  board[9] == mark) or
+    ...:     (board[3]== board[5]==  board[7] == mark)
     ...:     )
     ...:
 ```

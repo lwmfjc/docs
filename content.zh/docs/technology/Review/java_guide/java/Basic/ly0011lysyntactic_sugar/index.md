@@ -707,8 +707,8 @@ public static void main(String[] args) {
     Integer b = 1000;
     Integer c = 100;
     Integer d = 100;
-    System.out.println("a == b is " + (a == b));
-    System.out.println(("c == d is " + (c == d)));
+    System.out.println("a == b is " + (a ==  b));
+    System.out.println(("c == d is " + (c ==  d)));
 }
 //结果
 a == b is false

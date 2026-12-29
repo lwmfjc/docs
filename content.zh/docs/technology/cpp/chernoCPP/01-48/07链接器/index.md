@@ -17,7 +17,7 @@ cssclasses:
 
 # 介绍
 
-编译器将C++ 源文件编译成.obj目标文件后，需要进行==链接==：==找到每个符号和函数的位置并将它们链接在一起==，在这之前每个文件都已经被编译成了一个单独的目标文件作为翻译单元，它们彼此之间没有任何联系  
+编译器将C++ 源文件编译成.obj目标文件后，需要进行==链接== ：==找到每个符号和函数的位置并将它们链接在一起== ，在这之前每个文件都已经被编译成了一个单独的目标文件作为翻译单元，它们彼此之间没有任何联系  
 
 Ctrl+F7只会编译文件，不会将文件链接；build项目会链接文件。  
 
@@ -39,10 +39,10 @@ int Multiply(int a,int b ) {
 1>E:\cppStudyTemp\ChernoCpp\HelloWorld01\HelloWorld01\Math.cpp(10,1): error 
 C2143: syntax error: missing ';' before '}' 
 1>Done building project "HelloWorld01.vcxproj" -- FAILED.
-========== Build: 0 succeeded, 1 failed, 0 up-to-date, 0 skipped ==========
-========== Build completed at 17:51 and took 05.115 seconds ==========
+==== ==== == Build: 0 succeeded, 1 failed, 0 up-to-date, 0 skipped == ==== ==== 
+==== ==== == Build completed at 17:51 and took 05.115 seconds == ==== ==== 
 ```
-这里C2143，==C开头表示是编译阶段的错误==  
+这里C2143，==C开头表示是编译阶段的错误==   
 
 补上后将整个项目build构建后，出现另一个错误：  
 
@@ -51,7 +51,7 @@ C2143: syntax error: missing ';' before '}'
 1>E:\cppStudyTemp\ChernoCpp\HelloWorld01\x64\Debug\HelloWorld01.exe : fatal error LNK1120: 1 unresolved externals
 1>Done building project "HelloWorld01.vcxproj" -- FAILED.
 ```
-这里出现LNK1120，==LNK开头表示链接阶段出现错误==  
+这里出现LNK1120，==LNK开头表示链接阶段出现错误==   
 
 ## 指定程序入口
 
@@ -77,7 +77,7 @@ int haha()
 
 目前我还不知道如何使用`std::cout << "hello"` ，目前要么报错要么没任何提示     
 
-> 绕过main会跳过C++运行时的初始化：==全局/静态对象可能不会正确构造，atexit注册的函数不会被执行，异常处理可能无法工作==  
+> 绕过main会跳过C++运行时的初始化：==全局/静态对象可能不会正确构造，atexit注册的函数不会被执行，异常处理可能无法工作==   
 
 # 例子
 
@@ -165,7 +165,7 @@ int Multiply(int a, int b) {
 	//Log("Multiply");
 	return a * b;
 }
-//========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+//==== ==== == Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped == ==== ==== 
 ```
 如果将Main函数中的Multiply函数调用注释，则build照样提示链接错误  
 
@@ -186,7 +186,7 @@ int main() {
 /*1>Math.obj : error LNK2019: unresolved external symbol "void __cdecl Log(char const *)" (?Log@@YAXPEBD@Z) referenced in function "int __cdecl Multiply(int,int)" (?Multiply@@YAHHH@Z)
 1>E:\cppStudyTemp\ChernoCpp\HelloWorld01\x64\Debug\HelloWorld01.exe : fatal error LNK1120: 1 unresolved externals
 1>Done building project "HelloWorld01.vcxproj" -- FAILED.
-========== Build: 0 succeeded, 1 failed, 0 up-to-date, 0 skipped ========== */
+==== ==== == Build: 0 succeeded, 1 failed, 0 up-to-date, 0 skipped == ==== ====  */
 ```
 
 为什么未使用它却没有删除它并且避免报错？因为虽然该文件(Main.cpp)没有使用Multiply，但是有可能另一个文件可能使用它（Multiply），所以链接器会链接它，要保证允许使用的函数都必须是可链接的  
@@ -349,7 +349,7 @@ int main() {
 }
 ```
 
-代码中没有显示的出现两次Log函数的定义，但是为什么提示下面这种==链接==错误 ~~重复定义~~   
+代码中没有显示的出现两次Log函数的定义，但是为什么提示下面这种==链接== 错误 ~~重复定义~~   
 
 ```shell
 1>E:\cppStudyTemp\ChernoCpp\HelloWorld01\x64\Debug\HelloWorld01.exe : fatal error LNK1169: one or more multiply defined symbols found
@@ -374,7 +374,7 @@ static void Log(const char* message) {
 
 ### 解决方案-inline
 
-inline，内联，将采用我们的实际函数==体==并用它替换调用  
+inline，内联，将采用我们的实际函数==体== 并用它替换调用  
 
 ```c++
 //Log.h
@@ -459,4 +459,4 @@ int main() {
 
 # 总结
 
-链接器需要获取编译器件生成的所有目标文件，并将它们全部链接在一起，还会引入我们可能正在使用的任何其他库，例如C运行时库，C++标准库，以及平台api和其他很多东西。从许多不同的地方进行链接是常见的，还有不同类型的链接，还有==静态链接和动态链接(后面会讲到)==  
+链接器需要获取编译器件生成的所有目标文件，并将它们全部链接在一起，还会引入我们可能正在使用的任何其他库，例如C运行时库，C++标准库，以及平台api和其他很多东西。从许多不同的地方进行链接是常见的，还有不同类型的链接，还有==静态链接和动态链接(后面会讲到)==   

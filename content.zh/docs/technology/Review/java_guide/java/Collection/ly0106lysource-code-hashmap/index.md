@@ -250,7 +250,7 @@ updated: 2022-10-21 15:30:09
                          boolean evict) {
           Node<K,V>[] tab; Node<K,V> p; int n, i;
           // table未初始化或者长度为0，进行扩容
-          if ((tab = table) == null || (n = tab.length) == 0)
+          if ((tab = table) == null || (n = tab.length) ==  0)
               n = (tab = resize()).length;
           // (n - 1) & hash 确定元素存放在哪个桶中，桶为空，新生成结点放入桶中(此时，这个结点是放在数组中)
           if ((p = tab[i = (n - 1) & hash]) == null)
@@ -334,7 +334,7 @@ updated: 2022-10-21 15:30:09
           int i = indexFor(hash, table.length);
           for (Entry<K,V> e = table[i]; e != null; e = e.next) { // 先遍历
               Object k;
-              if (e.hash == hash && ((k = e.key) == key || key.equals(k))) {
+              if (e.hash == hash && ((k = e.key) ==  key || key.equals(k))) {
                   V oldValue = e.value;
                   e.value = value;
                   e.recordAccess(this);

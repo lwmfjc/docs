@@ -148,7 +148,7 @@ In [7]: def user_choice():
    ...:     within_range=False
    ...:     #两个条件要检查
    ...:     #DIGIT OR WITHIN_RANGE
-   ...:     while choice.isdigit() == False or within_range==False:
+   ...:     while choice.isdigit() == False or within_range== False:
    ...:         choice=input("Please enter a number (0-10):")
    ...:         if choice.isdigit() == False:
    ...:             print("Sorry that is not a digit!")

@@ -287,30 +287,30 @@ def
 第一步：从 results (原件) 到 “中转站” (副本1)
 当执行 return results; 时：
 
-- 编译器需要==在中转区构造==一个 std::array<String, 2> 的临时对象。
+- 编译器需要==在中转区构造== 一个 std::array<String, 2> 的临时对象。
 - 因为 std::array 的拷贝本质上是循环对其成员进行拷贝，所以它会调用 results[0] 和 results[1] 的拷贝构造函数。
-- ==String 的表现：你的深拷贝代码被触发==！
+- ==String 的表现：你的深拷贝代码被触发== ！
 	- 申请新堆内存，把 "abc" 拷进去。
 	- 申请新堆内存，把 "def" 拷进去。
-- 状态：==此时内存里存在三份数据（局部变量、数组原件、中转站副本）==。
+- 状态：==此时内存里存在三份数据（局部变量、数组原件、中转站副本）== 。
 
 第二步：函数销毁（清理原件）
 ParseShader 的栈帧销毁。
 
 - 局部变量 vs/fs 以及 results 数组被析构。
 - String 的表现：触发析构函数，delete[] 掉它们持有的堆内存。
-- 结果：==最初的那两份堆内存消失了，但“中转站”里的那份副本还活着==。
+- 结果：==最初的那两份堆内存消失了，但“中转站”里的那份副本还活着== 。
 
 第三步：从 “中转站” 到 main 的 result (最终目的地)
 回到 main 函数执行 std::array<String, 2> result = ParseShader();：
 
-- 编译器需要==把中转站里的临时对象拷贝给 result==。
+- 编译器需要==把中转站里的临时对象拷贝给 result== 。
 - String 的表现：再次触发深拷贝！
 	- 再次申请新堆内存，再次 memcpy 拷贝 "abc" 和 "def"。
 - 结果：又产生了一套全新的堆内存。
 
 第四步：清理中转站
-- ==临时对象完成任务，被销毁==。
+- ==临时对象完成任务，被销毁== 。
 - 执行析构函数，释放中转站刚才持有的堆内存。
 
 # (同类型)方法5：返回vector
@@ -356,7 +356,7 @@ int main()
 - 结论：在这个时代，你的分析是完全正确的 ~~一共多出了两次深度拷贝~~ 。
 
 2. 现代时代（C++11 到 C++20）：只复制指针
-这是你目前所处的时代。引入了 ==“移动语义（Move Semantics）”==。
+这是你目前所处的时代。引入了 ==“移动语义（Move Semantics）”== 。
 - 执行逻辑：
 	- C++ 标准规定，当一个局部变量（如 results）被 return 时，它被视为一个“即将消失的东西”（右值）。
 	- 编译器会优先寻找 vector 和 String 的移动构造函数，而不是拷贝构造函数。
@@ -396,7 +396,7 @@ int main()
 
 	//std::tuple<String, String> result = ParseShader();
 	ParseShader();
-	std::cout << "======" << std::endl;
+	std::cout << "==== ==" << std::endl;
 	/*std::cout << std::get<0>(result) << std::endl;
 	std::cout << std::get<1>(result) << std::endl; */
 	std::cin.get();
@@ -406,7 +406,7 @@ Copied String!abc
 Copied String!def
 Copied String!def
 Copied String!abc
-======
+==== ==
 */
 ```
 
@@ -417,7 +417,7 @@ Copied String!abc
 3. 调用转换构造函数：编译器调用 tuple 的转换构造函数，这个构造函数会执行类似于下面的逻辑：
 	- `tuple.member[0] = pair.first;`
 	- `tuple.member[1] = pair.second;`
-4. 触发深拷贝：==由于 pair 里的两个 String 都是左值==（即它们是有名字的变量，不是临时变量），tuple 在初始化自己的成员时，必须通过 String 的拷贝构造函数把 pair 里的内容“克隆”一份。
+4. 触发深拷贝：==由于 pair 里的两个 String 都是左值== （即它们是有名字的变量，不是临时变量），tuple 在初始化自己的成员时，必须通过 String 的拷贝构造函数把 pair 里的内容“克隆”一份。
 	- 这一步产生了你看到的后两次 Copied String!。
 
 ## 解释“由于 pair 里的两个 String 都是左值”
@@ -484,7 +484,7 @@ int main()
 {
 
 	std::pair<String, String> result = ParseShader(); 
-	std::cout << "======" << std::endl;
+	std::cout << "==== ==" << std::endl;
 	std::cout << std::get<0>(result) << std::endl;
 	std::cout << std::get<1>(result) << std::endl;
 	std::cout << result.first << std::endl;
@@ -495,7 +495,7 @@ int main()
 
 Copied String!abc
 Copied String!def
-======
+==== ==
 abc
 def
 abc
@@ -523,7 +523,7 @@ ShaderProgramSource ParseShader()
 	//假设vs，fs最终计算值是abc、def 
 	String vs = "abc";
 	String fs = "def";
-	std::cout << "===1===" << std::endl;
+	std::cout << "===1== =" << std::endl;
 	 
 	return  { vs,fs };
 }
@@ -532,16 +532,16 @@ int main()
 {
 
 	ShaderProgramSource sps = ParseShader();
-	std::cout << "==2====" << std::endl;
+	std::cout << "==2== ==" << std::endl;
 	std::cout << sps.VertexSource << std::endl;
 	std::cout << sps.FragmentSource << std::endl;
 	std::cin.get();
 }
 /*
-===1===
+===1== =
 Copied String!abc
 Copied String!def
-==2====
+==2== ==
 abc
 def
 
@@ -625,7 +625,7 @@ ShaderProgramSource ParseShader()
 
 ShaderProgramSource 这个结构体是在 return 这一刻才开始在内存里“出生”的。
 
-- 既然结构体刚出生，它==内部的成员变量 VertexSource 和 FragmentSource 也是第一次被创建==。
+- 既然结构体刚出生，它==内部的成员变量 VertexSource 和 FragmentSource 也是第一次被创建== 。
 - 从无到有的过程，必然调用构造函数。
 - 只有当对象已经完成了初始化，你再去修改它的值，才会触发赋值函数。
 

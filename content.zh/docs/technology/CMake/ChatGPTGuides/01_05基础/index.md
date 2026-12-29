@@ -869,7 +869,7 @@ default_target: all
 # Allow only one "make -f Makefile2" at a time, but pass parallelism.
 .NOTPARALLEL:
 
-#=============================================================================
+#==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== =
 # Special targets provided by cmake.
 
 # Disable implicit rules so canonical targets will work.
@@ -887,7 +887,7 @@ default_target: all
 # Command-line flag to silence nested $(MAKE).
 $(VERBOSE)MAKESILENT = -s
 ...
-#============这中间内容省略了===========
+#==== ==== ==== 这中间内容省略了==== ==== ===
 .....
 # target to generate assembly for a file
 main.cpp.s:
@@ -910,7 +910,7 @@ help:
 
 
 
-#=============================================================================
+#==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==== =
 # Special targets to cleanup operation of make.
 
 # Special rule to run CMake to check the build system integrity.

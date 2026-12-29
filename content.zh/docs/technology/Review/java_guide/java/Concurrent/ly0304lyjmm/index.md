@@ -303,7 +303,7 @@ public class Test {
             });
             one.start(); other.start();;
             one.join(); other.join();
-            if (x == 0 && y == 0) {
+            if (x == 0 && y ==  0) {
                 String result = "第" + i + "次（" + x + ", " + y + "）";
                 System.out.println(result);
             }

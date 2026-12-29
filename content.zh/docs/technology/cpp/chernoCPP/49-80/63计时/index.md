@@ -54,7 +54,7 @@ int main()
 
 ## 解释字面量`1s`
 
-`1s` 被称为 ==用户定义字面量 (User-defined literals)==，代表一个 `std::chrono::seconds` 对象，其值为 1。字面量本质上是调用了一个特殊的运算符函数
+`1s` 被称为 ==用户定义字面量 (User-defined literals)== ，代表一个 `std::chrono::seconds` 对象，其值为 1。字面量本质上是调用了一个特殊的运算符函数
 
 ```cpp
 // 编译器实际执行的操作（示意）
@@ -70,7 +70,7 @@ constexpr chrono::seconds operator""s(unsigned long long _Val) noexcept {
 }
 ```
 
-- ==operator""：这是定义字面量的关键字==。
+- ==operator""：这是定义字面量的关键字== 。
 - s：这是后缀名称。
 - constexpr：意味着这个转换在编译期就能完成，没有任何运行时开销（Runtime overhead）。
 # 给函数计时

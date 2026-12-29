@@ -11,7 +11,7 @@ date: 2023-01-20 11:36:06
 updated: 2023-01-22 22:46:06
 ---
 
-> 转载自https://github.com/Snailclimb/JavaGuide（添加小部分笔记）感谢作者!====
+> 转载自https://github.com/Snailclimb/JavaGuide（添加小部分笔记）感谢作者!==== 
 
 # MySQL基础
 ## 关系型数据库介绍

@@ -15,33 +15,33 @@ cssclasses:
 ---
 # 概述
 
-编写最基础的==顶点着色器 (Vertex Shader)== 和==片段着色器 (Fragment Shader)==，并将它们链接成一个可以在显卡上运行的着色器程序。  
-- ==课程引入== 回顾上一集关于着色器的理论概念，明确本集目标：编写实际代码让上一集绘制的三角形呈现特定的颜色（不再是默认的白色或黑色）。    
-- ==创建基础字符串结构== 演示如何在 C++ 中以字符串形式编写 GLSL 代码。由于目前还没有文件读取系统，Cherno 直接在 `main` 函数中使用原始字符串（Raw Strings）来定义顶点和片段着色器的源码。    
-- ==编写顶点着色器 (Vertex Shader)==
+编写最基础的==顶点着色器 (Vertex Shader)==  和==片段着色器 (Fragment Shader)== ，并将它们链接成一个可以在显卡上运行的着色器程序。  
+- ==课程引入==  回顾上一集关于着色器的理论概念，明确本集目标：编写实际代码让上一集绘制的三角形呈现特定的颜色（不再是默认的白色或黑色）。    
+- ==创建基础字符串结构==  演示如何在 C++ 中以字符串形式编写 GLSL 代码。由于目前还没有文件读取系统，Cherno 直接在 `main` 函数中使用原始字符串（Raw Strings）来定义顶点和片段着色器的源码。    
+- ==编写顶点着色器 (Vertex Shader)== 
     - 指定版本：`#version 330 core`。        
     - 定义输入属性：`layout(location = 0) in vec4 position;`        
     - 主函数 `main`：将输入的坐标赋值给内置变量 `gl_Position`。        
-- ==编写片段着色器 (Fragment Shader)==    
+- ==编写片段着色器 (Fragment Shader)==     
     - 定义输出颜色：`layout(location = 0) out vec4 color;`        
     - 主函数 `main`：为像素指定颜色值（例如红色 `vec4(1.0, 0.0, 0.0, 1.0)`）。
-- ==创建编译与链接函数 `CreateShader`== 开始实现逻辑：如何将上述两个字符串交给 OpenGL。    
+- ==创建编译与链接函数 `CreateShader`==  开始实现逻辑：如何将上述两个字符串交给 OpenGL。    
     - 调用 `glCreateProgram` 创建一个程序容器。        
     - 调用自定义的 `CompileShader` 函数分别编译顶点和片段部分。        
-- ==实现 `CompileShader` 函数== 这是核心步骤：    
+- ==实现 `CompileShader` 函数==  这是核心步骤：    
     1.  `glCreateShader`：根据类型创建着色器对象。        
     2.  `glShaderSource`：将 C++ 字符串传递给 OpenGL。        
     3.  `glCompileShader`：调用显卡驱动进行编译。        
-- ==错误处理与调试 (Shader Debugging)== 这是新手最容易卡住的地方。Cherno 详细演示了如何使用 `glGetShaderiv` 检查编译状态，并用 `glGetShaderInfoLog` 打印出显卡报错信息。    
-- ==链接着色器程序 (Linking)== 使用 `glAttachShader` 将编译好的两个着色器附加到程序上，然后调用 `glLinkProgram` 进行链接，最后用 `glValidateProgram` 验证。   
-- ==清理工作== 链接成功后，调用 `glDeleteShader` 删除临时的中间产物（类似编译完 C++ 后删除 `.obj` 文件），以节省资源。    
-- ==实际运行测试== 将编写好的 `CreateShader` 函数集成到渲染循环之前。    
-- ==结果展示与总结== 屏幕上成功出现了一个红色的三角形。Cherno 总结了着色器在现代渲染管线中的重要角色。    
+- ==错误处理与调试 (Shader Debugging)==  这是新手最容易卡住的地方。Cherno 详细演示了如何使用 `glGetShaderiv` 检查编译状态，并用 `glGetShaderInfoLog` 打印出显卡报错信息。    
+- ==链接着色器程序 (Linking)==  使用 `glAttachShader` 将编译好的两个着色器附加到程序上，然后调用 `glLinkProgram` 进行链接，最后用 `glValidateProgram` 验证。   
+- ==清理工作==  链接成功后，调用 `glDeleteShader` 删除临时的中间产物（类似编译完 C++ 后删除 `.obj` 文件），以节省资源。    
+- ==实际运行测试==  将编写好的 `CreateShader` 函数集成到渲染循环之前。    
+- ==结果展示与总结==  屏幕上成功出现了一个红色的三角形。Cherno 总结了着色器在现代渲染管线中的重要角色。    
 
-==学习要点提示：==
-1.  ==GLSL 语法==：注意它和 C++ 很像，但对类型匹配非常严格（例如浮点数必须带小数点 `1.0`）。    
-2.  ==GPU 通讯==：理解 `glShaderSource` 是 C++ 代码与显卡硬件之间的桥梁。
-3.  ==不要背代码==：理解“*创建 -> 附加源码 -> 编译 -> 链接*”的流程比死记硬背 API 更重要。
+==学习要点提示：== 
+1.  ==GLSL 语法== ：注意它和 C++ 很像，但对类型匹配非常严格（例如浮点数必须带小数点 `1.0`）。    
+2.  ==GPU 通讯== ：理解 `glShaderSource` 是 C++ 代码与显卡硬件之间的桥梁。
+3.  ==不要背代码== ：理解“*创建 -> 附加源码 -> 编译 -> 链接*”的流程比死记硬背 API 更重要。
 
 # 代码
 

@@ -13,7 +13,7 @@ cssAttach:
 cssclasses:
   - book03
 ---
-第 12 集是整个系列中非常关键的==架构转折点==。Cherno 在这一集深入讲解了 ==Vertex Array Object (VAO)==。
+第 12 集是整个系列中非常关键的==架构转折点== 。Cherno 在这一集深入讲解了 ==Vertex Array Object (VAO)== 。
 
 如果你之前觉得代码里那堆 `glVertexAttribPointer` 既乱又难记，那么这一集就是为你准备的“整理收纳柜”。
 
@@ -21,28 +21,28 @@ cssclasses:
 
 ## 为什么要用 VAO？（痛点分析）
 
-- ==现状==：在核心模式（Core Profile）下，OpenGL 要求必须绑定一个 VAO 才能绘图。    
-- ==问题==：如果你有多个模型（比如一个三角形、一个正方形），每个模型都有自己的 `VBO`、`IBO` 和复杂的 `VertexBufferLayout`（顶点布局）。    
-- ==后果==：每次切换模型画图，你都要重新写一遍 `glBindBuffer`、`glEnableVertexAttribArray` 和 `glVertexAttribPointer`。这太啰嗦了！
+- ==现状== ：在核心模式（Core Profile）下，OpenGL 要求必须绑定一个 VAO 才能绘图。    
+- ==问题== ：如果你有多个模型（比如一个三角形、一个正方形），每个模型都有自己的 `VBO`、`IBO` 和复杂的 `VertexBufferLayout`（顶点布局）。    
+- ==后果== ：每次切换模型画图，你都要重新写一遍 `glBindBuffer`、`glEnableVertexAttribArray` 和 `glVertexAttribPointer`。这太啰嗦了！
 ## VAO 的本质：状态的“存档”
 
-- ==定义==：VAO 就像是一个==配置记录仪==。它不会存储实际的顶点坐标数据，但它会==记住==：    
-    1.  哪个 ==VBO== 与它绑定了。        
-    2.  ==属性布局==（多少个 float、偏移量是多少、是否归一化）。
+- ==定义== ：VAO 就像是一个==配置记录仪== 。它不会存储实际的顶点坐标数据，但它会==记住== ：    
+    1.  哪个 ==VBO==  与它绑定了。        
+    2.  ==属性布局== （多少个 float、偏移量是多少、是否归一化）。
         
-- ==优势==：一旦你设置好了 VAO，下次画这个模型时，只需要一行 `glBindVertexArray(vaoID)`，所有的 VBO 绑定和属性设置就会==瞬间还原==。
+- ==优势== ：一旦你设置好了 VAO，下次画这个模型时，只需要一行 `glBindVertexArray(vaoID)`，所有的 VBO 绑定和属性设置就会==瞬间还原== 。
     
 
 ## 兼容性大坑：Core vs Compatibility
 
-- ==Compatibility Profile（兼容模式）==：*OpenGL 会默认帮你创建一个“隐藏的 VAO (ID为0)”。所以你之前不写 VAO 也能画出图*。    
-- ==Core Profile（核心模式）==：必须显式地 `glGenVertexArrays`。如果不绑定 VAO 就直接调用 `glVertexAttribPointer`，程序会直接崩溃或报错。    
-- ==Cherno 的建议==：永远手动创建 VAO，这样你的代码在任何显卡驱动和模式下都是健壮的。
+- ==Compatibility Profile（兼容模式）== ：*OpenGL 会默认帮你创建一个“隐藏的 VAO (ID为0)”。所以你之前不写 VAO 也能画出图*。    
+- ==Core Profile（核心模式）== ：必须显式地 `glGenVertexArrays`。如果不绑定 VAO 就直接调用 `glVertexAttribPointer`，程序会直接崩溃或报错。    
+- ==Cherno 的建议== ：永远手动创建 VAO，这样你的代码在任何显卡驱动和模式下都是健壮的。
     
 
 ## 编码实践：如何创建 VAO
 
-- ==标准流程==：
+- ==标准流程== ：
     
     1.  `unsigned int vao; glGenVertexArrays(1, &vao);`        
     2.  `glBindVertexArray(vao);`        
@@ -50,13 +50,13 @@ cssclasses:
     4.  `glVertexAttribPointer(...);`        
     5.  `glEnableVertexAttribArray(0);`
         
-- ==注意==：顺序很重要！必须先绑定 VAO，再去绑定 VBO 和设置属性，这样 VAO 才能“录制”下这些操作。
+- ==注意== ：顺序很重要！必须先绑定 VAO，再去绑定 VBO 和设置属性，这样 VAO 才能“录制”下这些操作。
     
 
 ## 渲染循环的简化
 
-- ==旧写法==：每帧都要重复绑定 VBO 和设置 Pointer。    
-- ==新写法==：
+- ==旧写法== ：每帧都要重复绑定 VBO 和设置 Pointer。    
+- ==新写法== ：
     
     ```scss
     // 渲染时
@@ -70,17 +70,17 @@ cssclasses:
 
 |  特性  | Vertex Buffer (VBO) |   Vertex Array (VAO)    |
 |------|---------------------|-------------------------|
-|  ==角色==  |     搬运工（存原始数据）      |       经理（管配置和状态）        |
-| ==存储内容== |  `float`, `int` 等坐标数据   | `Pointer` 设置和 `Buffer` 绑定关系 |
-| ==调用频率== |     初始化时填充一次数据      |     每次切换不同物体绘制时切换一次     |
+|  ==角色==   |     搬运工（存原始数据）      |       经理（管配置和状态）        |
+| ==存储内容==  |  `float`, `int` 等坐标数据   | `Pointer` 设置和 `Buffer` 绑定关系 |
+| ==调用频率==  |     初始化时填充一次数据      |     每次切换不同物体绘制时切换一次     |
 
 ___
 
 ## ⚠️ 你在写博客时可以特别强调的一点：
 
-==IBO (Index Buffer) 与 VAO 的微妙关系==： 在某些 OpenGL 实现中，VAO 会记住 `GL_ELEMENT_ARRAY_BUFFER` 的绑定，但在另一些实现中可能不会。为了保险起见，Cherno 建议在每次 Draw 之前显式地绑定一下 IBO。
+==IBO (Index Buffer) 与 VAO 的微妙关系== ： 在某些 OpenGL 实现中，VAO 会记住 `GL_ELEMENT_ARRAY_BUFFER` 的绑定，但在另一些实现中可能不会。为了保险起见，Cherno 建议在每次 Draw 之前显式地绑定一下 IBO。
 
-==既然你已经理解了 VAO 是如何简化状态切换的，我们要不要动手写一个 `VertexArray` 类？== 这样我们可以把那些繁琐的 `gl` 开头的函数封装成 `va.AddBuffer(vbo, layout);`。想看看这个类的结构怎么写吗？
+==既然你已经理解了 VAO 是如何简化状态切换的，我们要不要动手写一个 `VertexArray` 类？==  这样我们可以把那些繁琐的 `gl` 开头的函数封装成 `va.AddBuffer(vbo, layout);`。想看看这个类的结构怎么写吗？
 
 
 # 没有VAO的情况下
@@ -89,13 +89,13 @@ ___
 //循环前解绑
 glUseProgram(program);
 
-//===这里故意把他解绑了（假设他去绑定别的去了）===
+//===这里故意把他解绑了（假设他去绑定别的去了）== =
 glUseProgram(0);
 glBindBuffer(GL_ARRAY_BUFFER, 0);
 glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 glDisableVertexAttribArray(0);
 glDisableVertexAttribArray(1);
-//========================================
+//==== ==== ==== ==== ==== ==== ==== ==== ==== ==== 
 ```
 
 ```cpp
@@ -114,8 +114,8 @@ while (!glfwWindowShouldClose(window))
 	glBindBuffer(GL_ARRAY_BUFFER, buffer);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
 
-	//========设置uniform========
-	//==在绑定程序后，获取变量地址，然后设置变量==
+	//==== ==== 设置uniform==== ==== 
+	//==在绑定程序后，获取变量地址，然后设置变量== 
 	//问着色器，让着色器告诉CPU变量的位置
 	unsigned int location = glGetUniformLocation(program, "u_Color");
 	//不为1时会报错并且停止程序（当设置了变量但是着色器没
@@ -131,7 +131,7 @@ while (!glfwWindowShouldClose(window))
 
 	//在u_Color的位置上设置数值
 	glUniform4f(location, r, 0.3f, 0.0f, 1.0f);
-	//========设置uniform========
+	//==== ==== 设置uniform==== ==== 
 
 	//重新启动属性
 	glEnableVertexAttribArray(0);
@@ -165,7 +165,7 @@ while (!glfwWindowShouldClose(window))
 //状态设置完之后解绑了
 	glUseProgram(program);
 	
-	//===这里故意把他解绑了（假设他去绑定别的去了）===
+	//===这里故意把他解绑了（假设他去绑定别的去了）== =
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glUseProgram(0);
 	glBindVertexArray(0);//解绑vao
@@ -174,7 +174,7 @@ while (!glfwWindowShouldClose(window))
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 	glDisableVertexAttribArray(0);
 	glDisableVertexAttribArray(1);
-	//========================================
+	//==== ==== ==== ==== ==== ==== ==== ==== ==== ==== 
 ```
 
 ```cpp
@@ -192,8 +192,8 @@ while (!glfwWindowShouldClose(window))
 	//必须先绑定program，因为vao不负责着色器程序的切换
 	glBindVertexArray(vao);
 
-	//========设置uniform========
-	//==在绑定程序后，获取变量地址，然后设置变量==
+	//==== ==== 设置uniform==== ==== 
+	//==在绑定程序后，获取变量地址，然后设置变量== 
 	//问着色器，让着色器告诉CPU变量的位置
 	unsigned int location = glGetUniformLocation(program, "u_Color");
 	//不为1时会报错并且停止程序（当设置了变量但是着色器没
@@ -209,7 +209,7 @@ while (!glfwWindowShouldClose(window))
 
 	//在u_Color的位置上设置数值
 	glUniform4f(location, r, 0.3f, 0.0f, 1.0f);
-	//========设置uniform========
+	//==== ==== 设置uniform==== ==== 
 
 	GLCall(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr));
 

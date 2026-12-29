@@ -45,7 +45,7 @@ edit-->configuration：
 
 - 基于寄存器：用程序直接配置寄存器
 		- 最底层，最直接，但是由于STM32结构复杂，寄存器太多 ~~不推荐~~ 
-	- ==【本课程】基于标准库==，也就是库函数：使用ST官方提供的封装好的函数，通过调用函数来间接地配置寄存器。 
+	- ==【本课程】基于标准库== ，也就是库函数：使用ST官方提供的封装好的函数，通过调用函数来间接地配置寄存器。 
 		- ST对寄存器封装的较好，所以这种方式既能满足对寄存器的配置，对开发人员也比较友好，有利于提高开发效率
 	- 基于HAL库：图形化界面快速配置STM32
 		- 适合快速上手STM32，但是隐藏了底层逻辑
@@ -98,7 +98,7 @@ STM32F10x_StdPeriph_Lib_V3.5.0
 > 
 > 关于最核心的两部分的解释：
 > 1. CMSIS = “让程序认识 STM32 + Cortex-M3”
-> 2. StdPeriph_Driver = “让你方便操作 STM32 的各种硬件==外设==”  ~~指的是片上外设（芯片上的，内核之外的），比如GPIO，USART，TIM，ADC，SPI，I2C，CAN，DMA~~  
+> 2. StdPeriph_Driver = “让你方便操作 STM32 的各种硬件==外设== ”  ~~指的是片上外设（芯片上的，内核之外的），比如GPIO，USART，TIM，ADC，SPI，I2C，CAN，DMA~~  
 
 
 > 外部器件/外接设备（芯片外的）：PA0->LED，PA1->按键，USART->USB转串口，I2C->OLED，TIM->电机驱动器->电机
@@ -123,10 +123,10 @@ CMSIS
 
 ```shell
 ├── CM3 #ARM 的 Cortex-M3 内核相关代码(ARM公司提供的)
-|  ├── CoreSupport #======【ARM】对应Cortex-M3(这里不关心 STM32F103) CPU 内核本身======
+|  ├── CoreSupport #==== ==【ARM】对应Cortex-M3(这里不关心 STM32F103) CPU 内核本身== ==== 
 |  |  ├── core_cm3.c #一些实现
 |  |  └── core_cm3.h# 1. Cortex-M3内核寄存器 2. 内核数据结构 3. 内核相关宏 ||||#比如NVIC，SysTick，SCB
-|  └── DeviceSupport #======【ST】ST 的 STM32F103 领域======
+|  └── DeviceSupport #==== ==【ST】ST 的 STM32F103 领域== ==== 
 |     └── ST
 |        └── STM32F10x
 |           ├── Release_Notes.html
@@ -241,7 +241,7 @@ CMSIS
 
 ### STM32F10x_StdPeriph_Driver
 
-==STM32F10x 标准外设驱动库==，以后写 STM32 程序最常接触的部分  
+==STM32F10x 标准外设驱动库== ，以后写 STM32 程序最常接触的部分  
 
 ```shell
 STM32F10x_StdPeriph_Driver
@@ -281,7 +281,7 @@ STM32F10x_StdPeriph_Driver，就是给这些硬件外设提供一套比较方便
 ![](img/ly-20260907082650325.png)  
 
 
-==STM32F10x_StdPeriph_Driver 是建立在 DeviceSupport 之上的更高一层驱动库。它不是把 DeviceSupport 的代码重新“包装进来”，而是利用 DeviceSupport 提供的寄存器/芯片定义，进一步提供更易用的外设 API。==  
+==STM32F10x_StdPeriph_Driver 是建立在 DeviceSupport 之上的更高一层驱动库。它不是把 DeviceSupport 的代码重新“包装进来”，而是利用 DeviceSupport 提供的寄存器/芯片定义，进一步提供更易用的外设 API。==   
 
 ![](img/ly-20260907083033110.png)  
 
@@ -317,17 +317,17 @@ D:\software\单片机代码\STM32江科大\2-
 
 ![](img/ly-20260907125850388.png)  
 
-复制这些==.s后缀文件==到工程文件夹下的start文件夹（没有就新建）  
+复制这些==.s后缀文件== 到工程文件夹下的start文件夹（没有就新建）  
 
-- ==stm32f10x.h==，用来描述STM32有哪些寄存器和地址
-- ==system_stm32f10x.c==，==system_stm32f10x.h==：STM32系统初始化 ，包括1. 时钟初始化 2. SystemCoreClock变量 3. SystemInit()
+- ==stm32f10x.h== ，用来描述STM32有哪些寄存器和地址
+- ==system_stm32f10x.c== ，==system_stm32f10x.h== ：STM32系统初始化 ，包括1. 时钟初始化 2. SystemCoreClock变量 3. SystemInit()
 
 把以上3个文件也复制到start文件夹  
 
 STM32是由内核和内核外围的设备组成的，内核的寄存器描述和外围设备的描述文件不是在一起的，以下添加内核寄存器描述、以及一些内核配置函数  
 
-- ==core_cm3.c==   ~~很多现代编译器（特别是新版本的 ARM Compiler、GCC、IAR）已经将 core_cm3.c 中实现的部分功能（如 `__get_PSP`, `__set_PRIMASK` 等）作为内置函数（Intrinsics） 提供了 所以压根不需要包含它~~ 
-- ==core_cm3.h==   ~~1. Cortex-M3内核寄存器 2. 内核数据结构 3. 内核相关宏 ||||#比如NVIC，SysTick，SCB~~ 
+- ==core_cm3.c==    ~~很多现代编译器（特别是新版本的 ARM Compiler、GCC、IAR）已经将 core_cm3.c 中实现的部分功能（如 `__get_PSP`, `__set_PRIMASK` 等）作为内置函数（Intrinsics） 提供了 所以压根不需要包含它~~ 
+- ==core_cm3.h==    ~~1. Cortex-M3内核寄存器 2. 内核数据结构 3. 内核相关宏 ||||#比如NVIC，SysTick，SCB~~ 
 
 把以上2个文件也复制到start文件夹  
 
@@ -401,7 +401,7 @@ Program Size: Code=648 RO-data=252 RW-data=0 ZI-data=1632
 Build Time Elapsed:  00:00:00
 ```
 
-目前如果是基于寄存器开发的话，这里就已经完成了==初始工作==    
+目前如果是基于寄存器开发的话，这里就已经完成了==初始工作==     
 
 ## ST-LINK设置
 
@@ -631,7 +631,7 @@ CPU
  +--- TIM1
 ```
 
-STM32==*把外设分到不同总线*==上 ~~因为不同总线具有不同速度和时钟控制。~~ ：
+STM32==*把外设分到不同总线*== 上 ~~因为不同总线具有不同速度和时钟控制。~~ ：
 
 例如：
 
@@ -842,7 +842,7 @@ while(1)
 }
 ```
 
-50MHz表示GPIO输出驱动能力等级，代表该引脚==能够支持的最高==输出速度。实际翻转频率==还受到CPU执行速度、代码效率和总线速度影响==。   
+50MHz表示GPIO输出驱动能力等级，代表该引脚==能够支持的最高== 输出速度。实际翻转频率==还受到CPU执行速度、代码效率和总线速度影响== 。   
 
 > 
 > 频率：50MHz = 50000000 Hz
@@ -912,7 +912,7 @@ PA0
 
 ##### 复用（Alternate Function）
 
-==*不由你的代码直接控制，而是交给某个硬件外设控制。*==
+==*不由你的代码直接控制，而是交给某个硬件外设控制。*== 
 
 例如串口：
 
@@ -1058,7 +1058,7 @@ PA0 --------+
 
 注意：
 
-上面的3.3V：不是GPIO提供。==*是外面的。*==
+上面的3.3V：不是GPIO提供。==*是外面的。*== 
 
 
 ------
@@ -1118,7 +1118,7 @@ SDA ------------+-------------
 
 只有所有设备都释放（不开启下拉开关），总线才会被上拉电阻拉成高电平。 ~~因为没有设备把 SDA 拉向 GND，上拉电阻把 SDA 电压提升到 3.3V，形成高电平。此时几乎没有电流流动。~~ 
 
-==*高电平：*==
+==*高电平：*== 
 
 ```
 设备全部释放
@@ -1136,7 +1136,7 @@ SDA ------------+-------------
 SDA电压=3.3V
 ```
 
-==*低电平：*==  
+==*低电平：*==   
 
 ```
 任意设备拉低
