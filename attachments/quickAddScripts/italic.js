@@ -1,3 +1,4 @@
+
 // QuickAdd 脚本 - 切换 * 包围文本（下划线）
 module.exports = async (params) => {
     const { app } = params;
@@ -14,38 +15,62 @@ module.exports = async (params) => {
         return;
     }
 
-    // 获取选区起始位置
     const from = editor.getCursor("from");
+
+    // 行首标点
+    const leadingPunctuation = /^[，。！？；：、,.!?;:…—～·﹏﹑﹔﹕﹖﹗＂＇"'`~\-([{<（【《「『〔〈〖〙〛［｛“‘]/;
+
+    // 行尾标点
+    const trailingPunctuation = /[，。！？；：、,.!?;:…—～·﹏﹑﹔﹕﹖﹗＂＇"'`~\-)\]}>）】》」』〕〉〗〙〛］｝”’]$/;
+
+    const lines = selection.split("\n");
+
+    // 判断是否已经被 * 包围
+    const isWrapped = lines.every(line => {
+        if (line.trim() === "") return true;
+        return /^ ?\*.*\* ?$/.test(line);
+    });
 
     let newText;
 
-    // 判断是否已经被 * 包围
-    if (/^\*[\s\S]*\* ?$/.test(selection)) {
+    if (isWrapped) {
+        // 取消包围：逐行移除首尾空格和 *
+        newText = lines.map(line => {
+            if (line.trim() === "") return line;
 
-        // 先移除末尾空格
-        let content = selection;
+            let content = line;
 
-        if (content.endsWith(" ")) {
-            content = content.slice(0, -1);
-        }
+            if (content.startsWith(" *")) {
+                content = content.slice(1);
+            }
 
-        // 再移除两侧的 *
-        newText = content.slice(1, -1);
+            if (content.endsWith(" ")) {
+                content = content.slice(0, -1);
+            }
+
+            return content.slice(1, -1);
+        }).join("\n");
 
     } else {
-        // 判断最后一个字符是否为标点符号
-        const needSpace = /[，。！？；：、,.!?;:…—～·﹏﹑﹔﹕﹖﹗＂＇"'`~\-)\]}>）】》」』〕〉〗〙〛］｝”’」』]$/.test(selection);
+        // 添加包围：逐行判断行首和行尾标点
+        newText = lines.map(line => {
+            if (line.trim() === "") return line;
 
-        newText = `*${selection}*${needSpace ? " " : ""}`;
+            const needLeadingSpace = leadingPunctuation.test(line);
+            const needTrailingSpace = trailingPunctuation.test(line);
+
+            return `${needLeadingSpace ? " " : ""}*${line}*${needTrailingSpace ? " " : ""}`;
+        }).join("\n");
     }
 
-    // 替换选中文本
     editor.replaceSelection(newText);
 
     // 重新选中替换后的文本
     editor.setSelection(from, {
-        line: from.line,
-        ch: from.ch + newText.length
+        line: from.line + newText.split("\n").length - 1,
+        ch: newText.split("\n").length === 1
+            ? from.ch + newText.length
+            : newText.split("\n").at(-1).length
     });
 
     console.log("已切换 * 包围状态");
