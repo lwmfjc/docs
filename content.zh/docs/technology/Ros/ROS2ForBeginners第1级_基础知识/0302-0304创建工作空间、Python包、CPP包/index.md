@@ -121,7 +121,7 @@ source ~/HelloROS2/ros2_ws/install/setup.zsh
 > ament是构建系统；colcon是构建工具
 > ament_python 表明这是一个Python包
 > my_py_pkg，命名规范，多个单词之间下划线隔开
-> --dependencies rclpy ，***rclpy是ROS2的Python库*** ，因此可以使用Python代码来使用ROS2功能。如果要编写Python节点，我们希望使用Python ROS
+> --dependencies rclpy ， ***rclpy是ROS2的Python库*** ，因此可以使用Python代码来使用ROS2功能。如果要编写Python节点，我们希望使用Python ROS
 > --dependencies之后可以添加任意数量的依赖项
 
 ```python
@@ -300,7 +300,7 @@ Summary: 1 package finished [3.12s]
 > 导航到source文件夹
 
 
-> --dependencies rclcpp ，***rclcpp是ROS2的CPP库*** ，因此可以使用CPP代码来使用ROS2功能。 
+> --dependencies rclcpp ， ***rclcpp是ROS2的CPP库*** ，因此可以使用CPP代码来使用ROS2功能。 
 
 
 ```bash

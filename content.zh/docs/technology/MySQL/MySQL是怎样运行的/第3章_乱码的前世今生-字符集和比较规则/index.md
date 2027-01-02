@@ -159,7 +159,7 @@ mysql> SHOW VARIABLES LIKE 'character_set_database'; \+------------------------\
 
 mysql> SHOW VARIABLES LIKE 'collation_database'; \+--------------------\+-------------------\+ | Variable_name | Value | \+--------------------\+-------------------\+ | collation_database | gb2312_chinese_ci | \+--------------------\+-------------------\+ 1 row in set (0.00 sec)
 
-mysql> ``` 可以看到这个`charset_demo_db`数据库的字符集和比较规则就是我们在创建语句中指定的。需要注意的一点是：** ***character_set_database***  和 ***collation_database***  这两个系统变量是只读的，我们不能通过修改这两个变量的值而改变当前数据库的字符集和比较规则**。
+mysql> ``` 可以看到这个`charset_demo_db`数据库的字符集和比较规则就是我们在创建语句中指定的。需要注意的一点是：** ***character_set_database *** 和 *** collation_database*** 这两个系统变量是只读的，我们不能通过修改这两个变量的值而改变当前数据库的字符集和比较规则**。
 
 数据库的创建语句中也可以不指定字符集和比较规则，比如这样： `CREATE DATABASE 数据库名;` **这样的话，将使用服务器级别的字符集和比较规则作为数据库的字符集和比较规则**。
 
@@ -312,12 +312,12 @@ mysql> SHOW VARIABLES LIKE 'character_set_results'; \+-----------------------\+-
 +  
 服务器认为客户端发送过来的请求是用`character_set_client`编码的。
 
-**假设你的客户端采用的字符集和 ***character_set_client***  不一样的话，这就会出现意想不到的情况**。比如我的客户端使用的是`utf8`字符集，如果把系统变量`character_set_client`的值设置为`ascii`的话，服务器可能无法理解我们发送的请求，更别谈处理这个请求了。
+**假设你的客户端采用的字符集和 ***character_set_client*** 不一样的话，这就会出现意想不到的情况**。比如我的客户端使用的是`utf8`字符集，如果把系统变量`character_set_client`的值设置为`ascii`的话，服务器可能无法理解我们发送的请求，更别谈处理这个请求了。
 
 +  
 服务器将把得到的结果集使用`character_set_results`编码后发送给客户端。
 
-**假设你的客户端采用的字符集和 ***character_set_results***  不一样的话，这就可能会出现客户端无法解码结果集的情况**，结果就是在你的屏幕上出现乱码。比如我的客户端使用的是`utf8`字符集，如果把系统变量`character_set_results`的值设置为`ascii`的话，可能会产生乱码。
+**假设你的客户端采用的字符集和 ***character_set_results*** 不一样的话，这就可能会出现客户端无法解码结果集的情况**，结果就是在你的屏幕上出现乱码。比如我的客户端使用的是`utf8`字符集，如果把系统变量`character_set_results`的值设置为`ascii`的话，可能会产生乱码。
 
 +  
 `character_set_connection`只是服务器在将请求的字节串从`character_set_client`转换为`character_set_connection`时使用，它是什么其实没多重要，但是一定要注意，**该字符集包含的字符范围一定涵盖请求中的字符**，要不然会导致有的字符无法使用`character_set_connection`代表的字符集进行编码。比如你把`character_set_client`设置为`utf8`，把`character_set_connection`设置成`ascii`，那么此时你如果从客户端发送一个汉字到服务器，那么服务器无法使用`ascii`字符集来编码这个汉字，就会向用户发出一个警告。
@@ -325,7 +325,7 @@ mysql> SHOW VARIABLES LIKE 'character_set_results'; \+-----------------------\+-
 
 知道了在`MySQL`中从发送请求到返回结果过程里发生的各种字符集转换，但是为什么要转来转去的呢？不晕么？
 
-答：是的，很头晕，所以**我们通常都把 ***character_set_client***  、***character_set_connection*** 、***character_set_results***  这三个系统变量设置成和客户端使用的字符集一致的情况，这样减少了很多无谓的字符集转换**。为了方便我们设置，`MySQL`提供了一条非常简便的语句： `SET NAMES 字符集名;` 这一条语句产生的效果和我们执行这3条的效果是一样的： `SET character_set_client = 字符集名; SET character_set_connection = 字符集名; SET character_set_results = 字符集名;` 比方说我的客户端使用的是`utf8`字符集，所以需要把这几个系统变量的值都设置为`utf8`： ``` mysql> SET NAMES utf8; Query OK, 0 rows affected (0.00 sec)
+答：是的，很头晕，所以**我们通常都把 ***character_set_client *** 、*** character_set_connection *** 、*** character_set_results*** 这三个系统变量设置成和客户端使用的字符集一致的情况，这样减少了很多无谓的字符集转换**。为了方便我们设置，`MySQL`提供了一条非常简便的语句： `SET NAMES 字符集名;` 这一条语句产生的效果和我们执行这3条的效果是一样的： `SET character_set_client = 字符集名; SET character_set_connection = 字符集名; SET character_set_results = 字符集名;` 比方说我的客户端使用的是`utf8`字符集，所以需要把这几个系统变量的值都设置为`utf8`： ``` mysql> SET NAMES utf8; Query OK, 0 rows affected (0.00 sec)
 
 mysql> SHOW VARIABLES LIKE 'character_set_client'; \+----------------------\+-------\+ | Variable_name | Value | \+----------------------\+-------\+ | character_set_client | utf8 | \+----------------------\+-------\+ 1 row in set (0.00 sec)
 

@@ -198,7 +198,7 @@ mysql -hnode2 -uroot -P33062 -p
 CREATE TABLE engine_demo_table(i int) ENGINE = MyISAM
 -- 查看建表语句
 mysql> SHOW CREATE TABLE engine_demo_table \G
-****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
        Table: engine_demo_table
 Create Table: CREATE TABLE `engine_demo_table` (
   `i` int(11) DEFAULT NULL

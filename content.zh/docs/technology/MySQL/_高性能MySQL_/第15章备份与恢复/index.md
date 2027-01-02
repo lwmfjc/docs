@@ -324,7 +324,7 @@ MySQL复制也使用二进制日志。因此备份和恢复的策略经常和复
 尽管这是在MySQL 4.1之前清除日志的唯一办法，但在新版本中不要这么做！用rm删除日志会导致*mysql-bin.index*状态文件与磁盘上的文件不一致，有些语句，例如SHOW MASTER LOGS可能会受到影响而悄然失败。手动修改*mysql-bin.index*文件也不会修复这个问题。应该用类似下面的*cron*命令。
 
 
-        **    0 0 * * * /usr/bin/mysql -e "PURGE MASTER LOGS BEFORE CURRENT_DATE - INTERVAL*****    N*** **    DAY"**    
+        **    0 0 * * * /usr/bin/mysql -e "PURGE MASTER LOGS BEFORE CURRENT_DATE - INTERVAL *****    N*** **    DAY"**    
 
 expire\_logs\_days设置在服务器启动或MySQL切换二进制日志时生效，因此，如果二进制日志从没有增长和切换，服务器不会清除老条目。此设置是通过查看日志的修改时间而不是内容来决定哪个文件需要被清除。
 

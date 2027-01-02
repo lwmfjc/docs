@@ -131,7 +131,7 @@ Wrong guess!
 # Python中的`*args`和`**kwargs`
 
 分别代表arguments（参数）以及 keyword arguments（关键字参数）  
-***用来接收任意数量的参数***   
+***用来接收任意数量的参数***  
 
 ## 可扩展的固定参数
 
@@ -360,7 +360,7 @@ I would like 10 eggs
 
 ```
 
-***不能穿插使用！！***   
+***不能穿插使用！！***  
 
 ```
 

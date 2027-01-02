@@ -165,7 +165,7 @@ In [46]: type(example.select('a')[1])
 Out[46]: bs4.element.Tag
 ```
 
-***总结：可以通过字符串检查，或者通过example ~~bs4.element.Tag类~~ 的select某个评级类判断某本书是不是两级，是的话再 select('a')\[1\]再来获取title***  
+***总结：可以通过字符串检查，或者通过example ~~bs4.element.Tag类~~ 的select某个评级类判断某本书是不是两级，是的话再 select('a')\[1\]再来获取title*** 
 
 ```python
 In [6]: base_url=f'https://books.toscrape.com/catalogue/page-{page_num}.html'

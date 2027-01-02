@@ -411,7 +411,7 @@ Lahdenmaki和Leach在书中介绍了如何评价一个索引是否适合某个�
 
         mysql> **    EXPLAIN SELECT film_id, actor_id FROM sakila.film_actor**    
             -> **    WHERE actor_id = 1 OR film_id = 1\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                    id: 1
           select_type: SIMPLE
                 table: film_actor
@@ -454,7 +454,7 @@ MySQL会使用这类技术优化复杂查询，所以在某些语句的Extra列�
 
 
         mysql> **    SELECT SUM(staff_id = 2), SUM(customer_id = 584) FROM payment\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                SUM(staff_id = 2): 7992
         SUM(customer_id = 584): 30
 
@@ -462,7 +462,7 @@ MySQL会使用这类技术优化复杂查询，所以在某些语句的Extra列�
 
 
        mysql> **    SELECT SUM(staff_id = 2) FROM payment WHERE customer_id = 584\G**    
-       ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+       * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
        SUM(staff_id = 2): 17
 
 这样做有一个地方需要注意，查询的结果非常依赖于选定的具体值。如果按上述办法优化，可能对其他一些条件值的查询不公平，服务器的整体性能可能变得更糟，或者其他某些查询的运行变得不如预期。
@@ -474,7 +474,7 @@ MySQL会使用这类技术优化复杂查询，所以在某些语句的Extra列�
              > **    COUNT(DISTINCT customer_id)/COUNT(*) AS customer_id_selectivity,**    
              > **    COUNT(*)**    
              > **    FROM payment\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
             staff_id_selectivity: 0.0001
         customer_id_selectivity: 0.0373
                      COUNT(*): 16049
@@ -515,7 +515,7 @@ MySQL为这个查询选择了索引（groupId，userId），如果不考虑列�
         mysql> **    SELECT COUNT(*), SUM(groupId = 10137),**    
             -> **    SUM(userId = 1288826), SUM(anonymous = 0)**    
             -> **    FROM Message\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                      count(*): 4142217
          sum(groupId = 10137): 4092654
         sum(userId = 1288826): 1288496
@@ -728,7 +728,7 @@ InnoDB的数据分布。因为InnoDB支持聚簇索引，所以使用非常不�
 
 
     mysql> **    EXPLAIN SELECT store_id, film_id FROM sakila.inventory\G**    
-    ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+    * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                id: 1
       select_type: SIMPLE
             table: inventory
@@ -747,7 +747,7 @@ InnoDB的数据分布。因为InnoDB支持聚簇索引，所以使用非常不�
 
         mysql> **    EXPLAIN SELECT * FROM products WHERE actor='SEAN CARREY'**    
             -> **    AND title like '%APOLLO%'\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                    id: 1
           select_type: SIMPLE
                 table: products
@@ -774,17 +774,17 @@ InnoDB的数据分布。因为InnoDB支持聚簇索引，所以使用非常不�
             -> **          FROM products**    
             -> **          WHERE actor='SEAN CARREY' AND title LIKE '%APOLLO%'**    
             -> **       ) AS t1 ON (t1.prod_id=products.prod_id)\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                    id: 1
           select_type: PRIMARY
                 table: <derived2>
                        ...omitted...
-        ****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 2. row *** * ***** *** *** *** *** *** *** 
                    id: 1
           select_type: PRIMARY
                 table: products
                        ...omitted...
-        ****** ****** ****** ****** *** 3. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 3. row *** * ***** *** *** *** *** *** *** 
                    id: 2
           select_type: DERIVED
                 table: products
@@ -821,7 +821,7 @@ InnoDB的数据分布。因为InnoDB支持聚簇索引，所以使用非常不�
 
         mysql> **    EXPLAIN SELECT actor_id, last_name**    
             -> **    FROM sakila.actor WHERE last_name = 'HOPPER'\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                    id: 1
           select_type: SIMPLE
                 table: actor
@@ -871,7 +871,7 @@ MySQL可以使用rental\_date索引为下面的查询做排序，从EXPLAIN中�
         mysql> **    EXPLAIN SELECT rental_id, staff_id FROM sakila.rental**    
             -> **    WHERE rental_date = '2005-05-25'**    
             -> **    ORDER BY inventory_id, customer_id\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                  type: ref
         possible_keys: rental_date
                   key: rental_date
@@ -1088,7 +1088,7 @@ Avoiding Multiple Range Conditions
 
         mysql> **    EXPLAIN SELECT actor_id FROM sakila.actor**    
             -> **    WHERE actor_id > 45\G**    
-        ****** ****** ****** ****** * 1. row ****** ****** ****** ****** *
+        * ***** *** *** *** *** *** *** * 1. row *** *** *** *** *** *** *** *** *
                    id: 1
           select_type: SIMPLE
                 table: actor
@@ -1099,7 +1099,7 @@ Avoiding Multiple Range Conditions
 
         mysql> **    EXPLAIN SELECT actor_id FROM sakila.actor**    
             -> **    WHERE actor_id IN(1, 4, 99)\G**    
-        ****** ****** ****** ****** * 1. row ****** ****** ****** ****** *
+        * ***** *** *** *** *** *** *** * 1. row *** *** *** *** *** *** *** *** *
                    id: 1
           select_type: SIMPLE
                 table: actor
@@ -1185,7 +1185,7 @@ MySQL的查询优化器会通过两个API来了解存储引擎的索引值的分
 
 
         mysql> **    SHOW INDEX FROM sakila.actor\G**    
-        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
                Table: actor
           Non_unique: 0
             Key_name: PRIMARY
@@ -1198,7 +1198,7 @@ MySQL的查询优化器会通过两个API来了解存储引擎的索引值的分
                 Null:
           Index_type: BTREE
              Comment:
-        ****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
+        * ***** *** *** *** *** *** *** *** 2. row *** * ***** *** *** *** *** *** *** 
                Table: actor
           Non_unique: 1
             Key_name: idx_actor_last_name

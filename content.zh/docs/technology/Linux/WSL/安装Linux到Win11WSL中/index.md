@@ -158,7 +158,7 @@ sudo apt upgrade -y
 
 ## 修改显示的Name
 
-***手动修改注册表步骤***   
+***手动修改注册表步骤***  
 
 1. 停止发行版：确保它已停止运行。
 ```
@@ -303,7 +303,7 @@ sudo apt install -y openssh-server
 ```
 
 
-***修改端口***   
+***修改端口***  
 
 可以不做 ~~推荐，以免和物理机主机冲突~~ 
 
@@ -315,7 +315,7 @@ Port 2201
 ```
 
 
-***启动：***   
+***启动：***  
 
 ```
 sudo service ssh start
@@ -328,7 +328,7 @@ sudo ss -tlnp | grep ssh
 sudo systemctl restart ssh
 ```
 
-***检查：***   
+***检查：***  
 
 ```
 ss -tlnp | grep ':22'
