@@ -547,7 +547,7 @@ robot
 CMAKE_INSTALL_PREFIX
 ```
 
-***配置***  
+***配置***   
 
 ```bash
 cmake \
@@ -714,7 +714,7 @@ sudo rm < build/install_manifest.txt
 把 build/install_manifest.txt 打开，并把它连接到 rm 的标准输入（stdin）。
 ```
 
-***而 rm 要删除什么，要求的是命令行参数***  
+***而 rm 要删除什么，要求的是命令行参数***   
 
 ------
 

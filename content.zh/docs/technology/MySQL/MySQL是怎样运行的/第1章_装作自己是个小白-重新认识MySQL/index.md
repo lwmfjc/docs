@@ -81,7 +81,7 @@ lastmod: 2025-01-18T22:29:38+08:00
 
 ### mysql.server
 
-`mysql.server`也是一个启动脚本，它会间接的调用`mysqld_safe`，在调用`mysql.server`时在后边指定`start`参数就可以启动服务器程序了，就像这样： `mysql.server start` 需要注意的是，**这个 ***mysql.server *** 文件其实是一个链接文件，它的实际文件是 *** ../support-files/mysql.server*** **。我使用的`macOS`操作系统会在`bin`目录下自动创建一个指向实际文件的链接文件，如果你的操作系统没有帮你自动创建这个链接文件，那就自己创建一个呗～ 别告诉我你不会创建链接文件，上网搜搜呗～
+`mysql.server`也是一个启动脚本，它会间接的调用`mysqld_safe`，在调用`mysql.server`时在后边指定`start`参数就可以启动服务器程序了，就像这样： `mysql.server start` 需要注意的是，**这个 ***mysql.server***  文件其实是一个链接文件，它的实际文件是 ***../support-files/mysql.server*** **。我使用的`macOS`操作系统会在`bin`目录下自动创建一个指向实际文件的链接文件，如果你的操作系统没有帮你自动创建这个链接文件，那就自己创建一个呗～ 别告诉我你不会创建链接文件，上网搜搜呗～
 
 另外，我们还可以使用`mysql.server`命令来关闭正在运行的服务器程序，只要把`start`参数换成`stop`就好了： `mysql.server stop`
 
@@ -262,7 +262,7 @@ mysql> ```
 
 如果表已经建好了，我们也可以使用下面这个语句来修改表的存储引擎： `ALTER TABLE 表名 ENGINE = 存储引擎名称;` 比如我们修改一下`engine_demo_table`表的存储引擎： ``` mysql> ALTER TABLE engine_demo_table ENGINE = InnoDB; Query OK, 0 rows affected (0.05 sec) Records: 0 Duplicates: 0 Warnings: 0
 
-mysql> `这时我们再查看一下`engine_demo_table`的表结构：` mysql> SHOW CREATE TABLE engine_demo_table\\G * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** Table: engine_demo_table Create Table: CREATE TABLE `engine_demo_table` ( `i` int\(11) DEFAULT NULL \) ENGINE=InnoDB DEFAULT CHARSET=utf8 1 row in set (0.01 sec)
+mysql> `这时我们再查看一下`engine_demo_table`的表结构：` mysql> SHOW CREATE TABLE engine_demo_table\\G ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ******  Table: engine_demo_table Create Table: CREATE TABLE `engine_demo_table` ( `i` int\(11) DEFAULT NULL \) ENGINE=InnoDB DEFAULT CHARSET=utf8 1 row in set (0.01 sec)
 
 mysql> ``` 可以看到该表的存储引擎已经改为`InnoDB`了。
 

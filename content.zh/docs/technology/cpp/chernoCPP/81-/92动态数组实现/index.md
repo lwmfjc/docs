@@ -969,7 +969,7 @@ int main()
 	}
 
 	{
-		std::cout << " ****** ****** **" << std::endl;
+		std::cout << "****** ****** **" << std::endl;
 		Vector<Vector3> vector;
 		vector.EmplaceBack(1.0f);
 		vector.EmplaceBack(2, 3, 4);
@@ -1004,7 +1004,7 @@ Destroy
 ==== ==== ==== ==== ==
 Destroy
 ==== ==== ==== ==== ==
-* ***** *** *** **
+****** ****** **
 增大容量--0->2
 ==== 构造器中初始化容量2==== ==
 添加元素:1, 1, 1

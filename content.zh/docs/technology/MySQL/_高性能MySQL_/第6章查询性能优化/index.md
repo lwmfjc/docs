@@ -122,7 +122,7 @@ MySQL在执行查询的时候有哪些子任务，哪些子任务运行的速度
 
 
         mysql> EXPLAIN SELECT * FROM sakila.film_actor WHERE film_id = 1\G
-        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film_actor
@@ -140,7 +140,7 @@ EXPLAIN的结果也显示MySQL预估需要访问10行数据。换句话说，查
         mysql> **    ALTER TABLE sakila.film_actor DROP FOREIGN KEY fk_film_actor_film;**    
         mysql> **    ALTER TABLE sakila.film_actor DROP KEY idx_fk_film_id;**    
         mysql> **    EXPLAIN SELECT * FROM sakila.film_actor WHERE film_id = 1\G**    
-        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film_actor
@@ -584,7 +584,7 @@ MySQL优化器最重要的一部分就是关联查询优化，它决定了多个
 容易看出，可以通过一些不同的执行计划来完成上面的查询。例如，MySQL可以从film表开始，使用film\_actor表的索引film\_id来查找对应的actor\_id值，然后再根据actor表的主键找到对应的记录。Oracle用户会用下面的术语描述：“film表作为驱动表先查找fle\_actor表，然后以此结果为驱动表再查找actor表”。这样做效率应该会不错，我们再使用EXPLAIN看看MySQL将如何执行这个查询：
 
 
-        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: actor
@@ -595,7 +595,7 @@ MySQL优化器最重要的一部分就是关联查询优化，它决定了多个
                   ref: NULL
                  rows: 200
                 Extra:
-        * ***** *** *** *** *** *** *** *** 2. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film_actor
@@ -606,7 +606,7 @@ MySQL优化器最重要的一部分就是关联查询优化，它决定了多个
                   ref: sakila.actor.actor_id
                  rows: 1
                 Extra: Using index 
-        * ***** *** *** *** *** *** *** *** 3. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 3. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film
@@ -622,7 +622,7 @@ MySQL优化器最重要的一部分就是关联查询优化，它决定了多个
 
 
         mysql> **    EXPLAIN SELECT STRAIGHT_JOIN film.film_id...\G**    
-        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film
@@ -633,7 +633,7 @@ MySQL优化器最重要的一部分就是关联查询优化，它决定了多个
                   ref: NULL
                  rows: 951
                 Extra:
-        * ***** *** *** *** *** *** *** *** 2. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film_actor
@@ -644,7 +644,7 @@ MySQL优化器最重要的一部分就是关联查询优化，它决定了多个
                   ref: sakila.film.film_id
                  rows: 1
                 Extra: Using index
-        * ***** *** *** *** *** *** *** *** 3. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 3. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: actor
@@ -788,7 +788,7 @@ MySQL的子查询实现得非常糟糕。最糟糕的一类查询是WHERE条件�
             ->    **    SELECT * FROM sakila.film_actor**    
             ->    **    WHERE film_actor.film_id = film.film_id**    
             -> **    )\G**    
-         * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+         ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: PRIMARY
                 table: film
@@ -799,7 +799,7 @@ MySQL的子查询实现得非常糟糕。最糟糕的一类查询是WHERE条件�
                   ref: NULL
                  rows: 951
                 Extra: Using where
-        * ***** *** *** *** *** *** *** *** 2. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
                    id: 2
           select_type: DEPENDENT SUBQUERY
                 table: film_actor
@@ -818,7 +818,7 @@ MySQL的子查询实现得非常糟糕。最糟糕的一类查询是WHERE条件�
             -> **    FROM sakila.film**    
             ->    **    LEFT OUTER JOIN sakila.film_actor USING(film_id)**    
             -> **    WHERE film_actor.film_id IS NULL\G**    
-        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** **
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** **
                    id: 1
           select_type: SIMPLE
                 table: film
@@ -829,7 +829,7 @@ MySQL的子查询实现得非常糟糕。最糟糕的一类查询是WHERE条件�
                   ref: NULL
                  rows: 951
                 Extra:
-        * ***** *** *** *** *** *** *** *** 2. row *** * ***** *** *** *** *** *
+        ****** ****** ****** ****** *** 2. row *** ****** ****** ****** *
                    id: 1
           select_type: SIMPLE
                 table: film_actor
@@ -966,7 +966,7 @@ MySQL 5.0之后的版本，在某些特殊的场景下是可以使用松散索�
         mysql> **    EXPLAIN SELECT actor_id, MAX(film_id)**    
             -> **    FROM sakila.film_actor**    
             -> **    GROUP BY actor_id\G**    
-        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film_actor

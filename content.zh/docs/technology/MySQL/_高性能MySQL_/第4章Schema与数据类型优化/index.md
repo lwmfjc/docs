@@ -693,7 +693,7 @@ SHOW STATUS显示这个语句做了1000次读和1000次插入操作。换句话�
 
         mysql> **    UNLOCK TABLES;**    
         mysql> **    SHOW COLUMNS FROM sakila.film LIKE 'rating'\G**    
-        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
         Field: rating
         Type: enum('G','PG','PG-13','R','NC-17','PG-14')
 

@@ -384,7 +384,7 @@ mysql> select '我'; #utf8将它编码成了0xE68891发给服务端，而服务�
 1 row in set, 1 warning (0.00 sec)
 
 mysql> SHOW WARNINGS\G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
   Level: Warning
    Code: 1300
 Message: Invalid ascii character string: '\xE6\x88\x91'

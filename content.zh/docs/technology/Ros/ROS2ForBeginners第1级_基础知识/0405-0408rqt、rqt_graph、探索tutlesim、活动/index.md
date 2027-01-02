@@ -61,7 +61,7 @@ WARNING: RDRND generated: 0xffffffff 0xffffffff 0xffffffff 0xffffffff
 
 ![](img/ly-20261004154742907.png)  
 > `/rosout` 是 ROS 系统中专门用来接收和记录所有节点日志信息（Logs）的全局话题/节点。   
-> 其他所有节点（如 `/cpp_test`、`/py_test` 等）都会把日志发送给 `/rosout`，但 `/rosout` 不会再向其他计算节点转发数据（它只负责收集日志或写入控制台/文件）。因此在计算图的角度来看，它属于典型的 Dead Sink。 ***只要一个主题/节点“只有流入、没有流出”，就会被认定为 Dead sink*** 。
+> 其他所有节点（如 `/cpp_test`、`/py_test` 等）都会把日志发送给 `/rosout`，但 `/rosout` 不会再向其他计算节点转发数据（它只负责收集日志或写入控制台/文件）。因此在计算图的角度来看，它属于典型的 Dead Sink。***只要一个主题/节点“只有流入、没有流出”，就会被认定为 Dead sink*** 。
 > `/rosout` 既是一个 Topic（主题），在 ROS 1 中同时也是一个独立的 Node（节点）。而在您截图的 ROS 2 rqt_graph 图中，框里显示的 `/rosout` 是 Topic（主题）。
 
 ![](img/ly-20261004155020158.png)

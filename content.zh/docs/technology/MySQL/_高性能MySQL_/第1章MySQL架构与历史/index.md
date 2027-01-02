@@ -301,7 +301,7 @@ MVCC只在REPEATABLE READ和READ COMMITTED两个隔离级别下工作。其他�
 
 
         mysql> **    SHOW TABLE STATUS LIKE 'user' \G**    
-        * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    Name: user
                  Engine: MyISAM
              Row_format: Dynamic

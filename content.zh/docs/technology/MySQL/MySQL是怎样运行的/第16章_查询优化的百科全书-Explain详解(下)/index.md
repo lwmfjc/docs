@@ -155,7 +155,7 @@ lastmod: 2025-01-18T22:29:59+08:00
 
 + 在`EXPLAIN`单词和真正的查询语句中间加上`FORMAT=JSON`。 
 
-这样我们就可以得到一个`json`格式的执行计划，里边儿包含该计划花费的成本，比如这样： ``` mysql> EXPLAIN FORMAT=JSON SELECT * FROM s1 INNER JOIN s2 ON s1.key1 = s2.key2 WHERE s1.common_field = 'a'\\G * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+这样我们就可以得到一个`json`格式的执行计划，里边儿包含该计划花费的成本，比如这样： ``` mysql> EXPLAIN FORMAT=JSON SELECT * FROM s1 INNER JOIN s2 ON s1.key1 = s2.key2 WHERE s1.common_field = 'a'\\G ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
 
 EXPLAIN: \{ "query_block": \{ "select_id": 1, \# 整个查询语句只有1个SELECT关键字，该关键字对应的id号为1 "cost_info": \{ "query_cost": "3197.16" \# 整个查询的执行成本预计为3197.16 \}, "nested_loop": \[ \# 几个表之间采用嵌套循环连接算法执行
 
@@ -263,7 +263,7 @@ EXPLAIN: \{ "query_block": \{ "select_id": 1, \# 整个查询语句只有1个SEL
 
 最后，设计`MySQL`的大佬还为我们留了个彩蛋，在我们使用`EXPLAIN`语句查看了某个查询的执行计划后，紧接着还可以使用`SHOW WARNINGS`语句查看与这个查询的执行计划有关的一些扩展信息，比如这样： ``` mysql> EXPLAIN SELECT s1.key1, s2.key1 FROM s1 LEFT JOIN s2 ON s1.key1 = s2.key1 WHERE s2.common_field IS NOT NULL; \+----\+-------------\+-------\+------------\+------\+---------------\+----------\+---------\+-------------------\+------\+----------\+-------------\+ | id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra | \+----\+-------------\+-------\+------------\+------\+---------------\+----------\+---------\+-------------------\+------\+----------\+-------------\+ | 1 | SIMPLE | s2 | NULL | ALL | idx_key1 | NULL | NULL | NULL | 9954 | 90.00 | Using where | | 1 | SIMPLE | s1 | NULL | ref | idx_key1 | idx_key1 | 303 | xiaohaizi.s2.key1 | 1 | 100.00 | Using index | \+----\+-------------\+-------\+------------\+------\+---------------\+----------\+---------\+-------------------\+------\+----------\+-------------\+ 2 rows in set, 1 warning (0.00 sec)
 
-mysql> SHOW WARNINGS\\G * ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** ** Level: Note Code: 1003 Message: / select\#1 */ select `xiaohaizi`.`s1`.`key1` AS `key1`,`xiaohaizi`.`s2`.`key1` AS `key1` from `xiaohaizi`.`s1` join `xiaohaizi`.`s2` where (\(`xiaohaizi`.`s1`.`key1` = `xiaohaizi`.`s2`.`key1`) and (`xiaohaizi`.`s2`.`common_field` is not null)\) 1 row in set (0.00 sec) ``` 大家可以看到`SHOW WARNINGS`展示出来的信息有三个字段，分别是`Level`、`Code`、`Message`。我们最常见的就是`Code`为`1003`的信息，当`Code`值为`1003`时，`Message`字段展示的信息**类似于**查询优化器将我们的查询语句重写后的语句。比如我们上面的查询本来是一个左（外）连接查询，但是有一个`s2.common_field IS NOT NULL`的条件，着就会导致查询优化器把左（外）连接查询优化为内连接查询，从`SHOW WARNINGS`的`Message`字段也可以看出来，原本的`LEFT JOIN`已经变成了`JOIN`。
+mysql> SHOW WARNINGS\\G ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ***** Level: Note Code: 1003 Message: / select\#1 */ select `xiaohaizi`.`s1`.`key1` AS `key1`,`xiaohaizi`.`s2`.`key1` AS `key1` from `xiaohaizi`.`s1` join `xiaohaizi`.`s2` where (\(`xiaohaizi`.`s1`.`key1` = `xiaohaizi`.`s2`.`key1`) and (`xiaohaizi`.`s2`.`common_field` is not null)\) 1 row in set (0.00 sec) ``` 大家可以看到`SHOW WARNINGS`展示出来的信息有三个字段，分别是`Level`、`Code`、`Message`。我们最常见的就是`Code`为`1003`的信息，当`Code`值为`1003`时，`Message`字段展示的信息**类似于**查询优化器将我们的查询语句重写后的语句。比如我们上面的查询本来是一个左（外）连接查询，但是有一个`s2.common_field IS NOT NULL`的条件，着就会导致查询优化器把左（外）连接查询优化为内连接查询，从`SHOW WARNINGS`的`Message`字段也可以看出来，原本的`LEFT JOIN`已经变成了`JOIN`。
 
 但是大家一定要注意，我们说`Message`字段展示的信息**类似于**查询优化器将我们的查询语句重写后的语句，并不是等价于，也就是说`Message`字段展示的信息并不是标准的查询语句，在很多情况下并不能直接拿到黑框框中运行，它只能作为帮助我们理解查`MySQL`将如何执行查询语句的一个参考依据而已。
 

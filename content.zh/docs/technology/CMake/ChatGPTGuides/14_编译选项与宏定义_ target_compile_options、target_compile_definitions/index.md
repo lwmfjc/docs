@@ -13,7 +13,7 @@ cssAttach:
 cssclasses:
   - book03
 ---
-***第14章：编译选项与宏定义 —— `target_compile_options()`、`target_compile_definitions()`***  
+***第14章：编译选项与宏定义 —— `target_compile_options()`、`target_compile_definitions()`***   
 
 
 前面我们学习的内容主要解决：

@@ -63,7 +63,7 @@ MySQL中，一个节点1页，也就是16KB（可以改），而一个节点可�
 ## using index
 ```mysql
 mysql> explain select name from student where name = 'liuxiang' \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -80,7 +80,7 @@ possible_keys: idx_name
 下面这个还需要回表
 ```mysql
 mysql> explain select * from student where name = 'liuxiang' \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -97,7 +97,7 @@ possible_keys: idx_name
 ## ordery by
 ```mysql
 mysql> explain select * from student where age=20 order by name\G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -113,7 +113,7 @@ possible_keys: idx_age
 #去除filesort
 mysql> create index idx_age_name on student (age,name);
  mysql> explain select * from student where age=20 order by name\G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -130,7 +130,7 @@ possible_keys: idx_age,idx_age_name
 ## select *
 ```mysql
 mysql> explain select * from student where age=20 \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -145,7 +145,7 @@ possible_keys: idx_age,idx_age_name
         Extra: NULL （这里回表拿数据了）
 
 mysql> explain select uid,age,name from student where age=20 \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -198,7 +198,7 @@ Hash table size 34679, node heap has 2 buffer(s)
 ### 过滤量少导致失效
 ```mysq
 mysql> explain select * from student where sex = 'M' \G;
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -216,7 +216,7 @@ possible_keys: idx_sex
 前提：已经为student创建了idx_age和idx_name
 ```mysql
 mysql> explain select * from student where name = 'chenwei' and age = 20 \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -232,7 +232,7 @@ possible_keys: idx_age,idx_name
 1 row in set, 1 warning (0.00 sec)
 
 mysql> explain select * from student force index(idx_age) where name = 'chenwei' and age = 20  \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -251,7 +251,7 @@ possible_keys: idx_age
 ## not in相关问题
 ```mysql
 mysql> explain select * from student where  age in( 20) \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -267,7 +267,7 @@ possible_keys: idx_age
 1 row in set, 1 warning (0.00 sec)
 
 mysql> explain select * from student where  age not in( 20) \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -283,7 +283,7 @@ possible_keys: idx_age
 1 row in set, 1 warning (0.00 sec)
 #用索引
 mysql> explain select age from student where  age not in( 20) \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -299,7 +299,7 @@ possible_keys: idx_age
 1 row in set, 1 warning (0.00 sec)
 #数据量少，也会用索引
 mysql> explain select * from student where  age not in( 20) limit 1 \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -315,7 +315,7 @@ possible_keys: idx_age
 1 row in set, 1 warning (0.00 sec)
 #上面的语句相当于
 mysql> explain  select age from student where  age < 20 or age > 20 \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -334,7 +334,7 @@ possible_keys: idx_age
 ```mysql
 #由于成本太高，不会被转成union all语句
 mysql> explain select * from student where age <18 or name = 'liuxian' \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -351,7 +351,7 @@ possible_keys: idx_age,idx_name
 
 ```mysql
 mysql> explain select * from student where age <18 or uid=2 \G;
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: student
@@ -372,10 +372,10 @@ possible_keys: PRIMARY,idx_age
 ## 慢查询日志
 ```mysql
 mysql> show variables like '%slow_query%' \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
 Variable_name: slow_query_log
         Value: OFF
-* ***** *** *** *** *** *** *** *** 2. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
 Variable_name: slow_query_log_file
         Value: /var/lib/mysql/db211-slow.log
 #时间 
@@ -386,10 +386,10 @@ set long_query_time = 0.01;//只对某session有效，但重启mysql后失效(�
 set global slow_query_log=ON; //全局起作用（只对之后的新session起全局作用）, 但重启mysql后失效。
 #查询是否设置成功
 mysql> show variables like 'slow_query%' \G
-* ***** *** *** *** *** *** *** *** 1. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
 Variable_name: slow_query_log
         Value: ON
-* ***** *** *** *** *** *** *** *** 2. row *** * ***** *** *** *** *** *** *** 
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
 Variable_name: slow_query_log_file
         Value: /var/lib/mysql/db211-slow.log
 ```

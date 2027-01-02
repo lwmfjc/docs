@@ -751,7 +751,7 @@ project/
 就能找到旁边的 `libmotor.so`。
 #### 解释 `-Wl,-rpath,'$ORIGIN'`
 
-`-Wl,-rpath,'$ORIGIN'`是告诉 链接器： ***把一个运行时动态库搜索路径写进 app 本身。*** 
+`-Wl,-rpath,'$ORIGIN'`是告诉 链接器：***把一个运行时动态库搜索路径写进 app 本身。*** 
 
 拆开看就很清楚：
 
