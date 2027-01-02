@@ -45,7 +45,7 @@ In [3]: import bs4
 空白处右键查看源代码，进入 view-source:https://en.wikipedia.org/wiki/Jonas_Salk  
 
 ![](img/ly-20260927164755665.png)  
-如果要下载这张图，***右键-检查-查看高亮部分***  
+如果要下载这张图，***右键-检查-查看高亮部分***   
 
 ![](img/ly-20260927164936707.png)  
 

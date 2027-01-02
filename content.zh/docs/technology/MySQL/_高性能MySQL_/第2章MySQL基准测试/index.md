@@ -696,7 +696,7 @@ memory内存（memory）
 
 另外，除了指定测试模式参数（*--test*）外，*sysbench*还有其他很多参数，比如*--num-threads、--max-requests*和*--max-time*参数，更多信息请查阅相关文档。
 
-## 2.5.4　数据库测试套件中的***dbt2*** TPC-C测试
+## 2.5.4　数据库测试套件中的***dbt2***  TPC-C测试
 
 数据库测试套件（Database Test Suite）中的*dbt2*是一款免费的TPC-C测试工具。TPC-C是TPC组织发布的一个测试规范，用于模拟测试复杂的在线事务处理系统（OLTP）。它的测试结果包括每分钟事务数（tpmC），以及每事务的成本（Price/tpmC）。这种测试的结果非常依赖硬件环境，所以公开发布的TPC-C测试结果都会包含具体的系统硬件配置信息。
 
@@ -771,9 +771,9 @@ memory内存（memory）
 
 
         <b>$ ./tpcc_load localhost tpcc5 username p4ssword 5</b>
-        *************************************
-        *** ###easy### TPC-C Data Loader ***
-        *************************************
+        ****** ****** ****** ****** ****** ****** *
+        *** ###easy### TPC-C Data Loader *** 
+        ****** ****** ****** ****** ****** ****** *
         <Parameters>
             [server]: localhost
             [port]: 3306
@@ -801,9 +801,9 @@ memory内存（memory）
 
 
         **    $ ./tpcc_start localhost tpcc5 username p4ssword 5 5 30 30**    
-        ***************************************
-        *** ###easy### TPC-C Load Generator ***
-        ***************************************
+        ****** ****** ****** ****** ****** ****** ***
+        *** ###easy### TPC-C Load Generator *** 
+        ****** ****** ****** ****** ****** ****** ***
         <Parameters>
               [server]: localhost
               [port]: 3306

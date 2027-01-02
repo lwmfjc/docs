@@ -155,7 +155,7 @@ MASTER\_LOG\_POS参数被设置为0，因为要从日志的开头读起。当执
 
 
         mysql> **    SHOW SLAVE STATUS\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                      Slave_IO_State:
                         Master_Host: server1
                         Master_User: repl
@@ -182,7 +182,7 @@ Slave\_IO\_State、Slave\_IO\_Running和Slave\_SQL\_Running这三列显示当前
 
 
         mysql> **    SHOW SLAVE STATUS\G**    
-        *************************** 1. row *******************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****
                      Slave_IO_State: Waiting for master to send event
                         Master_Host: server1
                         Master_User: repl
@@ -204,7 +204,7 @@ Slave\_IO\_State、Slave\_IO\_Running和Slave\_SQL\_Running这三列显示当前
 
 
         mysql> **    SHOW PROCESSLIST\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
              Id: 55
            User: repl
            Host: replica1.webcluster_1:54813
@@ -218,7 +218,7 @@ Slave\_IO\_State、Slave\_IO\_Running和Slave\_SQL\_Running这三列显示当前
 
 
         mysql> **    SHOW PROCESSLIST\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
              Id: 1
            User: system user
            Host:
@@ -227,7 +227,7 @@ Slave\_IO\_State、Slave\_IO\_Running和Slave\_SQL\_Running这三列显示当前
            Time: 611116
           State: Waiting for master to send event
            Info: NULL
-        *************************** 2. row ***************************
+        ****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
              Id: 2
            User: system user
            Host:
@@ -813,7 +813,7 @@ Percona Toolkit中的pt-archiver支持以上两种方式。
 
         mysql> **    SELECT * FROM INFORMATION_SCHEMA.USER_STATISTICS**    
             -> **    WHERE USER='#mysql_system#'\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                           USER: #mysql_system#
               OTAL_CONNECTIONS: 1
         CONCURRENT_CONNECTIONS: 2
@@ -855,7 +855,7 @@ Percona Toolkit中的pt-archiver支持以上两种方式。
 
 
         mysql> **    SHOW BINLOG EVENTS IN 'mysql-bin.000223' FROM 13634\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            Log_name: mysql-bin.000223
                 Pos: 13634
          Event_type: Query

@@ -33,7 +33,7 @@ print(B)
 ╭─ ~/python_test                              Py ly
 ╰─❯ pylint simple.py
 #这里和视频不一样，视频中有一堆打分
-************* Module simple
+****** ****** * Module simple
 
 #C 开头：Convention（代码规范 / 惯例）
 #缺少模块文档字符串
@@ -82,7 +82,7 @@ myfunc()
 
 ╭─ ~/python_test                                 Py ly
 ╰─❯ pylint simple.py
-************* Module simple
+****** ****** * Module simple
 #缩进错误。代码中发现了 1 个空格的缩进，但 Pylint 预期应该是 4 个空格。
 simple.py:6:0: W0311: Bad indentation. Found 1 spaces, expected 4 (bad-indentation)
 simple.py:9:0: W0311: Bad indentation. Found 1 spaces, expected 4 (bad-indentation)

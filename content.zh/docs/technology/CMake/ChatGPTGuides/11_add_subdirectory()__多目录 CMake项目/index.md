@@ -13,7 +13,7 @@ cssAttach:
 cssclasses:
   - book03
 ---
-***第11章：`add_subdirectory()` —— 多目录 CMake 项目***
+***第11章：`add_subdirectory()` —— 多目录 CMake 项目*** 
 
 前面 1～10 章，我们一直在一个 `CMakeLists.txt` 里写：
 
@@ -282,7 +282,7 @@ target_link_libraries(robot PRIVATE motor)
 
 > **CMake 的 target 不等于某个 CMakeLists.txt 文件。**
 
-***target 是整个 CMake 构建系统中的一个对象***。  
+***target 是整个 CMake 构建系统中的一个对象*** 。  
 
 所以：
 

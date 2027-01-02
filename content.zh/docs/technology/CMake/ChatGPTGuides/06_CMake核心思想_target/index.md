@@ -13,7 +13,7 @@ cssAttach:
 cssclasses:
   - book03
 ---
-***第6章：CMake核心思想 —— target（目标）***
+***第6章：CMake核心思想 —— target（目标）*** 
 
 
 很好，前五章其实已经把 CMake 最容易混淆的几个基础概念铺好了：

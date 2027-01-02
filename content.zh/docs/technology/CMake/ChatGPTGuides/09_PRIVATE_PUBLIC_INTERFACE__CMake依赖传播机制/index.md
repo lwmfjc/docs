@@ -17,7 +17,7 @@ cssclasses:
 
 接下来：
 
-***第9章：PRIVATE / PUBLIC / INTERFACE —— CMake依赖传播机制***
+***第9章：PRIVATE / PUBLIC / INTERFACE —— CMake依赖传播机制*** 
 
 这一章非常重要。
 
@@ -268,7 +268,7 @@ m.run();
 
 里面用了GPIO。
 
-***这里没有出现下面这种形式，因为target_sources一般都是自己编译的源码，不会被别人拿去编译，默认就是PRIVATE***  
+***这里没有出现下面这种形式，因为target_sources一般都是自己编译的源码，不会被别人拿去编译，默认就是PRIVATE***   
 
 
 ```
@@ -592,7 +592,7 @@ logger.hpp
 math.hpp
 ```
 
-***所以 app 必须能够找到 `math.hpp`。***
+***所以 app 必须能够找到 `math.hpp`。*** 
 
 而 CMake 会通过：
 
@@ -727,7 +727,7 @@ logger.hpp 的内容进入这个翻译单元
 | PUBLIC    | ✅    | ✅      |
 | INTERFACE | ❌    | ✅      |
 
-PUBLIC / PRIVATE / INTERFACE 是 CMake 用来描述 target 属性 **“自己使用”** 和 **“向下游传播”** 关系的关键字，CMake 会**把某个*target*的使用要求传递给*依赖者***，这就是 CMake 所说的 ***usage requirements（使用要求）传播***。
+PUBLIC / PRIVATE / INTERFACE 是 CMake 用来描述 target 属性 **“自己使用”** 和 **“向下游传播”** 关系的关键字，CMake 会**把某个*target*的使用要求传递给*依赖者***，这就是 CMake 所说的 *** usage requirements（使用要求）传播***。
 
 ---
 

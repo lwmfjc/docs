@@ -34,7 +34,7 @@ cssclasses:
 
 # 网站的主要前端组件
 
-***HTML + CSS + JS***  
+***HTML + CSS + JS***   
 
 ![](img/ly-20260927161850358.png) 
 - HTML：用于创建网站的基本结构和内容
@@ -121,9 +121,9 @@ p{
 }
 ```
 
-***HTML文件将包括信息，CSS文件包含样式信息，然后我们可以使用HTML和CSS标签来定位页面上的特定信息，而使用Python进行网络爬取的整个理念是，您将把Python指向一个特定的CSS标签或HTML元素，然后基于此抓取信息***
+***HTML文件将包括信息，CSS文件包含样式信息，然后我们可以使用HTML和CSS标签来定位页面上的特定信息，而使用Python进行网络爬取的整个理念是，您将把Python指向一个特定的CSS标签或HTML元素，然后基于此抓取信息*** 
 
-要使用Python进行网络爬取，可以使用***BeautifulSoup和requests库***，这些是基础Python之外的外部库，需要在命令行使用conda或者pip安装
+要使用Python进行网络爬取，可以使用***BeautifulSoup和requests库*** ，这些是基础Python之外的外部库，需要在命令行使用conda或者pip安装
 
 ```bash
 pip install requests

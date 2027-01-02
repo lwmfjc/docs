@@ -117,7 +117,7 @@ int main()
 	//这行代码仍会分配12字节
 	std::unique_ptr<Object> obj1 = std::make_unique<Object>();
 	PrintMemoryUsage();
-	std::cout << "**********" << std::endl;
+	std::cout << "****** ****" << std::endl;
 
 	{
 		std::unique_ptr<Object> obj =
@@ -141,7 +141,7 @@ Memory Usage: 20 bytes.
 ==== ==== =
 Allocating 12 bytes
 Memory Usage: 32 bytes.
-**********
+****** ****
 Allocating 12 bytes
 Memory Usage: 44 bytes.
 Freeing 12 bytes

@@ -160,7 +160,7 @@ Flowable的一些异常子类
   <T> T getVariable(String executionId, String variableName, Class<T> variableClass);
   ```
 
-- 当前***执行***或***任务***对象是可用的，它可以用于变量设置和/或检索
+- 当前***执行*** 或***任务*** 对象是可用的，它可以用于变量设置和/或检索
 
   ```java
   execution.getVariables();

@@ -880,7 +880,7 @@ WOOF!mammal--self:mammal
 |                     |      | `dog.instance_property`         |
 |                     |      | `another_dog.instance_property` |
 
-> ***类属性可以通过类或实例访问；实例属性必须通过实例访问。***
+> ***类属性可以通过类或实例访问；实例属性必须通过实例访问。*** 
 
 ## 方法的其他使用
 

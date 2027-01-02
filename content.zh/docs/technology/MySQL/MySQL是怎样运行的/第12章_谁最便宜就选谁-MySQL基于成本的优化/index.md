@@ -61,7 +61,7 @@ lastmod: 2025-01-18T22:29:53+08:00
 
 ``` mysql> USE xiaohaizi; Database changed
 
-mysql> SHOW TABLE STATUS LIKE 'single_table'\\G *************************** 1. row *************************** Name: single_table Engine: InnoDB Version: 10 Row_format: Dynamic Rows: 9693 Avg_row_length: 163 Data_length: 1589248 Max_data_length: 0 Index_length: 2752512 Data_free: 4194304 Auto_increment: 10001 Create_time: 2018-12-10 13:37:23 Update_time: 2018-12-10 13:38:03 Check_time: NULL Collation: utf8_general_ci Checksum: NULL Create_options: Comment: 1 row in set (0.01 sec) ``` 虽然出现了很多统计选项，但我们目前只关心两个：
+mysql> SHOW TABLE STATUS LIKE 'single_table'\\G ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ******  Name: single_table Engine: InnoDB Version: 10 Row_format: Dynamic Rows: 9693 Avg_row_length: 163 Data_length: 1589248 Max_data_length: 0 Index_length: 2752512 Data_free: 4194304 Auto_increment: 10001 Create_time: 2018-12-10 13:37:23 Update_time: 2018-12-10 13:38:03 Check_time: NULL Collation: utf8_general_ci Checksum: NULL Create_options: Comment: 1 row in set (0.01 sec) ``` 虽然出现了很多统计选项，但我们目前只关心两个：
 
 +  
 `Rows`

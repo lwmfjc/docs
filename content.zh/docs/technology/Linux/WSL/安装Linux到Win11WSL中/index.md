@@ -158,7 +158,7 @@ sudo apt upgrade -y
 
 ## 修改显示的Name
 
-***手动修改注册表步骤***  
+***手动修改注册表步骤***   
 
 1. 停止发行版：确保它已停止运行。
 ```
@@ -172,7 +172,7 @@ HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Lxss
 4. 修改名称：双击 DistributionName，将值改为新名称（如 ubt24-1），确定。
 5. 验证：回到 PowerShell 运行 wsl -l -v 确认。
 
-***⚠️ 后续注意***
+***⚠️ 后续注意*** 
 
 改完注册表后，Windows Terminal 下拉菜单里可能仍显示旧名字。需进入 Terminal 设置，找到对应配置文件，手动把“名称”字段也改过来。
 
@@ -303,7 +303,7 @@ sudo apt install -y openssh-server
 ```
 
 
-***修改端口***  
+***修改端口***   
 
 可以不做 ~~推荐，以免和物理机主机冲突~~ 
 
@@ -315,7 +315,7 @@ Port 2201
 ```
 
 
-***启动：***  
+***启动：***   
 
 ```
 sudo service ssh start
@@ -328,7 +328,7 @@ sudo ss -tlnp | grep ssh
 sudo systemctl restart ssh
 ```
 
-***检查：***  
+***检查：***   
 
 ```
 ss -tlnp | grep ':22'

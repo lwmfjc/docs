@@ -149,28 +149,28 @@ mysql> select * from t_user limit 1000000,20;
 
 ```mysql
 mysql> desc user \G;
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
   Field: id
    Type: int(10) unsigned
    Null: NO
     Key: PRI
 Default: NULL
   Extra: auto_increment
-*************************** 2. row ***************************
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
   Field: name
    Type: varchar(50)
    Null: NO
     Key: UNI（唯一索引）
 Default: NULL
   Extra: 
-*************************** 3. row ***************************
+****** ****** ****** ****** *** 3. row *** ****** ****** ****** ****** 
   Field: age
    Type: tinyint(4)
    Null: NO
     Key: 
 Default: NULL
   Extra: 
-*************************** 4. row ***************************
+****** ****** ****** ****** *** 4. row *** ****** ****** ****** ****** 
   Field: sex
    Type: enum('M','W')
    Null: NO
@@ -180,7 +180,7 @@ Default: NULL
 4 rows in set (0.00 sec)
 
 mysql> explain select * from user order by age \G
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: user
@@ -198,7 +198,7 @@ possible_keys: NULL
 优化(select影响是否回表，是否使用索引)  
 ```mysql
 mysql> explain select name from user order by name \G
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: user
@@ -353,7 +353,7 @@ mysql> select * from exame;
 mysql> explain select a.*,b.* from student a inner join exame b on a.uid=b.uid where b.cid =3 \G;
 #联合主键顺序(uid,cid)，所以这里没有用上主键，b=3使用了全表扫描后表记录少，是驱动表。
 #之后exame当作被驱动表，用上了索引
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: b
@@ -366,7 +366,7 @@ possible_keys: PRIMARY
          rows: 12
      filtered: 10.00
         Extra: Using where
-*************************** 2. row ***************************
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: a
@@ -386,7 +386,7 @@ possible_keys: PRIMARY
 mysql> explain select a.*,b.* from student a inner join exame b on a.uid=b.uid where b.uid =3 \G;
 #联合主键顺序(uid,cid)，所以这里用上主键，b=3使用了索引查询后记录少，是驱动表。
 #之后exame当作被驱动表，用上了索引
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: a
@@ -399,7 +399,7 @@ possible_keys: PRIMARY
          rows: 1
      filtered: 100.00
         Extra: NULL
-*************************** 2. row ***************************
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: b
@@ -417,7 +417,7 @@ possible_keys: PRIMARY
 # exists和left join区别
 ```mysql 
 mysql> explain select * from student s where not exists (select 1 from exame e where e.uid=s.uid) \G
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: PRIMARY
         table: s
@@ -430,7 +430,7 @@ possible_keys: NULL
          rows: 6
      filtered: 100.00
         Extra: Using where
-*************************** 2. row ***************************
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
            id: 2
   select_type: DEPENDENT SUBQUERY
         table: e
@@ -446,7 +446,7 @@ possible_keys: PRIMARY
 2 rows in set, 2 warnings (0.00 sec)
 #==== ==== ==== ==== ==== ==== ==== ==== ==== ==== ==
 mysql> explain select * from student s left join exame e on s.uid=e.uid where e.uid is null \G
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: s
@@ -459,7 +459,7 @@ possible_keys: NULL
          rows: 6
      filtered: 100.00
         Extra: NULL
-*************************** 2. row ***************************
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: e
@@ -626,7 +626,7 @@ mysql> select a.* from student a left join exame b on a.uid = b.uid where b.cid=
 把b过滤后，使用b作为驱动表，然后a作为被驱动表
 ```mysql
 mysql> explain select a.* from student a inner join exame b on a.uid = b.uid where b.cid=3 \G
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: b
@@ -639,7 +639,7 @@ possible_keys: PRIMARY
          rows: 12
      filtered: 10.00
         Extra: Using where; Using index
-*************************** 2. row ***************************
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: a
@@ -675,7 +675,7 @@ mysql>  select a.*,b.* from student a left join exame b on a.uid = b.uid  ;
 +-----+----------+-----+-----+------+------+------------+-------+
 #再分析上面，其实如果不从优化器的角度来看的话，因为他带了cid = 3相当于cid is not null(空值拒绝--reject-NULL)，即可以把left join 转化为inner join了
 mysql> explain  select a.*,b.* from student a left join exame b on a.uid = b.uid where cid=3 \G
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: b
@@ -688,7 +688,7 @@ possible_keys: PRIMARY
          rows: 12
      filtered: 10.00
         Extra: Using where
-*************************** 2. row ***************************
+****** ****** ****** ****** *** 2. row *** ****** ****** ****** ****** 
            id: 1
   select_type: SIMPLE
         table: a
@@ -705,7 +705,7 @@ possible_keys: PRIMARY
 #之所以b变成了驱动表，是因为sql语句被优化器优化了
 #explain之后使用show warnings ，查看sql语句被优化成什么样
 mysql> show warnings \G
-*************************** 1. row ***************************
+****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
   Level: Note
    Code: 1003
 Message: /* select#1 */ select `test`.`a`.`uid` AS `uid`,`test`.`a`.`name` AS `name`,`test`.`a`.`age` AS `age`,`test`.`a`.`sex` AS `sex`,`test`.`b`.`uid` AS `uid`,`test`.`b`.`cid` AS `cid`,`test`.`b`.`time` AS `time`,`test`.`b`.`score` AS `score` from `test`.`student` `a` join `test`.`exame` `b` where ((`test`.`a`.`uid` = `test`.`b`.`uid`) and (`test`.`b`.`cid` = 3))

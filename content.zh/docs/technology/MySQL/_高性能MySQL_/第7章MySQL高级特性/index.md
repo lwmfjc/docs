@@ -174,7 +174,7 @@ NULL值会使分区过滤无效
 
 
         mysql> **    EXPLAIN PARTITIONS SELECT * FROM sales \G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: sales_by_day
@@ -191,7 +191,7 @@ NULL值会使分区过滤无效
 
 
         mysql> **    EXPLAIN PARTITIONS SELECT * FROM sales_by_day WHERE day < '2011-01-01'\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: sales_by_day
@@ -201,7 +201,7 @@ MySQL优化器已经很善于过滤分区。比如它能够将范围条件转化
 
 
         mysql> **    EXPLAIN PARTITIONS SELECT * FROM sales_by_day WHERE YEAR(day) = 2010\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                     id: 1
            select_type: SIMPLE
                  table: sales_by_day
@@ -212,7 +212,7 @@ MySQL只能在使用分区函数的列本身进行比较时才能过滤分区，
 
         mysql> **    EXPLAIN PARTITIONS SELECT * FROM sales_by_day**    
             -> **    WHERE day BETWEEN '2010-01-01' AND '2010-12-31'\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                       id: 1
              select_type: SIMPLE
                    table: sales_by_day
@@ -943,7 +943,7 @@ MySQL 4.1和之后的版本支持很多的字符集和校对规则，包括支�
 
 
         mysql> **    EXPLAIN SELECT title, release_year FROM sakila.film ORDER BY title\Gmysql> EXPLAIN SELECT title, release_year FROM sakila.film ORDER BY title\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film
@@ -960,7 +960,7 @@ MySQL 4.1和之后的版本支持很多的字符集和校对规则，包括支�
 
         mysql> **    EXPLAIN SELECT title, release_year**    
             -> **    FROM sakila.film ORDER BY title COLLATE utf8_bin\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                    id: 1
           select_type: SIMPLE
                 table: film
@@ -986,7 +986,7 @@ UTF-8是一种多字节编码，它存储一个字符会使用变长的字节数
 
 
         mysql> **    SHOW CREATE TABLE big_string\G**    
-        *************************** 1. row ***************************
+        ****** ****** ****** ****** *** 1. row *** ****** ****** ****** ****** 
                Table: big_string
         Create Table: CREATE TABLE `big_string` (
           `str` varchar(500) default NULL,

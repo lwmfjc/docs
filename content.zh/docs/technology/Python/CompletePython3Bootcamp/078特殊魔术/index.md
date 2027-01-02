@@ -45,7 +45,7 @@ In [69]: print(mylist)
 
 ```
 
-> 特殊方法，也称为 ***魔法方法或双下划线方法 （dunder methods）***，因为他们使用双下划线  
+> 特殊方法，也称为 ***魔法方法或双下划线方法 （dunder methods）*** ，因为他们使用双下划线  
 
 ```python
 In [73]: class Book():

@@ -13,7 +13,7 @@ cssAttach:
 cssclasses:
   - book03
 ---
-***第15章：Debug / Release、构建类型、安装与打包***
+***第15章：Debug / Release、构建类型、安装与打包*** 
 
 前面学习了：
 
@@ -547,7 +547,7 @@ robot
 CMAKE_INSTALL_PREFIX
 ```
 
-***配置***  
+***配置***   
 
 ```bash
 cmake \
@@ -714,7 +714,7 @@ sudo rm < build/install_manifest.txt
 把 build/install_manifest.txt 打开，并把它连接到 rm 的标准输入（stdin）。
 ```
 
-***而 rm 要删除什么，要求的是命令行参数***  
+***而 rm 要删除什么，要求的是命令行参数***   
 
 ------
 
@@ -875,7 +875,7 @@ install(
 )
 ```
 
-***下面有更常见更完整的写法***
+***下面有更常见更完整的写法*** 
 
 ## 15.7.5 安装库
 
